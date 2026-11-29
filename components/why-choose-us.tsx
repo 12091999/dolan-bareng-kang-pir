@@ -33,7 +33,7 @@ export function WhyChooseUs() {
             Why Choose <span className="font-semibold">Wanderlust</span>
           </h2>
           <p className="text-lg text-muted-foreground text-balance leading-relaxed">
-            We're committed to making your travel dreams a reality with exceptional service and unforgettable
+            We&apos;re committed to making your travel dreams a reality with exceptional service and unforgettable
             experiences
           </p>
         </div>

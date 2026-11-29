@@ -192,7 +192,7 @@ export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict,
             </div>
           </CardContent>
         </Card>
-
+        
         <Separator />
 
         {submitStatus === "success" ? (
@@ -200,7 +200,7 @@ export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict,
             <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-orange-700 mb-2">Adventure Booked!</h3>
             <p className="text-sm text-muted-foreground">
-              We'll contact you within 24 hours to confirm your extreme adventure.
+              We&apos;ll contact you within 24 hours to confirm your extreme adventure.
             </p>
           </div>
         ) : (
@@ -298,7 +298,7 @@ export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict,
             )}
 
             <p className="text-xs text-muted-foreground text-center">
-              * Required fields. We'll contact you within 24 hours to confirm your booking.
+              * Required fields. We&apos;ll contact you within 24 hours to confirm your booking.
             </p>
           </form>
         )}
