@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { GeistSans } from "geist/font/sans"
 import { Poppins } from "next/font/google"
+import { ScrollEffects } from "@/components/scroll-effects"
 import "./globals.css"
 
 const poppins = Poppins({
@@ -31,6 +32,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${GeistSans.className} ${poppins.variable} antialiased`}>
         <Suspense fallback={null}>{children}</Suspense>
+        <ScrollEffects />
         <Analytics />
       </body>
     </html>

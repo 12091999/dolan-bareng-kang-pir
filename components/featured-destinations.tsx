@@ -58,7 +58,7 @@ export async function FeaturedDestinations({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="mb-10 max-w-3xl sm:mb-16">
+        <div data-reveal className="mb-10 max-w-3xl sm:mb-16">
           <p className="mb-3 text-xs uppercase tracking-widest text-primary sm:mb-4 sm:text-sm">
             {dict.site.destinations.kicker}
           </p>
@@ -81,7 +81,7 @@ export async function FeaturedDestinations({
               aria-label={`${dict.site.destinations.explore}: ${destination.name}`}
               className="group block flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
             >
-            <Card className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
+            <Card data-reveal style={{ transitionDelay: `${Math.min(index, 5) * 90}ms` }} className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
               {/* Image */}
               <div className="relative h-56 overflow-hidden sm:h-72 xl:h-80">
                 <img
