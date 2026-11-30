@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 import type { PackageScheduleActivity, PackageScheduleDay, PackageScheduleRecord } from "@/lib/package-schedules"
+import { PartnerManager } from "@/components/admin/partner-manager"
 
 type PageState = "starting" | "unavailable" | "signed-out" | "checking" | "ready" | "denied" | "error"
 
@@ -389,6 +390,7 @@ export function PackageScheduleEditor() {
             </Card>
           )
         }) : null}
+        {pageState === "ready" ? <PartnerManager /> : null}
       </div>
     </main>
   )

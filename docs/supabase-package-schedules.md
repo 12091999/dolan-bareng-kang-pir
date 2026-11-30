@@ -1,6 +1,6 @@
 # Supabase Setup for Tour Schedules
 
-The Indonesian package cards can read their schedules from Supabase. The public site has bundled fallback data, so it remains usable before a Supabase project is connected. The editor at `/admin/tour-packages` needs a Supabase project and an explicitly authorized Auth user.
+The Indonesian package cards can read their schedules from Supabase. The public site has bundled fallback data, so it remains usable before a Supabase project is connected. The editor at `/admin/tour-packages` also manages local dining and accommodation partners, using the same explicitly authorized Auth user.
 
 ## 1. Create the database tables and initial data
 
@@ -25,7 +25,13 @@ values ('PASTE-AUTH-USER-UUID-HERE');
 
 The admin page checks this table after sign-in, and database policies independently enforce the same authorization for writes. Do not add an admin email or UUID to browser code.
 
-## 3. Configure the app
+## 3. Enable partner management
+
+In Supabase **SQL Editor**, run [`supabase/local-partners.sql`](../supabase/local-partners.sql) after `package-schedules.sql`. It creates the partner table and restricts writes to users already listed in `schedule_admins`. Public visitors can read active partner listings.
+
+On `/admin/tour-packages`, the **Kelola Mitra Tempat Makan & Penginapan** section lets admins add, edit, hide, and delete entries. A partner can include its name, category, location, description, photo URL, and website or Maps URL.
+
+## 4. Configure the app
 
 In the Supabase project settings, copy the project URL and the public anon/publishable key. Add them to a local `.env.local` file:
 
@@ -38,7 +44,7 @@ The checked-in `.env.example` has the variable names without values. Never put a
 
 For the production site, add both variables in **Vercel → Project Settings → Environment Variables**, select the Production environment, then redeploy. Add Preview only if you want the editor and database enabled in preview deployments too.
 
-## 4. Use the editor
+## 5. Use the editor
 
 Open `/admin/tour-packages`, sign in with the Auth account, and edit each package's name, IDR and USD prices, days, time/activity rows, and included items. Use **Simpan paket** to save or **Batalkan perubahan** to reload the last saved values. The **Paket Wisata & Jadwal** cards update automatically while `/id/explore` is open. Prices can be left blank until they are set.
 
