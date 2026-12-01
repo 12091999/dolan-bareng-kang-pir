@@ -11,7 +11,7 @@ alter table public.tour_reservations drop constraint if exists tour_reservations
 update public.tour_reservations set status = 'pending' where status = 'confirmed';
 update public.tour_reservations set status = 'rejected' where status = 'cancelled';
 alter table public.tour_reservations add constraint tour_reservations_status_check
-  check (status in ('pending', 'approved', 'rejected'));
+  check (status in ('pending', 'approved', 'rejected', 'completed'));
 drop index if exists public.tour_reservations_inventory_idx;
 create index tour_reservations_inventory_idx
   on public.tour_reservations (travel_date, time_slot)
@@ -24,10 +24,14 @@ create policy "Admins can read tour reservations"
 drop policy if exists "Admins can update tour reservation status" on public.tour_reservations;
 create policy "Admins can update tour reservation status"
   on public.tour_reservations for update to authenticated
-  using (status = 'pending' and exists (select 1 from public.schedule_admins where user_id = (select auth.uid())))
-  with check (status in ('approved','rejected') and exists (select 1 from public.schedule_admins where user_id = (select auth.uid())));
+  using (status in ('pending','approved') and exists (select 1 from public.schedule_admins where user_id = (select auth.uid())))
+  with check (status in ('approved','rejected','completed') and exists (select 1 from public.schedule_admins where user_id = (select auth.uid())));
+drop policy if exists "Admins can delete tour reservations" on public.tour_reservations;
+create policy "Admins can delete tour reservations"
+  on public.tour_reservations for delete to authenticated
+  using (exists (select 1 from public.schedule_admins where user_id = (select auth.uid())));
 grant select on public.tour_reservations to authenticated;
-grant update (status) on public.tour_reservations to authenticated;
+grant update (status), delete on public.tour_reservations to authenticated;
 
 create or replace function public.get_tour_slots(p_tour_id text, p_booking_type text, p_date date)
 returns table (slot_label text, slots_remaining integer)
@@ -47,6 +51,8 @@ begin
       and r.status in ('pending','approved') and p_date between r.travel_date and (r.travel_date + r.trip_days - 1)) then 0
     when p_booking_type='package' and exists (select 1 from public.tour_reservations r where r.booking_type='individual'
       and r.status in ('pending','approved') and r.travel_date=p_date) then 0
+    when exists (select 1 from public.tour_reservations r where r.booking_type='individual'
+      and r.status='approved' and p_date between r.travel_date and (r.travel_date + 1)) then 0
     else case when count(r.id)>0 then 0 else 4 end end
   from unnest(allowed_slots) requested(slot_label)
   left join public.tour_reservations r on r.travel_date=p_date
@@ -77,6 +83,8 @@ begin
         and (p_start_date+g.offset_days)::date between r.travel_date and (r.travel_date+r.trip_days-1)) then 0
       when p_booking_type='package' and exists (select 1 from public.tour_reservations r where r.booking_type='individual'
         and r.status in ('pending','approved') and r.travel_date=(p_start_date+g.offset_days)::date) then 0
+      when exists (select 1 from public.tour_reservations r where r.booking_type='individual' and r.status='approved'
+        and (p_start_date+g.offset_days)::date between r.travel_date and (r.travel_date+1)) then 0
       else case when count(r.id)>0 then 0 else 4 end end remaining
     from generate_series(0,p_days-1) g(offset_days) cross join unnest(allowed_slots) s(slot_label)
     left join public.tour_reservations r on r.travel_date=(p_start_date+g.offset_days)::date
@@ -117,11 +125,18 @@ begin
     and (r.booking_type='package' or p_booking_type='package')
     and daterange(r.travel_date,r.travel_date+r.trip_days,'[)') && daterange(p_date,end_date+1,'[)')) then raise exception 'DATE_BLOCKED'; end if;
   if p_booking_type='individual' then
+    if exists (select 1 from public.tour_reservations r where r.status='approved' and r.booking_type='individual'
+      and p_date between r.travel_date and (r.travel_date+1)) then raise exception 'DATE_BLOCKED'; end if;
     select count(*)::integer into total_reserved from public.tour_reservations r
     where r.status in ('pending','approved') and r.booking_type='individual' and r.tour_id=p_tour_id and r.travel_date=p_date;
     if total_reserved>0 then raise exception 'SLOT_FULL'; end if;
+    select count(*)::integer into total_reserved from public.tour_reservations r
+    where r.status in ('pending','approved') and r.booking_type='individual' and r.travel_date=p_date;
+    if total_reserved>=2 then raise exception 'DATE_BLOCKED'; end if;
   elsif exists (select 1 from public.tour_reservations r where r.status in ('pending','approved')
-    and r.booking_type='individual' and r.travel_date between p_date and end_date) then raise exception 'DATE_BLOCKED';
+    and r.booking_type='individual'
+    and ((r.travel_date between p_date and end_date)
+      or (r.status='approved' and daterange(r.travel_date,r.travel_date+2,'[)') && daterange(p_date,end_date+1,'[)')))) then raise exception 'DATE_BLOCKED';
   end if;
   unit_price := case when p_booking_type='package' then 550000 else 300000 end;
   reserved_code := upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
