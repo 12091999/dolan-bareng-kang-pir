@@ -27,7 +27,7 @@ export default async function ExplorePage({
     <div className="min-h-screen bg-background">
       <Header dict={dict} lang={currentLang} />
       <main className="pt-16">
-        <FeaturedDestinations lang={currentLang} dict={dict} />
+        <FeaturedDestinations lang={currentLang} dict={dict} showBookingActions />
         <ExtraDestinations lang={currentLang} />
         <TourPackages
           lang={currentLang}

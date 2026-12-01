@@ -12,6 +12,10 @@ The script creates or updates the `tour_packages` table, adds editable `price_id
 
 The seed uses `ON CONFLICT DO NOTHING`, so rerunning it will not overwrite edits made through the admin page.
 
+## Booking dates and availability
+
+In the same Supabase project's **SQL Editor**, run [`supabase/tour-bookings.sql`](../supabase/tour-bookings.sql). The script creates the reservation table and booking RPCs. The Explore page and admin editor use `get_tour_available_dates` to show dates with remaining capacity during the next 30 days; both use the same reservation data and rules. Each date/time slot has capacity for four guests, and packages require all four places.
+
 ## 2. Create an admin account
 
 1. In Supabase, open **Authentication → Users → Add user → Send invitation** and invite the staff member's email. The staff member must open the invitation link and create their own password before using email/password login. If the invite link has expired, send a new invitation.

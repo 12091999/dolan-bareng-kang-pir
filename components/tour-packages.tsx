@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
 import { AvailabilityBooking } from "@/components/availability-booking"
+import { AvailabilityPreview } from "@/components/availability-preview"
 import type { PackageScheduleRecord } from "@/lib/package-schedules"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 
@@ -181,6 +182,11 @@ export function TourPackages({ lang, schedules, packagePrice, entranceFee }: { l
                     <p className="font-bold text-primary">{formatPackagePrice(tourPackage)}<span className="ml-1 text-sm font-medium">{isIndonesian ? "/orang · min. 4 orang" : "/person · min. 4 guests"}</span></p>
                     <p className="text-xs text-muted-foreground">{isIndonesian ? "Individu: IDR 300.000/orang" : "Individual: IDR 300,000/person"}</p>
                   </div>
+                  <AvailabilityPreview
+                    tourId={tourPackage.position === 1 ? "route-south" : tourPackage.position === 2 ? "route-west" : "route-north"}
+                    bookingType="package"
+                    lang={lang}
+                  />
                   <AvailabilityBooking
                     tourId={tourPackage.position === 1 ? "route-south" : tourPackage.position === 2 ? "route-west" : "route-north"}
                     tourName={tourPackage.title}

@@ -3,10 +3,15 @@ import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { MapPin, ArrowRight, CalendarDays } from "lucide-react"
 import Link from "next/link"
+import { formatPrice, getOnePersonLabel } from "@/lib/currency"
+import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
+import { AvailabilityBooking } from "@/components/availability-booking"
+import { AvailabilityPreview } from "@/components/availability-preview"
 
 interface FeaturedDestinationsProps {
   lang: string
   dict: any
+  showBookingActions?: boolean
 }
 
 const destinations = [
@@ -38,13 +43,18 @@ const destinations = [
   { id: 6, name: "Pulau Merah", country: "Pesanggaran, Banyuwangi, Indonesia", image: "/pulau-merah.jpg", description: "Spend a day at the south-coast beach known for its red offshore hill and sunset views." },
 ]
 
-export function FeaturedDestinations({
+export async function FeaturedDestinations({
   lang,
   dict,
+  showBookingActions = false,
 }: FeaturedDestinationsProps) {
   const currentLang = ["id", "en", "en-au", "de", "zh", "ja", "ko", "fr", "nl", "ru", "ka"].includes(lang)
     ? lang
     : "en"
+  const dayTourPrice = showBookingActions
+    ? (await formatPrice(300000, "IDR", currentLang as SupportedLanguage)).formatted
+    : null
+  const tourIdForDestination = (id: number) => ({ 1: "ijen", 2: "djawatan", 3: "bangsring", 5: "tabuhan", 6: "pulau-merah" } as Record<number, string>)[id] ?? "ijen"
   return (
     <section id="destinations" className="bg-background py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -64,12 +74,12 @@ export function FeaturedDestinations({
           </p>
         </div>
 
-        <div role="note" className="mb-8 flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:mb-10 sm:px-5 sm:py-4">
+        {!showBookingActions ? <div role="note" className="mb-8 flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:mb-10 sm:px-5 sm:py-4">
           <CalendarDays className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <p>{currentLang === "id"
             ? "Catatan: tanggal 24–26 Desember 2026 sudah terbooking untuk semua destinasi."
             : "Notice: December 24–26, 2026 are booked for all destinations."}</p>
-        </div>
+        </div> : null}
 
         {/* Destinations Grid */}
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
@@ -112,7 +122,8 @@ export function FeaturedDestinations({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-end border-t border-border pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                  {dayTourPrice ? <span className="text-sm font-semibold text-primary">{dict.tours.from} {dayTourPrice} {getOnePersonLabel(currentLang as SupportedLanguage)}</span> : null}
                   <span className="inline-flex items-center text-sm font-medium text-foreground group-hover:text-primary">
                     {dict.site.destinations.explore}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -121,6 +132,12 @@ export function FeaturedDestinations({
               </div>
             </Card>
             </Link>
+            {showBookingActions ? <div className="space-y-2">
+              <AvailabilityPreview tourId={tourIdForDestination(destination.id)} lang={currentLang} />
+              <AvailabilityBooking tourId={tourIdForDestination(destination.id)} tourName={destination.name} lang={currentLang}>
+                <Button variant="outline" className="w-full">{currentLang === "id" ? "Pilih tanggal & pesan" : "Choose date & book"}</Button>
+              </AvailabilityBooking>
+            </div> : null}
             </div>
           ))}
         </div>

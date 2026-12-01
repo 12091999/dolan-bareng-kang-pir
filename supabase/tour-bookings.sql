@@ -71,6 +71,67 @@ begin
 end;
 $$;
 
+create or replace function public.get_tour_available_dates(
+  p_tour_id text,
+  p_booking_type text,
+  p_start_date date,
+  p_days integer default 30
+)
+returns table (travel_date date, available_slots integer)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  allowed_slots text[];
+  minimum_party_size integer;
+begin
+  if p_booking_type not in ('individual', 'package') then
+    raise exception 'INVALID_BOOKING_TYPE';
+  end if;
+  if p_days is null or p_days < 1 or p_days > 90 then
+    raise exception 'INVALID_DATE_RANGE';
+  end if;
+  if p_start_date < (now() at time zone 'Asia/Jakarta')::date then
+    raise exception 'DATE_IN_PAST';
+  end if;
+  if p_tour_id not in (
+    'ijen', 'djawatan', 'bangsring', 'tabuhan', 'pulau-merah', 'baluran',
+    'alas-purwo', 'jagir', 'teluk-hijau', 'route-south', 'route-west', 'route-north'
+  ) then
+    raise exception 'INVALID_TOUR';
+  end if;
+
+  allowed_slots := case
+    when p_tour_id in ('ijen', 'route-west') then array['23:30']::text[]
+    when p_tour_id in ('tabuhan', 'bangsring', 'route-north') then array['07:30', '09:00']::text[]
+    when p_tour_id in ('pulau-merah', 'route-south') then array['06:30', '13:00']::text[]
+    else array['08:00', '10:00', '13:00']::text[]
+  end;
+  minimum_party_size := case when p_booking_type = 'package' then 4 else 1 end;
+
+  return query
+  select daily_slots.travel_date, count(*)::integer as available_slots
+  from (
+    select (p_start_date + day_offset.offset_days)::date as travel_date,
+      requested.slot_label,
+      greatest(0, 4 - coalesce(sum(reservation.party_size), 0)::integer) as remaining
+    from generate_series(0, p_days - 1) as day_offset(offset_days)
+    cross join unnest(allowed_slots) as requested(slot_label)
+    left join public.tour_reservations as reservation
+      on reservation.travel_date = (p_start_date + day_offset.offset_days)::date
+      and reservation.time_slot = requested.slot_label
+      and reservation.status = 'confirmed'
+    where (p_start_date + day_offset.offset_days)::date > (now() at time zone 'Asia/Jakarta')::date
+      or requested.slot_label::time > (now() at time zone 'Asia/Jakarta')::time
+    group by day_offset.offset_days, requested.slot_label
+  ) as daily_slots
+  where daily_slots.remaining >= minimum_party_size
+  group by daily_slots.travel_date
+  order by daily_slots.travel_date;
+end;
+$$;
+
 create or replace function public.create_tour_reservation(
   p_tour_id text,
   p_tour_name text,
@@ -143,6 +204,8 @@ end;
 $$;
 
 revoke all on function public.get_tour_slots(text, text, date) from public;
+revoke all on function public.get_tour_available_dates(text, text, date, integer) from public;
 revoke all on function public.create_tour_reservation(text, text, text, date, text, integer, text, text, text) from public;
 grant execute on function public.get_tour_slots(text, text, date) to anon, authenticated;
+grant execute on function public.get_tour_available_dates(text, text, date, integer) to anon, authenticated;
 grant execute on function public.create_tour_reservation(text, text, text, date, text, integer, text, text, text) to anon, authenticated;

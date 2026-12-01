@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 import type { PackageScheduleActivity, PackageScheduleDay, PackageScheduleRecord } from "@/lib/package-schedules"
 import { PartnerManager } from "@/components/admin/partner-manager"
+import { AvailabilityPreview } from "@/components/availability-preview"
 
 type PageState = "starting" | "unavailable" | "signed-out" | "checking" | "ready" | "denied" | "error"
 
@@ -433,6 +434,11 @@ export function PackageScheduleEditor() {
                   <Button type="button" variant="outline" onClick={() => cancelRecord(record.id)} disabled={savingId === record.id}><RotateCcw className="mr-2 h-4 w-4" />Batalkan</Button>
                   <Button type="button" onClick={() => void saveRecord(record.id)} disabled={savingId === record.id} className="sm:min-w-36"><Save className="mr-2 h-4 w-4" />{savingId === record.id ? "Menyimpan…" : "Simpan paket"}</Button>
                 </div>
+                <AvailabilityPreview
+                  tourId={record.position === 1 ? "route-south" : record.position === 2 ? "route-west" : "route-north"}
+                  bookingType="package"
+                  lang="id"
+                />
                 <div className="space-y-2"><Label htmlFor={`${record.id}-title`}>Nama paket</Label><Input id={`${record.id}-title`} value={draft.title} onChange={(event) => updateDraft(record.id, (current) => ({ ...current, title: event.target.value }))} /></div>
 
                 <section className="space-y-3">

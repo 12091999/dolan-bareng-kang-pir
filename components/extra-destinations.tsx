@@ -4,6 +4,7 @@ import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
 import { formatPrice, getDayTourLabel } from "@/lib/currency"
 import { getWhatsAppUrl } from "@/lib/whatsapp"
 import { AvailabilityBooking } from "@/components/availability-booking"
+import { AvailabilityPreview } from "@/components/availability-preview"
 import { Button } from "@/components/ui/button"
 
 type Copy = {
@@ -148,6 +149,10 @@ export async function ExtraDestinations({ lang }: { lang: SupportedLanguage }) {
                 <a href={destination.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                   {text.verify}<ExternalLink className="h-3.5 w-3.5" />
                 </a>
+                <AvailabilityPreview
+                  tourId={destination.name === "Pulau Merah" ? "pulau-merah" : destination.name === "Baluran National Park" ? "baluran" : destination.name === "Alas Purwo & G-Land" ? "alas-purwo" : destination.name === "Jagir Waterfall" ? "jagir" : "teluk-hijau"}
+                  lang={lang}
+                />
                 <AvailabilityBooking
                   tourId={destination.name === "Pulau Merah" ? "pulau-merah" : destination.name === "Baluran National Park" ? "baluran" : destination.name === "Alas Purwo & G-Land" ? "alas-purwo" : destination.name === "Jagir Waterfall" ? "jagir" : "teluk-hijau"}
                   tourName={destination.name}
