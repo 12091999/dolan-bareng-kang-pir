@@ -260,10 +260,10 @@ export function PackageScheduleEditor() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-950 px-4 py-8 sm:px-6 lg:px-8">
+    <main className="relative min-h-screen overflow-x-clip bg-slate-950 px-4 py-8 sm:px-6 lg:px-8">
       <div className="absolute inset-0 bg-[url('/ijen.jpg')] bg-cover bg-center" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-teal-950/80 to-orange-950/70" aria-hidden="true" />
-      <div className="relative mx-auto max-w-5xl space-y-6">
+      <div className="relative mx-auto max-w-7xl space-y-6">
         <Link href="/id" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
           <ArrowLeft className="h-4 w-4" />Kembali
         </Link>
@@ -316,16 +316,29 @@ export function PackageScheduleEditor() {
           </p>
         ) : null}
 
-        {pageState === "ready" ? records.map((record) => {
+        {pageState === "ready" ? <div className="grid items-start gap-5 lg:grid-cols-[minmax(16rem,0.32fr)_minmax(0,1fr)]">
+          <nav aria-label="Pilih paket untuk diedit" className="min-w-0 lg:sticky lg:top-4">
+            <h2 className="mb-2 text-sm font-semibold text-white">Daftar paket</h2>
+            <div className="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-2 lg:overflow-visible">
+              {records.map((record) => {
+                const selected = activePackageId === record.id
+                const draft = drafts[record.id]
+                return <button key={record.id} type="button" onClick={() => setActivePackageId(record.id)} aria-current={selected ? "true" : undefined}
+                  className={`min-w-56 flex-1 rounded-lg border p-3 text-left transition lg:w-full lg:flex-none ${selected ? "border-amber-300 bg-amber-100 text-slate-950 shadow-lg" : "border-white/20 bg-slate-950/45 text-white hover:bg-white/15"}`}>
+                  <span className="block font-semibold">{draft?.title || record.title}</span>
+                  <span className={`mt-1 block text-xs ${selected ? "text-slate-700" : "text-white/70"}`}>{draft?.days.length ?? 0} hari · {draft?.includes.length ?? 0} fasilitas</span>
+                </button>
+              })}
+            </div>
+          </nav>
+          <div className="min-w-0 space-y-5">{records.filter((record) => record.id === activePackageId).map((record) => {
           const draft = drafts[record.id]
           if (!draft) return null
           return (
             <Card key={record.id}>
               <CardHeader className="flex-row items-center justify-between gap-3 py-4">
-                <div className="min-w-0"><CardTitle className="text-lg">{record.title}</CardTitle><p className="mt-1 text-sm text-muted-foreground">{draft.days.length} hari · {draft.includes.length} fasilitas</p></div>
-                <Button type="button" variant="outline" size="sm" onClick={() => setActivePackageId((current) => current === record.id ? null : record.id)} aria-expanded={activePackageId === record.id}>
-                  {activePackageId === record.id ? "Tutup" : "Edit paket"}<ChevronDown className={`ml-2 h-4 w-4 transition-transform ${activePackageId === record.id ? "rotate-180" : ""}`} />
-                </Button>
+                <div className="min-w-0"><CardTitle className="text-lg">{draft.title}</CardTitle><p className="mt-1 text-sm text-muted-foreground">{draft.days.length} hari · {draft.includes.length} fasilitas</p></div>
+                <span className="shrink-0 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">Sedang diedit</span>
               </CardHeader>
               {activePackageId === record.id ? <CardContent className="space-y-7">
                 <div className="sticky top-2 z-10 flex flex-col-reverse gap-2 rounded-lg border bg-background/95 p-3 backdrop-blur sm:flex-row sm:justify-end">
@@ -396,7 +409,8 @@ export function PackageScheduleEditor() {
               </CardContent> : null}
             </Card>
           )
-        }) : null}
+        })}</div>
+        </div> : null}
         {pageState === "ready" ? <details className="group rounded-xl border border-white/20 bg-slate-950/35 p-4 text-white backdrop-blur">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">Kelola mitra tempat makan & penginapan<ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" /></summary>
           <div className="mt-5"><PartnerManager /></div>
