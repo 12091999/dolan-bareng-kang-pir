@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowLeft, ChevronDown, LogOut, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
 import Link from "next/link"
 import type { SupabaseClient } from "@supabase/supabase-js"
@@ -53,6 +53,7 @@ export function PackageScheduleEditor() {
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [recoveryMode, setRecoveryMode] = useState(false)
+  const passwordSetupPending = useRef(false)
   const [busy, setBusy] = useState(false)
   const [savingId, setSavingId] = useState<string | null>(null)
   const [message, setMessage] = useState("")
@@ -75,6 +76,12 @@ export function PackageScheduleEditor() {
 
   useEffect(() => {
     let active = true
+    const authParams = new URLSearchParams(`${window.location.search.slice(1)}&${window.location.hash.slice(1)}`)
+    passwordSetupPending.current = authParams.get("type") === "invite"
+    if (passwordSetupPending.current) {
+      setRecoveryMode(true)
+      setPageState("signed-out")
+    }
     const supabase = createSupabaseBrowserClient()
     if (!supabase) {
       setPageState("unavailable")
@@ -148,7 +155,12 @@ export function PackageScheduleEditor() {
         setMessage(`Tidak dapat memeriksa sesi admin. ${error.message}`)
         setPageState("error")
       } else if (data.session) {
-        void loadAdmin()
+        if (passwordSetupPending.current) {
+          setRecoveryMode(true)
+          setPageState("signed-out")
+        } else {
+          void loadAdmin()
+        }
       } else {
         setPageState("signed-out")
       }
@@ -156,6 +168,11 @@ export function PackageScheduleEditor() {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
+        setRecoveryMode(true)
+        setPageState("signed-out")
+        return
+      }
+      if (session && passwordSetupPending.current) {
         setRecoveryMode(true)
         setPageState("signed-out")
         return
@@ -236,6 +253,10 @@ export function PackageScheduleEditor() {
     setPassword("")
     setConfirmPassword("")
     setMessage("Kata sandi berhasil diatur. Memeriksa izin admin…")
+    if (passwordSetupPending.current) {
+      passwordSetupPending.current = false
+      window.location.replace(window.location.pathname)
+    }
   }
 
   async function handleLogout() {
@@ -354,7 +375,7 @@ export function PackageScheduleEditor() {
         {pageState === "signed-out" ? (
           <Card className="mx-auto w-full max-w-md border-emerald-100/80 bg-gradient-to-br from-emerald-50/95 via-sky-50/95 to-amber-50/95 shadow-2xl backdrop-blur dark:from-emerald-950/90 dark:via-slate-900/95 dark:to-sky-950/90"><CardHeader><CardTitle>Masuk sebagai admin</CardTitle><p className="text-sm text-muted-foreground">Siap mengatur perjalanan berikutnya?</p></CardHeader><CardContent>
             {recoveryMode ? <form className="space-y-4" onSubmit={handleSetPassword}>
-              <p className="text-sm text-muted-foreground">Buat kata sandi baru untuk akun staf Anda.</p>
+              <p className="text-sm text-muted-foreground">{passwordSetupPending.current ? "Selesaikan undangan dengan membuat kata sandi untuk akun staf Anda." : "Buat kata sandi baru untuk akun staf Anda."}</p>
               <div className="space-y-2"><Label htmlFor="admin-password">Kata sandi baru</Label><Input id="admin-password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={6} /></div>
               <div className="space-y-2"><Label htmlFor="admin-password-confirm">Ulangi kata sandi baru</Label><Input id="admin-password-confirm" type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={6} /></div>
               {message ? <p role="alert" className="text-sm text-destructive">{message}</p> : null}

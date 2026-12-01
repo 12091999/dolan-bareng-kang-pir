@@ -58,7 +58,8 @@ export function AvailabilityBooking({
         setError(isId ? "Jadwal belum tersedia. Silakan hubungi kami untuk konfirmasi." : "Availability is unavailable. Please contact us to confirm.")
         return
       }
-      const available = ((data ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) > 0)
+      const minimumPartySize = bookingType === "package" ? 4 : 1
+      const available = ((data ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize)
       setSlots(available)
       if (available.length === 0) setError(isId ? "Slot tanggal ini penuh. Silakan pilih tanggal lain." : "This date is fully booked. Please choose another date.")
     }
@@ -96,16 +97,20 @@ export function AvailabilityBooking({
     if (rpcError) {
       setError(rpcError.message.includes("SLOT_FULL")
         ? (isId ? "Maaf, slot ini baru saja penuh. Pilih waktu lain." : "Sorry, this slot just filled. Choose another time.")
-        : (isId ? "Reservasi gagal disimpan. Silakan coba lagi." : "Could not save the reservation. Please try again."))
+        : rpcError.message.includes("INVALID_PARTY_SIZE")
+          ? (isId ? "Jumlah peserta maksimal 4 orang per slot." : "A maximum of 4 guests can book each slot.")
+          : (isId ? "Reservasi gagal disimpan. Silakan coba lagi." : "Could not save the reservation. Please try again."))
       const { data: refreshed } = await supabase.rpc("get_tour_slots", { p_tour_id: tourId, p_booking_type: bookingType, p_date: date })
-      setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) > 0))
+      const minimumPartySize = bookingType === "package" ? 4 : 1
+      setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize))
       setTime("")
       return
     }
     const record = Array.isArray(data) ? data[0] : data
     setConfirmation(String(record?.reservation_code ?? ""))
     const { data: refreshed } = await supabase.rpc("get_tour_slots", { p_tour_id: tourId, p_booking_type: bookingType, p_date: date })
-    setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) > 0))
+    const minimumPartySize = bookingType === "package" ? 4 : 1
+    setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize))
   }
 
   return (
@@ -133,14 +138,14 @@ export function AvailabilityBooking({
             </div>
 
             {date && <div className="space-y-2">
-              <Label><Clock3 className="h-4 w-4" />{isId ? "Waktu mulai · slot tersisa" : "Start time · slots left"}</Label>
+              <Label><Clock3 className="h-4 w-4" />{isId ? "Waktu mulai · kuota orang tersisa" : "Start time · guest spots left"}</Label>
               {slots.length ? <div className="grid grid-cols-2 gap-2">{slots.map((slot) => <button key={slot.slot_label} type="button" onClick={() => setTime(slot.slot_label)} className={`rounded-lg border p-3 text-left text-sm transition-colors ${time === slot.slot_label ? "border-primary bg-primary/10" : "hover:border-primary/50"}`}><span className="block font-semibold">{slot.slot_label}</span><span className="text-xs text-muted-foreground">{slot.slots_remaining} {isId ? "tersisa" : "remaining"}</span></button>)}</div> : <p className="text-sm text-muted-foreground">{error || (isId ? "Memuat jadwal…" : "Loading availability…")}</p>}
             </div>}
 
             <div className="space-y-2">
               <Label htmlFor={`booking-party-${tourId}`}><Users className="h-4 w-4" />{isId ? "Jumlah peserta" : "Guests"}</Label>
-              <Input id={`booking-party-${tourId}`} type="number" min={isPackage ? 4 : 1} max="12" required value={partySize} onChange={(event) => setPartySize(Number(event.target.value))} />
-              <p className="text-xs text-muted-foreground">{isPackage ? (isId ? "Paket minimal 4 orang · IDR 550.000/orang" : "Package minimum 4 guests · IDR 550,000/person") : (isId ? "IDR 300.000/orang" : "IDR 300,000/person")} · {isId ? "Total" : "Total"}: {money.format(price * partySize)}</p>
+              <Input id={`booking-party-${tourId}`} type="number" min={isPackage ? 4 : 1} max={4} required value={partySize} onChange={(event) => setPartySize(Number(event.target.value))} />
+              <p className="text-xs text-muted-foreground">{isPackage ? (isId ? "Paket untuk 4 orang · kuota maksimal 4 orang per slot" : "Package for 4 guests · maximum 4 guests per slot") : (isId ? "Maksimal 4 orang per slot · IDR 300.000/orang" : "Maximum 4 guests per slot · IDR 300,000/person")} · Total: {money.format(price * partySize)}</p>
             </div>
 
             <div className="space-y-2"><Label htmlFor={`booking-name-${tourId}`}>{isId ? "Nama lengkap" : "Full name"}</Label><Input id={`booking-name-${tourId}`} autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} /></div>

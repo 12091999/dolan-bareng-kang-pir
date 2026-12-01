@@ -58,7 +58,7 @@ begin
 
   return query
   select requested.slot_label,
-    greatest(0, 12 - coalesce(sum(reservation.party_size), 0)::integer) as slots_remaining
+    greatest(0, 4 - coalesce(sum(reservation.party_size), 0)::integer) as slots_remaining
   from unnest(allowed_slots) as requested(slot_label)
   left join public.tour_reservations as reservation
     on reservation.travel_date = p_date
@@ -99,7 +99,7 @@ begin
     'alas-purwo', 'jagir', 'teluk-hijau', 'route-south', 'route-west', 'route-north'
   ) then raise exception 'INVALID_TOUR'; end if;
   if p_date < (now() at time zone 'Asia/Jakarta')::date then raise exception 'DATE_IN_PAST'; end if;
-  if p_party_size is null or p_party_size < (case when p_booking_type = 'package' then 4 else 1 end) or p_party_size > 12 then
+  if p_party_size is null or p_party_size < (case when p_booking_type = 'package' then 4 else 1 end) or p_party_size > 4 then
     raise exception 'INVALID_PARTY_SIZE';
   end if;
   if length(trim(coalesce(p_customer_name, ''))) < 2 or length(trim(coalesce(p_phone, ''))) < 6 then
@@ -128,7 +128,7 @@ begin
   from public.tour_reservations as reservation
   where reservation.travel_date = p_date
     and reservation.time_slot = p_time_slot and reservation.status = 'confirmed';
-  if total_reserved + p_party_size > 12 then raise exception 'SLOT_FULL'; end if;
+  if total_reserved + p_party_size > 4 then raise exception 'SLOT_FULL'; end if;
 
   reserved_code := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10));
   insert into public.tour_reservations (
@@ -138,7 +138,7 @@ begin
     reserved_code, p_tour_id, trim(p_tour_name), p_booking_type, p_date, p_time_slot,
     p_party_size, unit_price, trim(p_customer_name), trim(p_phone), nullif(trim(p_email), '')
   );
-  return query select reserved_code, 12 - total_reserved - p_party_size;
+  return query select reserved_code, 4 - total_reserved - p_party_size;
 end;
 $$;
 

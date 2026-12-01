@@ -14,16 +14,31 @@ The seed uses `ON CONFLICT DO NOTHING`, so rerunning it will not overwrite edits
 
 ## 2. Create an admin account
 
-1. In Supabase, open **Authentication → Users** and create an account with the admin's email and a strong password. Keep public sign-ups disabled unless the project has a separate need for them.
-2. Copy the new user's UUID from the Users page.
-3. In SQL Editor, add that UUID to the allow-list:
+1. In Supabase, open **Authentication → Users → Add user → Send invitation** and invite the staff member's email. The staff member must open the invitation link and create their own password before using email/password login. If the invite link has expired, send a new invitation.
+2. In SQL Editor, add the staff member by the email shown in **Authentication → Users**. This avoids using a Team member ID, which is not an Auth user ID:
 
 ```sql
-insert into public.schedule_admins (user_id)
-values ('PASTE-AUTH-USER-UUID-HERE');
+do $$
+declare
+  staff_user_id uuid;
+  staff_email text := 'STAFF-EMAIL-HERE';
+begin
+  select id into staff_user_id
+  from auth.users
+  where lower(email) = lower(trim(staff_email));
+
+  if staff_user_id is null then
+    raise exception 'Email % is not in Supabase Auth Users. Invite the user in Authentication → Users first.', staff_email;
+  end if;
+
+  insert into public.schedule_admins (user_id)
+  values (staff_user_id)
+  on conflict (user_id) do nothing;
+end;
+$$;
 ```
 
-The admin page checks this table after sign-in, and database policies independently enforce the same authorization for writes. Do not add an admin email or UUID to browser code.
+The admin page checks this table after sign-in, and database policies independently enforce the same authorization for writes. Do not add an admin email or UUID to browser code. In **Authentication → URL Configuration**, set the Site URL to `https://dolan-bareng-kang-pir.vercel.app` and add `https://dolan-bareng-kang-pir.vercel.app/admin/tour-packages` to Redirect URLs so invitation and password links return to the admin page.
 
 ## 3. Enable partner management
 
