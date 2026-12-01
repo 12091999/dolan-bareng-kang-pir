@@ -191,6 +191,8 @@ export function TourPackages({ lang, schedules, packagePrice, entranceFee }: { l
                     tourId={tourPackage.position === 1 ? "route-south" : tourPackage.position === 2 ? "route-west" : "route-north"}
                     tourName={tourPackage.title}
                     bookingType="package"
+                    tripDays={tourPackage.days.length}
+                    reservedTours={tourPackage.position === 1 ? ["djawatan", "pulau-merah", "ijen"] : tourPackage.position === 2 ? ["tabuhan", "djawatan", "ijen"] : ["djawatan", "ijen", "pulau-merah"]}
                     lang={lang}
                   >
                     <Button className="w-full bg-green-700 hover:bg-green-800">{isIndonesian ? "Pilih tanggal & pesan paket" : "Choose date & book package"}</Button>

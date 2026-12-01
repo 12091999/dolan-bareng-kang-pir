@@ -14,12 +14,16 @@ export function AvailabilityBooking({
   tourId,
   tourName,
   bookingType = "individual",
+  tripDays = 1,
+  reservedTours = [],
   lang = "id",
   children,
 }: {
   tourId: string
   tourName: string
   bookingType?: "individual" | "package"
+  tripDays?: number
+  reservedTours?: string[]
   lang?: string
   children: ReactNode
 }) {
@@ -92,6 +96,8 @@ export function AvailabilityBooking({
       p_customer_name: name.trim(),
       p_phone: phone.trim(),
       p_email: email.trim() || null,
+      p_trip_days: tripDays,
+      p_reserved_tours: reservedTours,
     })
     setLoading(false)
     if (rpcError) {
@@ -99,7 +105,9 @@ export function AvailabilityBooking({
         ? (isId ? "Maaf, slot ini baru saja penuh. Pilih waktu lain." : "Sorry, this slot just filled. Choose another time.")
         : rpcError.message.includes("INVALID_PARTY_SIZE")
           ? (isId ? "Jumlah peserta maksimal 4 orang per slot." : "A maximum of 4 guests can book each slot.")
-          : (isId ? "Reservasi gagal disimpan. Silakan coba lagi." : "Could not save the reservation. Please try again."))
+          : rpcError.message.includes("DATE_BLOCKED")
+            ? (isId ? "Tanggal perjalanan ini baru saja dipesan. Silakan pilih tanggal lain." : "These trip dates were just reserved. Please choose different dates.")
+            : (isId ? "Reservasi gagal disimpan. Silakan coba lagi." : "Could not save the reservation. Please try again."))
       const { data: refreshed } = await supabase.rpc("get_tour_slots", { p_tour_id: tourId, p_booking_type: bookingType, p_date: date })
       const minimumPartySize = bookingType === "package" ? 4 : 1
       setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize))
@@ -125,10 +133,10 @@ export function AvailabilityBooking({
         {confirmation ? (
           <div className="space-y-3 rounded-xl bg-emerald-50 p-5 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-100">
             <CheckCircle2 className="h-8 w-8 text-emerald-600" />
-            <p className="font-semibold">{isId ? "Slot telah diamankan." : "Your slot is reserved."}</p>
+            <p className="font-semibold">{isId ? "Permintaan pesanan tercatat dan menunggu persetujuan admin." : "Your booking request is received and waiting for admin approval."}</p>
             <p className="text-sm">{isId ? "Kode reservasi" : "Reservation code"}: <strong>{confirmation}</strong></p>
             <p className="text-sm">{date} · {time} · {partySize} {isId ? "orang" : "guests"} · {money.format(price * partySize)}</p>
-            <p className="text-xs opacity-80">{isId ? "Simpan kode ini dan hubungi pemandu untuk konfirmasi pembayaran." : "Keep this code and contact your guide to confirm payment."}</p>
+            <p className="text-xs opacity-80">{isId ? "Tanggal akan diumumkan sebagai terbooking setelah admin menyetujui pesanan." : "Dates will be announced as booked after an admin approves the request."}</p>
           </div>
         ) : (
           <form className="space-y-4" onSubmit={submit}>
@@ -153,7 +161,7 @@ export function AvailabilityBooking({
             <div className="space-y-2"><Label htmlFor={`booking-email-${tourId}`}>Email ({isId ? "opsional" : "optional"})</Label><Input id={`booking-email-${tourId}`} type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></div>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             <Button type="submit" className="w-full" disabled={loading || !date || !time || !slots.some((slot) => slot.slot_label === time && slot.slots_remaining >= partySize)}>{loading ? (isId ? "Menyimpan…" : "Saving…") : (isId ? "Amankan slot" : "Reserve this slot")}</Button>
-            <p className="text-xs text-muted-foreground">{isId ? "Slot diperbarui secara langsung. Pemesanan berhasil langsung mengurangi kapasitas tanggal dan waktu tersebut." : "Live availability. A successful booking immediately reduces capacity for that date and time."}</p>
+            <p className="text-xs text-muted-foreground">{isId ? "Permintaan yang menunggu persetujuan menahan kapasitas. Notifikasi terbooking muncul setelah admin menyetujui." : "Pending requests hold capacity. The booked notice appears after admin approval."}</p>
           </form>
         )}
       </DialogContent>

@@ -14,7 +14,7 @@ The seed uses `ON CONFLICT DO NOTHING`, so rerunning it will not overwrite edits
 
 ## Booking dates and availability
 
-In the same Supabase project's **SQL Editor**, run [`supabase/tour-bookings.sql`](../supabase/tour-bookings.sql). The script creates the reservation table and booking RPCs. The Explore page and admin editor use `get_tour_available_dates` to show dates with remaining capacity during the next 30 days; both use the same reservation data and rules. Each date/time slot has capacity for four guests, and packages require all four places.
+In the same Supabase project's **SQL Editor**, run [`supabase/tour-bookings.sql`](../supabase/tour-bookings.sql), then run [`supabase/tour-booking-approval.sql`](../supabase/tour-booking-approval.sql). The approval script upgrades existing installations and adds pending, approved, and rejected order states. Pending orders hold the selected availability; only approved orders create public notices. Approve or reject orders at `/admin/bookings` with an account already listed in `schedule_admins`. An individual order closes that destination for the selected date. A package order closes all destinations for each day in its selected trip length. The Explore page refreshes approved notices and availability while open.
 
 ## 2. Create an admin account
 

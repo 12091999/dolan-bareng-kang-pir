@@ -1,12 +1,13 @@
 
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { MapPin, ArrowRight, CalendarDays } from "lucide-react"
+import { MapPin, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { formatPrice, getOnePersonLabel } from "@/lib/currency"
 import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
 import { AvailabilityBooking } from "@/components/availability-booking"
 import { AvailabilityPreview } from "@/components/availability-preview"
+import { BookingNotices } from "@/components/booking-notices"
 
 interface FeaturedDestinationsProps {
   lang: string
@@ -48,7 +49,7 @@ export async function FeaturedDestinations({
   dict,
   showBookingActions = false,
 }: FeaturedDestinationsProps) {
-  const currentLang = ["id", "en", "en-au", "de", "zh", "ja", "ko", "fr", "nl", "ru", "ka"].includes(lang)
+  const currentLang = ["id", "en"].includes(lang)
     ? lang
     : "en"
   const dayTourPrice = showBookingActions
@@ -74,12 +75,7 @@ export async function FeaturedDestinations({
           </p>
         </div>
 
-        {!showBookingActions ? <div role="note" className="mb-8 flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:mb-10 sm:px-5 sm:py-4">
-          <CalendarDays className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-          <p>{currentLang === "id"
-            ? "Catatan: tanggal 24–26 Desember 2026 sudah terbooking untuk semua destinasi."
-            : "Notice: December 24–26, 2026 are booked for all destinations."}</p>
-        </div> : null}
+        {showBookingActions ? <BookingNotices lang={currentLang} /> : null}
 
         {/* Destinations Grid */}
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
@@ -118,7 +114,7 @@ export async function FeaturedDestinations({
                   </h3>
 
                   <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {dict.site.destinations[["", "ijen", "djawatan", "bangsring", "teluk"][destination.id]] ?? destination.description}
+                    {dict.site.destinations[["", "ijen", "djawatan", "bangsring", "teluk", "tabuhan", "merah"][destination.id]] ?? destination.description}
                   </p>
                 </div>
 

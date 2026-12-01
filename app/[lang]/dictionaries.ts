@@ -181,7 +181,7 @@ const aboutBrandTranslations: Partial<Record<SupportedLanguage, Record<string, u
 const defaultSite = {
   site: {
     home: { kicker: "Discover the beauty of East Java", title: "Explore Banyuwangi", description: "Discover breathtaking landscapes, tropical beaches, beautiful forests, and unforgettable adventures in Banyuwangi, Indonesia.", explore: "Explore Destinations", aboutKicker: "About Banyuwangi", aboutTitle: "Experience the Wonders of Banyuwangi", aboutDescription: "From Ijen Crater's spectacular blue fire to the peaceful Djawatan Forest and the clear waters of Bangsring Beach, Banyuwangi offers extraordinary experiences for every traveler." },
-    destinations: { kicker: "Explore Indonesia", title: "Featured Destinations", description: "Discover beautiful destinations and unforgettable experiences in Banyuwangi, East Java.", explore: "Explore", viewAll: "View All Destinations", ijen: "Discover the rare blue fire and breathtaking turquoise crater lake.", djawatan: "Explore a magical forest surrounded by giant trembesi trees.", bangsring: "Enjoy pristine beaches, crystal-clear waters, and marine activities.", teluk: "Discover a hidden paradise in Meru Betiri National Park." },
+    destinations: { kicker: "Explore Indonesia", title: "Featured Destinations", description: "Discover beautiful destinations and unforgettable experiences in Banyuwangi, East Java.", explore: "Explore", viewAll: "View All Destinations", ijen: "Discover the rare blue fire and breathtaking turquoise crater lake.", djawatan: "Explore a magical forest surrounded by giant trembesi trees.", bangsring: "Enjoy pristine beaches, crystal-clear waters, and marine activities.", teluk: "Discover a hidden paradise in Meru Betiri National Park.", tabuhan: "Reach this clear-water island by boat from Bangsring and enjoy snorkeling and beach time.", merah: "Spend a day on the south coast at a beach known for its red offshore hill and sunset views." },
     detail: { about: "About This Destination", itinerary: "Tour Itinerary", included: "What's Included", maxPeople: "Max {count} people", maxPeopleLabel: "Max People", startingPrice: "Starting price", perPerson: "Per person", duration: "Duration", rating: "Rating", location: "Location", contact: "Contact Us", back: "Back to Destinations", notFound: "Destination Not Found", notFoundDescription: "The destination you are looking for is unavailable.", backHome: "Back to Home" },
     footer: { destinations: "Destinations", company: "Company", support: "Support", about: "About Us", careers: "Careers", press: "Press", blog: "Blog", partners: "Partners", help: "Help Center", contact: "Contact Us", privacy: "Privacy Policy", terms: "Terms of Service", cancellation: "Cancellation Policy", copyright: "All rights reserved." },
     about: { stats: ["Happy Travelers", "Tours", "Years Experience", "Expert Guides"], team: [["Founder & CEO", "15 years of experience in the tourism industry"], ["Operations Manager", "Cultural tours specialist"], ["Mountain Tours Expert", "Mountaineering instructor and guide"]], whyTitle: "Why Choose Us?", features: [["Quality", "High quality service"], ["Experience", "More than 8 years of experience"], ["Languages", "Multilingual guides"], ["Care", "Personal approach"]] },
@@ -232,6 +232,32 @@ export async function getDictionary(locale: SupportedLanguage) {
     ka: "Dolan Bareng Kang Pir helps international visitors discover Banyuwangi's nature, culture and local experiences.",
   }
   return merge(withAboutCopy, {
+    ...(locale === "id" ? {
+      site: {
+        home: {
+          kicker: "Temukan keindahan Jawa Timur",
+          title: "Jelajahi Banyuwangi",
+          description: "Nikmati lanskap yang memukau, pantai tropis, hutan yang indah, dan petualangan berkesan di Banyuwangi, Indonesia.",
+          explore: "Jelajahi Destinasi",
+          aboutKicker: "Tentang Banyuwangi",
+          aboutTitle: "Rasakan Keindahan Banyuwangi",
+          aboutDescription: "Dari api biru Kawah Ijen hingga Hutan Djawatan yang tenang dan perairan jernih Pantai Bangsring, Banyuwangi menawarkan pengalaman luar biasa bagi setiap wisatawan.",
+        },
+        destinations: {
+          kicker: "Jelajahi Indonesia",
+          title: "Destinasi Pilihan",
+          description: "Temukan destinasi indah dan pengalaman berkesan di Banyuwangi, Jawa Timur.",
+          explore: "Jelajahi",
+          viewAll: "Lihat Semua Destinasi",
+          ijen: "Temukan api biru yang langka dan danau kawah berwarna toska yang memukau.",
+          djawatan: "Jelajahi hutan ajaib yang dikelilingi pohon trembesi raksasa.",
+          bangsring: "Nikmati pantai yang asri, air jernih, dan beragam aktivitas bahari.",
+          teluk: "Temukan surga tersembunyi di Taman Nasional Meru Betiri.",
+          tabuhan: "Kunjungi pulau berair jernih dengan perahu dari Bangsring, lalu nikmati pantai dan snorkeling.",
+          merah: "Nikmati sehari di pantai selatan yang terkenal dengan bukit merah di lepas pantai dan pemandangan matahari terbenam.",
+        },
+      },
+    } : {}),
     nav: { tours: navLabels[locale] ?? navLabels.en },
     footer: { brandName: "Dolan Bareng Kang Pir", description: footerDescriptions[locale] ?? footerDescriptions.en },
   })
