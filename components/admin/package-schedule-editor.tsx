@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, type FormEvent } from "react"
-import { ArrowLeft, LogOut, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
+import { ArrowLeft, ChevronDown, LogOut, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
 import Link from "next/link"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { Button } from "@/components/ui/button"
@@ -43,6 +43,7 @@ export function PackageScheduleEditor() {
   const [client, setClient] = useState<SupabaseClient | null>(null)
   const [pageState, setPageState] = useState<PageState>("starting")
   const [records, setRecords] = useState<PackageScheduleRecord[]>([])
+  const [activePackageId, setActivePackageId] = useState<string | null>(null)
   const [drafts, setDrafts] = useState<Record<string, PackageScheduleRecord>>({})
   const [idrInputs, setIdrInputs] = useState<Record<string, string>>({})
   const [usdToIdrRate, setUsdToIdrRate] = useState<number | null>(null)
@@ -134,6 +135,7 @@ export function PackageScheduleEditor() {
         includes: Array.isArray(record.includes) ? record.includes as string[] : [],
       }))
       setRecords(loaded)
+      setActivePackageId((current) => current ?? loaded[0]?.id ?? null)
       setDrafts(Object.fromEntries(loaded.map((record) => [record.id, cloneRecord(record)])))
       setPageState("ready")
     }
@@ -319,8 +321,17 @@ export function PackageScheduleEditor() {
           if (!draft) return null
           return (
             <Card key={record.id}>
-              <CardHeader><CardTitle className="text-xl">{record.title}</CardTitle></CardHeader>
-              <CardContent className="space-y-7">
+              <CardHeader className="flex-row items-center justify-between gap-3 py-4">
+                <div className="min-w-0"><CardTitle className="text-lg">{record.title}</CardTitle><p className="mt-1 text-sm text-muted-foreground">{draft.days.length} hari · {draft.includes.length} fasilitas</p></div>
+                <Button type="button" variant="outline" size="sm" onClick={() => setActivePackageId((current) => current === record.id ? null : record.id)} aria-expanded={activePackageId === record.id}>
+                  {activePackageId === record.id ? "Tutup" : "Edit paket"}<ChevronDown className={`ml-2 h-4 w-4 transition-transform ${activePackageId === record.id ? "rotate-180" : ""}`} />
+                </Button>
+              </CardHeader>
+              {activePackageId === record.id ? <CardContent className="space-y-7">
+                <div className="sticky top-2 z-10 flex flex-col-reverse gap-2 rounded-lg border bg-background/95 p-3 backdrop-blur sm:flex-row sm:justify-end">
+                  <Button type="button" variant="outline" onClick={() => cancelRecord(record.id)} disabled={savingId === record.id}><RotateCcw className="mr-2 h-4 w-4" />Batalkan</Button>
+                  <Button type="button" onClick={() => void saveRecord(record.id)} disabled={savingId === record.id} className="sm:min-w-36"><Save className="mr-2 h-4 w-4" />{savingId === record.id ? "Menyimpan…" : "Simpan paket"}</Button>
+                </div>
                 <div className="space-y-2"><Label htmlFor={`${record.id}-title`}>Nama paket</Label><Input id={`${record.id}-title`} value={draft.title} onChange={(event) => updateDraft(record.id, (current) => ({ ...current, title: event.target.value }))} /></div>
 
                 <section className="space-y-3">
@@ -382,15 +393,14 @@ export function PackageScheduleEditor() {
                   ))}
                 </section>
 
-                <div className="flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-end">
-                  <Button type="button" variant="outline" onClick={() => cancelRecord(record.id)} disabled={savingId === record.id}><RotateCcw className="mr-2 h-4 w-4" />Batalkan perubahan</Button>
-                  <Button type="button" onClick={() => void saveRecord(record.id)} disabled={savingId === record.id} className="sm:min-w-36"><Save className="mr-2 h-4 w-4" />{savingId === record.id ? "Menyimpan…" : "Simpan paket"}</Button>
-                </div>
-              </CardContent>
+              </CardContent> : null}
             </Card>
           )
         }) : null}
-        {pageState === "ready" ? <PartnerManager /> : null}
+        {pageState === "ready" ? <details className="group rounded-xl border border-white/20 bg-slate-950/35 p-4 text-white backdrop-blur">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">Kelola mitra tempat makan & penginapan<ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" /></summary>
+          <div className="mt-5"><PartnerManager /></div>
+        </details> : null}
       </div>
     </main>
   )
