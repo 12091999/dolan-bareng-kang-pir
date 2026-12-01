@@ -10,6 +10,15 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 
 type Slot = { slot_label: string; slots_remaining: number }
 
+function formatTravelDate(value: string, isId: boolean) {
+  const [year, month, day] = value.split("-").map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day, 12))
+  return new Intl.DateTimeFormat(isId ? "id-ID" : "en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(date)
+}
+
 export function AvailabilityBooking({
   tourId,
   tourName,
@@ -39,6 +48,7 @@ export function AvailabilityBooking({
   const [email, setEmail] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const [dateBooked, setDateBooked] = useState(false)
   const [confirmation, setConfirmation] = useState("")
   const supabase = useMemo(() => createSupabaseBrowserClient(), [])
   const price = isPackage ? 550000 : 300000
@@ -50,6 +60,7 @@ export function AvailabilityBooking({
     let active = true
     setError("")
     setTime("")
+    setDateBooked(false)
     const fetchSlots = async () => {
       const { data, error: rpcError } = await supabase.rpc("get_tour_slots", {
         p_tour_id: tourId,
@@ -62,10 +73,10 @@ export function AvailabilityBooking({
         setError(isId ? "Jadwal belum tersedia. Silakan hubungi kami untuk konfirmasi." : "Availability is unavailable. Please contact us to confirm.")
         return
       }
-      const minimumPartySize = bookingType === "package" ? 4 : 1
+      const minimumPartySize = isPackage ? 4 : partySize
       const available = ((data ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize)
       setSlots(available)
-      if (available.length === 0) setError(isId ? "Slot tanggal ini penuh. Silakan pilih tanggal lain." : "This date is fully booked. Please choose another date.")
+      setDateBooked(available.length === 0)
     }
     void fetchSlots()
     const interval = window.setInterval(() => void fetchSlots(), 20000)
@@ -76,7 +87,7 @@ export function AvailabilityBooking({
       window.clearInterval(interval)
       window.removeEventListener("focus", onFocus)
     }
-  }, [open, date, supabase, tourId, bookingType, isId])
+  }, [open, date, partySize, supabase, tourId, bookingType, isId, isPackage])
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -101,15 +112,15 @@ export function AvailabilityBooking({
     })
     setLoading(false)
     if (rpcError) {
-      setError(rpcError.message.includes("SLOT_FULL")
-        ? (isId ? "Maaf, slot ini baru saja penuh. Pilih waktu lain." : "Sorry, this slot just filled. Choose another time.")
+      const dateBecameUnavailable = rpcError.message.includes("SLOT_FULL") || rpcError.message.includes("DATE_BLOCKED")
+      setDateBooked(dateBecameUnavailable)
+      setError(dateBecameUnavailable
+        ? ""
         : rpcError.message.includes("INVALID_PARTY_SIZE")
           ? (isId ? "Jumlah peserta maksimal 4 orang per slot." : "A maximum of 4 guests can book each slot.")
-          : rpcError.message.includes("DATE_BLOCKED")
-            ? (isId ? "Tanggal perjalanan ini baru saja dipesan. Silakan pilih tanggal lain." : "These trip dates were just reserved. Please choose different dates.")
-            : (isId ? "Reservasi gagal disimpan. Silakan coba lagi." : "Could not save the reservation. Please try again."))
+          : (isId ? "Reservasi gagal disimpan. Silakan coba lagi." : "Could not save the reservation. Please try again."))
       const { data: refreshed } = await supabase.rpc("get_tour_slots", { p_tour_id: tourId, p_booking_type: bookingType, p_date: date })
-      const minimumPartySize = bookingType === "package" ? 4 : 1
+      const minimumPartySize = isPackage ? 4 : partySize
       setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize))
       setTime("")
       return
@@ -117,7 +128,7 @@ export function AvailabilityBooking({
     const record = Array.isArray(data) ? data[0] : data
     setConfirmation(String(record?.reservation_code ?? ""))
     const { data: refreshed } = await supabase.rpc("get_tour_slots", { p_tour_id: tourId, p_booking_type: bookingType, p_date: date })
-    const minimumPartySize = bookingType === "package" ? 4 : 1
+    const minimumPartySize = isPackage ? 4 : partySize
     setSlots(((refreshed ?? []) as Slot[]).filter((slot) => Number(slot.slots_remaining) >= minimumPartySize))
   }
 
@@ -147,14 +158,21 @@ export function AvailabilityBooking({
 
             {date && <div className="space-y-2">
               <Label><Clock3 className="h-4 w-4" />{isId ? "Waktu mulai · kuota orang tersisa" : "Start time · guest spots left"}</Label>
-              {slots.length ? <div className="grid grid-cols-2 gap-2">{slots.map((slot) => <button key={slot.slot_label} type="button" onClick={() => setTime(slot.slot_label)} className={`rounded-lg border p-3 text-left text-sm transition-colors ${time === slot.slot_label ? "border-primary bg-primary/10" : "hover:border-primary/50"}`}><span className="block font-semibold">{slot.slot_label}</span><span className="text-xs text-muted-foreground">{slot.slots_remaining} {isId ? "tersisa" : "remaining"}</span></button>)}</div> : <p className="text-sm text-muted-foreground">{error || (isId ? "Memuat jadwal…" : "Loading availability…")}</p>}
+              {slots.length ? <div className="grid grid-cols-2 gap-2">{slots.map((slot) => <button key={slot.slot_label} type="button" onClick={() => setTime(slot.slot_label)} className={`rounded-lg border p-3 text-left text-sm transition-colors ${time === slot.slot_label ? "border-primary bg-primary/10" : "hover:border-primary/50"}`}><span className="block font-semibold">{slot.slot_label}</span><span className="text-xs text-muted-foreground">{slot.slots_remaining} {isId ? "tersisa" : "remaining"}</span></button>)}</div> : !dateBooked ? <p className="text-sm text-muted-foreground">{error || (isId ? "Memuat jadwal…" : "Loading availability…")}</p> : null}
             </div>}
 
             <div className="space-y-2">
-              <Label htmlFor={`booking-party-${tourId}`}><Users className="h-4 w-4" />{isId ? "Jumlah peserta" : "Guests"}</Label>
+              <Label htmlFor={`booking-party-${tourId}`}><Users className="h-4 w-4" />{isId ? "Jumlah orang" : "Number of people"}</Label>
               <Input id={`booking-party-${tourId}`} type="number" min={isPackage ? 4 : 1} max={4} required value={partySize} onChange={(event) => setPartySize(Number(event.target.value))} />
               <p className="text-xs text-muted-foreground">{isPackage ? (isId ? "Paket untuk 4 orang · kuota maksimal 4 orang per slot" : "Package for 4 guests · maximum 4 guests per slot") : (isId ? "Maksimal 4 orang per slot · IDR 300.000/orang" : "Maximum 4 guests per slot · IDR 300,000/person")} · Total: {money.format(price * partySize)}</p>
             </div>
+
+            {dateBooked ? <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+              <p>{isId
+                ? `Tanggal ${formatTravelDate(date, isId)} sudah terpesan untuk ${partySize} orang. Mau ganti tanggal lain?`
+                : `${formatTravelDate(date, isId)} is already booked for ${partySize} people. Would you like to choose another date?`}</p>
+              <Button type="button" size="sm" variant="outline" onClick={() => { setDate(""); setDateBooked(false); setError("") }}>{isId ? "Ganti tanggal" : "Choose another date"}</Button>
+            </div> : null}
 
             <div className="space-y-2"><Label htmlFor={`booking-name-${tourId}`}>{isId ? "Nama lengkap" : "Full name"}</Label><Input id={`booking-name-${tourId}`} autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} /></div>
             <div className="space-y-2"><Label htmlFor={`booking-phone-${tourId}`}>{isId ? "Nomor WhatsApp" : "WhatsApp number"}</Label><Input id={`booking-phone-${tourId}`} type="tel" autoComplete="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} /></div>
