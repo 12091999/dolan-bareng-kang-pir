@@ -44,6 +44,8 @@ The checked-in `.env.example` has the variable names without values. Never put a
 
 For the production site, add both variables in **Vercel → Project Settings → Environment Variables**, select the Production environment, then redeploy. Add Preview only if you want the editor and database enabled in preview deployments too.
 
+To let staff create or reset their password from the admin login, add `https://dolan-bareng-kang-pir.vercel.app/admin/tour-packages` under **Supabase → Authentication → URL Configuration → Redirect URLs**. The email link returns to the admin page, where the staff member can set a new password.
+
 ## 5. Use the editor
 
 Open `/admin/tour-packages`, sign in with the Auth account, and edit each package's name, IDR and USD prices, days, time/activity rows, and included items. Use **Simpan paket** to save or **Batalkan perubahan** to reload the last saved values. The **Paket Wisata & Jadwal** cards update automatically while `/id/explore` is open. Prices can be left blank until they are set.

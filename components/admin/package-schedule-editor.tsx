@@ -51,6 +51,8 @@ export function PackageScheduleEditor() {
   const [rateUnavailable, setRateUnavailable] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+  const [recoveryMode, setRecoveryMode] = useState(false)
   const [busy, setBusy] = useState(false)
   const [savingId, setSavingId] = useState<string | null>(null)
   const [message, setMessage] = useState("")
@@ -152,7 +154,12 @@ export function PackageScheduleEditor() {
       }
     })
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setRecoveryMode(true)
+        setPageState("signed-out")
+        return
+      }
       if (!session) {
         setRecords([])
         setDrafts({})
@@ -175,7 +182,60 @@ export function PackageScheduleEditor() {
     setMessage("")
     const { error } = await client.auth.signInWithPassword({ email: email.trim(), password })
     setBusy(false)
-    if (error) setMessage(`Gagal masuk. ${error.message}`)
+    if (error) {
+      const normalizedMessage = error.message.toLowerCase()
+      if (normalizedMessage.includes("invalid login credentials")) {
+        setMessage("Email atau kata sandi salah. Jika akun baru diundang, buka tautan undangan dari email terlebih dahulu atau gunakan tombol untuk mengatur kata sandi.")
+      } else if (normalizedMessage.includes("email not confirmed")) {
+        setMessage("Email akun ini belum dikonfirmasi. Buka tautan undangan atau konfirmasi yang dikirim Supabase ke email tersebut.")
+      } else {
+        setMessage(`Gagal masuk. ${error.message}`)
+      }
+    }
+  }
+
+  async function handleSendPasswordLink() {
+    if (!client) return
+    if (!email.trim()) {
+      setMessage("Masukkan email akun staf terlebih dahulu.")
+      return
+    }
+    setBusy(true)
+    setMessage("")
+    const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/admin/tour-packages`,
+    })
+    setBusy(false)
+    if (error) {
+      setMessage(`Tautan pengaturan kata sandi belum dapat dikirim. ${error.message}`)
+      return
+    }
+    setMessage("Jika email terdaftar di Supabase Auth, tautan untuk membuat atau mengatur ulang kata sandi akan dikirim. Periksa juga folder spam.")
+  }
+
+  async function handleSetPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!client) return
+    if (password.length < 6) {
+      setMessage("Kata sandi baru minimal 6 karakter.")
+      return
+    }
+    if (password !== confirmPassword) {
+      setMessage("Konfirmasi kata sandi belum sama.")
+      return
+    }
+    setBusy(true)
+    setMessage("")
+    const { error } = await client.auth.updateUser({ password })
+    setBusy(false)
+    if (error) {
+      setMessage(`Kata sandi belum berhasil diatur. ${error.message}`)
+      return
+    }
+    setRecoveryMode(false)
+    setPassword("")
+    setConfirmPassword("")
+    setMessage("Kata sandi berhasil diatur. Memeriksa izin admin…")
   }
 
   async function handleLogout() {
@@ -293,12 +353,19 @@ export function PackageScheduleEditor() {
 
         {pageState === "signed-out" ? (
           <Card className="mx-auto w-full max-w-md border-emerald-100/80 bg-gradient-to-br from-emerald-50/95 via-sky-50/95 to-amber-50/95 shadow-2xl backdrop-blur dark:from-emerald-950/90 dark:via-slate-900/95 dark:to-sky-950/90"><CardHeader><CardTitle>Masuk sebagai admin</CardTitle><p className="text-sm text-muted-foreground">Siap mengatur perjalanan berikutnya?</p></CardHeader><CardContent>
-            <form className="space-y-4" onSubmit={handleLogin}>
+            {recoveryMode ? <form className="space-y-4" onSubmit={handleSetPassword}>
+              <p className="text-sm text-muted-foreground">Buat kata sandi baru untuk akun staf Anda.</p>
+              <div className="space-y-2"><Label htmlFor="admin-password">Kata sandi baru</Label><Input id="admin-password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={6} /></div>
+              <div className="space-y-2"><Label htmlFor="admin-password-confirm">Ulangi kata sandi baru</Label><Input id="admin-password-confirm" type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={6} /></div>
+              {message ? <p role="alert" className="text-sm text-destructive">{message}</p> : null}
+              <Button className="w-full" type="submit" disabled={busy}>{busy ? "Menyimpan…" : "Atur kata sandi"}</Button>
+            </form> : <form className="space-y-4" onSubmit={handleLogin}>
               <div className="space-y-2"><Label htmlFor="admin-email">Email</Label><Input id="admin-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required /></div>
               <div className="space-y-2"><Label htmlFor="admin-password">Kata sandi</Label><Input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></div>
               {message ? <p role="alert" className="text-sm text-destructive">{message}</p> : null}
               <Button className="w-full" type="submit" disabled={busy}>{busy ? "Memeriksa…" : "Masuk"}</Button>
-            </form>
+              <Button className="w-full" type="button" variant="ghost" onClick={() => void handleSendPasswordLink()} disabled={busy}>Belum punya kata sandi? Kirim tautan pengaturan</Button>
+            </form>}
           </CardContent></Card>
         ) : null}
 
