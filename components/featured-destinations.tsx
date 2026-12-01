@@ -1,11 +1,8 @@
 
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { MapPin, ArrowRight } from "lucide-react"
+import { MapPin, ArrowRight, CalendarDays } from "lucide-react"
 import Link from "next/link"
-import { formatPrice, getOnePersonLabel } from "@/lib/currency"
-import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
-import { AvailabilityBooking } from "@/components/availability-booking"
 
 interface FeaturedDestinationsProps {
   lang: string
@@ -20,7 +17,6 @@ const destinations = [
     image: "/ijen.jpg",
     description:
       "Discover the spectacular blue fire and breathtaking turquoise crater lake.",
-    price: 300000,
   },
   {
     id: 2,
@@ -29,7 +25,6 @@ const destinations = [
     image: "/djawatan.jpg",
     description:
       "Explore a magical forest surrounded by giant and ancient trembesi trees.",
-    price: 300000,
   },
   {
     id: 3,
@@ -38,21 +33,18 @@ const destinations = [
     image: "/bangsring-underwater.jpg",
     description:
       "Enjoy pristine beaches, crystal-clear waters, and exciting marine activities.",
-    price: 300000,
   },
-  { id: 5, name: "Tabuhan Island", country: "Bangsring, Banyuwangi, Indonesia", image: "/pulau-tabuhan.jpg", description: "Reach this clear-water island by boat from Bangsring and enjoy snorkeling and beach time.", price: 300000 },
-  { id: 6, name: "Pulau Merah", country: "Pesanggaran, Banyuwangi, Indonesia", image: "/pulau-merah.jpg", description: "Spend a day at the south-coast beach known for its red offshore hill and sunset views.", price: 300000 },
+  { id: 5, name: "Tabuhan Island", country: "Bangsring, Banyuwangi, Indonesia", image: "/pulau-tabuhan.jpg", description: "Reach this clear-water island by boat from Bangsring and enjoy snorkeling and beach time." },
+  { id: 6, name: "Pulau Merah", country: "Pesanggaran, Banyuwangi, Indonesia", image: "/pulau-merah.jpg", description: "Spend a day at the south-coast beach known for its red offshore hill and sunset views." },
 ]
 
-export async function FeaturedDestinations({
+export function FeaturedDestinations({
   lang,
   dict,
 }: FeaturedDestinationsProps) {
   const currentLang = ["id", "en", "en-au", "de", "zh", "ja", "ko", "fr", "nl", "ru", "ka"].includes(lang)
     ? lang
     : "en"
-  const prices = await Promise.all(destinations.map(({ price }) => formatPrice(price, "IDR", currentLang as SupportedLanguage)))
-
   return (
     <section id="destinations" className="bg-background py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -70,6 +62,13 @@ export async function FeaturedDestinations({
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             {dict.site.destinations.description}
           </p>
+        </div>
+
+        <div role="note" className="mb-8 flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:mb-10 sm:px-5 sm:py-4">
+          <CalendarDays className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <p>{currentLang === "id"
+            ? "Catatan: tanggal 24–26 Desember 2026 sudah terbooking untuk semua destinasi."
+            : "Notice: December 24–26, 2026 are booked for all destinations."}</p>
         </div>
 
         {/* Destinations Grid */}
@@ -113,11 +112,7 @@ export async function FeaturedDestinations({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                  <span className="text-sm font-semibold text-primary">
-                    {dict.tours.from} {prices[index].formatted} {getOnePersonLabel(currentLang as SupportedLanguage)}
-                  </span>
-
+                <div className="flex items-center justify-end border-t border-border pt-4">
                   <span className="inline-flex items-center text-sm font-medium text-foreground group-hover:text-primary">
                     {dict.site.destinations.explore}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -126,13 +121,6 @@ export async function FeaturedDestinations({
               </div>
             </Card>
             </Link>
-            <AvailabilityBooking
-              tourId={({ 1: "ijen", 2: "djawatan", 3: "bangsring", 5: "tabuhan", 6: "pulau-merah" } as Record<number, string>)[destination.id] ?? "ijen"}
-              tourName={destination.name}
-              lang={currentLang}
-            >
-              <Button variant="outline" className="w-full">{currentLang === "id" ? "Pilih tanggal & pesan" : "Choose date & book"}</Button>
-            </AvailabilityBooking>
             </div>
           ))}
         </div>
