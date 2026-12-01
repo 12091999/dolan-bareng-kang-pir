@@ -1,7 +1,8 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
-import { Check, LogOut, X } from "lucide-react"
+import { ArrowLeft, Check, LogOut, X } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -80,7 +81,11 @@ export function BookingManager() {
   return (
     <main className="mx-auto min-h-screen max-w-5xl space-y-6 px-4 py-10 sm:px-6">
       <header className="flex items-center justify-between gap-3">
-        <div><p className="text-sm text-muted-foreground">Dolan Bareng Kang Pir</p><h1 className="text-3xl font-bold">Persetujuan Pesanan</h1></div>
+        <div className="space-y-2">
+          <Button asChild variant="outline" size="sm"><Link href="/admin/tour-packages"><ArrowLeft className="mr-2 h-4 w-4" />Kembali ke Halaman Admin</Link></Button>
+          <p className="text-sm text-muted-foreground">Dolan Bareng Kang Pir</p>
+          <h1 className="text-3xl font-bold">Persetujuan Pesanan</h1>
+        </div>
         {authenticated ? <Button variant="outline" onClick={async () => { await supabase?.auth.signOut(); setAuthenticated(false) }}><LogOut className="mr-2 h-4 w-4" />Keluar</Button> : null}
       </header>
       {message ? <p role="status" className="rounded-lg border p-3 text-sm">{message}</p> : null}
