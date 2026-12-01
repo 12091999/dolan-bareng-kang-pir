@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
-import { ArrowLeft, ChevronDown, LogOut, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, ChevronDown, LogOut, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
 import Link from "next/link"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { Button } from "@/components/ui/button"
@@ -346,12 +346,14 @@ export function PackageScheduleEditor() {
       <div className="absolute inset-0 bg-[url('/ijen.jpg')] bg-cover bg-center" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-teal-950/80 to-orange-950/70" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl space-y-6">
-        <Link href="/id" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
-          <ArrowLeft className="h-4 w-4" />Kembali
-        </Link>
-        <Link href="/admin/bookings" className="inline-flex min-h-10 items-center rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
-          Persetujuan Pesanan
-        </Link>
+        <nav className="flex items-center justify-between gap-3">
+          <Link href="/id" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
+            <ArrowLeft className="h-4 w-4" />Kembali
+          </Link>
+          <Link href="/admin/bookings" className="inline-flex min-h-10 items-center rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
+            Persetujuan Pesanan<ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </nav>
         <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-amber-300">Dolan Bareng Kang Pir · Jelajah Banyuwangi</p>
