@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { BedDouble, ExternalLink, MapPin, MessageCircle, Utensils } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
@@ -83,7 +84,7 @@ export async function ExtraDestinations({ lang }: { lang: SupportedLanguage }) {
                 <div className="grid sm:grid-cols-2 gap-4 border-t pt-4">
                   <div>
                     <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold"><BedDouble className="h-4 w-4 text-primary" />{text.stay}</h3>
-                    <a className="text-sm font-medium underline-offset-4 hover:underline" href={destination.stayUrl} target="_blank" rel="noreferrer">{destination.stay}</a>
+                    <Link className="text-sm font-medium underline-offset-4 hover:underline" href={destination.stayUrl} target="_blank" rel="noreferrer">{destination.stay}</Link>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text.stayNotes[index]}</p>
                   </div>
                   <div>
@@ -92,9 +93,9 @@ export async function ExtraDestinations({ lang }: { lang: SupportedLanguage }) {
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text.diningNotes[index]}</p>
                   </div>
                 </div>
-                <a href={destination.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                <Link href={destination.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                   {text.verify}<ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                </Link>
                 <AvailabilityPreview
                   tourId={destination.name === "Pulau Merah" ? "pulau-merah" : destination.name === "Baluran National Park" ? "baluran" : destination.name === "Alas Purwo & G-Land" ? "alas-purwo" : destination.name === "Jagir Waterfall" ? "jagir" : "teluk-hijau"}
                   lang={lang}

@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import { CalendarDays, CheckCircle, Clock } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -193,7 +194,7 @@ export function TourPackages({ lang, schedules, packagePrice, entranceFee }: { l
             </Card>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">{text.notice} <a className="font-medium text-primary underline" href="https://ayoketamannasional.kehutanan.go.id/id/taman-wisata-alam/kawah-ijen" target="_blank" rel="noreferrer">Official Ijen operating hours and closure updates</a>.</p>
+        <p className="mt-8 text-sm text-muted-foreground">{text.notice} <Link className="font-medium text-primary underline" href="https://ayoketamannasional.kehutanan.go.id/id/taman-wisata-alam/kawah-ijen" target="_blank" rel="noreferrer">Official Ijen operating hours and closure updates</Link>.</p>
       </div>
     </section>
   )

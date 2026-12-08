@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ArrowUpRight, BedDouble, Bike, Utensils } from "lucide-react"
 import { getDictionary, isSupportedLanguage } from "../dictionaries"
 import { Header } from "@/components/header"
@@ -50,7 +51,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
                         <h3 className="text-lg font-semibold">{partner.name}</h3>
                         {partner.location ? <p className="text-sm font-medium text-primary">{partner.location}</p> : null}
                         {partner.description ? <p className="text-sm text-muted-foreground">{partner.description}</p> : null}
-                        {partner.website_url && /^https?:\/\//i.test(partner.website_url) ? <a className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" href={partner.website_url} target="_blank" rel="noreferrer">{currentLang === "id" ? "Lihat informasi" : "View details"}<ArrowUpRight className="h-4 w-4" /></a> : null}
+                        {partner.website_url && /^https?:\/\//i.test(partner.website_url) ? <Link className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" href={partner.website_url} target="_blank" rel="noreferrer">{currentLang === "id" ? "Lihat informasi" : "View details"}<ArrowUpRight className="h-4 w-4" /></Link> : null}
                       </div>
                     </article>
                   </FadeInOnScroll>)}
@@ -64,7 +65,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
               <h2 className="text-2xl font-semibold">{currentLang === "id" ? "Ingin menjadi mitra?" : "Want to become a partner?"}</h2>
               <p className="mt-2 max-w-2xl text-muted-foreground">{currentLang === "id" ? "Kami terbuka untuk bekerja sama dengan tempat makan, penginapan, dan penyedia rental motor di Banyuwangi." : "We welcome dining, accommodation, and motorbike rental businesses in Banyuwangi."}</p>
             </div>
-            <a href={getWhatsAppUrl(currentLang === "id" ? "Hallo Kang Pir, saya ingin bergabung sebagai mitra. Nama usaha dan layanan kami: " : "Hi Tour Guide, we would like to become a partner. Our business and services: ")} target="_blank" rel="noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green-600 px-5 py-3 font-medium text-white hover:bg-green-700 md:mt-0">{currentLang === "id" ? "Daftar via WhatsApp" : "Contact us on WhatsApp"}</a>
+            <Link href={getWhatsAppUrl(currentLang === "id" ? "Hallo Kang Pir, saya ingin bergabung sebagai mitra. Nama usaha dan layanan kami: " : "Hi Tour Guide, we would like to become a partner. Our business and services: ")} target="_blank" rel="noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green-600 px-5 py-3 font-medium text-white hover:bg-green-700 md:mt-0">{currentLang === "id" ? "Daftar via WhatsApp" : "Contact us on WhatsApp"}</Link>
           </div>
           </FadeInOnScroll>
           <FadeInOnScroll>
@@ -76,7 +77,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
                 <p className="mt-2 max-w-2xl text-muted-foreground">{text.contact}</p>
               </div>
             </div>
-            <a href={getWhatsAppUrl(currentLang === "id" ? "Hallo Kang Pir, saya mencari rental motor roda dua di Banyuwangi." : "Hi Tour Guide, I am looking for a motorbike rental in Banyuwangi.")} target="_blank" rel="noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green-600 px-5 py-3 font-medium text-white hover:bg-green-700 md:mt-0">{currentLang === "id" ? "Pesan via WhatsApp" : "Message us on WhatsApp"}</a>
+            <Link href={getWhatsAppUrl(currentLang === "id" ? "Hallo Kang Pir, saya mencari rental motor roda dua di Banyuwangi." : "Hi Tour Guide, I am looking for a motorbike rental in Banyuwangi.")} target="_blank" rel="noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green-600 px-5 py-3 font-medium text-white hover:bg-green-700 md:mt-0">{currentLang === "id" ? "Pesan via WhatsApp" : "Message us on WhatsApp"}</Link>
           </div>
           </FadeInOnScroll>
         </section>
