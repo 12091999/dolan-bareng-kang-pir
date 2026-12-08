@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS tour_itinerary_items (
   tour_id  UUID NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
   language TEXT NOT NULL CHECK (language IN ('en', 'id')),
   position INTEGER NOT NULL,
-  item     TEXT NOT NULL
+  item     TEXT NOT NULL,
+  UNIQUE (tour_id, language, position)
 );
 
 -- Tour included items
@@ -37,7 +38,8 @@ CREATE TABLE IF NOT EXISTS tour_included_items (
   tour_id  UUID NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
   language TEXT NOT NULL CHECK (language IN ('en', 'id')),
   position INTEGER NOT NULL,
-  item     TEXT NOT NULL
+  item     TEXT NOT NULL,
+  UNIQUE (tour_id, language, position)
 );
 
 -- RLS
@@ -161,7 +163,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (6, '07:00–08:30 — Descend and have the included meal'),
   (7, '08:30–10:00 — Return to Banyuwangi (estimated; traffic may change arrival time)')
 ) AS n(pos, item) WHERE t.slug = 'ijen'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: Indonesian itinerary — Kawah Ijen
@@ -178,7 +180,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (7, '07.00–08.00 — Istirahat, makan, dan coffee break'),
   (8, '08.30–09.00 — Kembali ke penginapan (hotel atau homestay)')
 ) AS n(pos, item) WHERE t.slug = 'ijen'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: English itinerary — Djawatan
@@ -193,7 +195,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (5, '13:00–14:00 — Free time and return preparation'),
   (6, '14:00–15:30 — Return to Banyuwangi (estimated)')
 ) AS n(pos, item) WHERE t.slug = 'djawatan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- SEED: Indonesian itinerary — Djawatan
 INSERT INTO tour_itinerary_items (tour_id, language, position, item)
@@ -205,7 +207,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (4, '14.30 — Makan dan coffee break'),
   (5, '15.00 — Berangkat menuju penginapan (hotel atau homestay)')
 ) AS n(pos, item) WHERE t.slug = 'djawatan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: English itinerary — Bangsring
@@ -220,7 +222,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (5, '12:30–14:30 — Continue exploring; boat and water activities depend on availability'),
   (6, '14:30–16:00 — Return to Banyuwangi (estimated; site operating hours may change)')
 ) AS n(pos, item) WHERE t.slug = 'bangsring'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- SEED: Indonesian itinerary — Bangsring
 INSERT INTO tour_itinerary_items (tour_id, language, position, item)
@@ -236,7 +238,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (8, '16.00–16.30 — Kembali dan bersih-bersih'),
   (9, '17.00 — Berangkat menuju penginapan (hotel atau homestay)')
 ) AS n(pos, item) WHERE t.slug = 'bangsring'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: English itinerary — Teluk Hijau
@@ -252,7 +254,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (6, '14:00–15:00 — Return to Rajegwesi by the agreed boat or trail'),
   (7, '15:00–20:00 — Drive back to Banyuwangi (estimated; road conditions may change timing)')
 ) AS n(pos, item) WHERE t.slug = 'teluk-hijau'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- SEED: Indonesian itinerary — Teluk Hijau
 INSERT INTO tour_itinerary_items (tour_id, language, position, item)
@@ -266,7 +268,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (6, '14.00–15.00 — Kembali ke Rajegwesi dengan perahu atau jalur yang disepakati'),
   (7, '15.00–20.00 — Kembali ke Banyuwangi (estimasi; kondisi jalan dapat mempengaruhi waktu)')
 ) AS n(pos, item) WHERE t.slug = 'teluk-hijau'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: English itinerary — Tabuhan
@@ -282,7 +284,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (6, '13:00 — Return boat to Kampe Beach'),
   (7, '14:00–15:00 — Return to Banyuwangi (estimated)')
 ) AS n(pos, item) WHERE t.slug = 'tabuhan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- SEED: Indonesian itinerary — Tabuhan
 INSERT INTO tour_itinerary_items (tour_id, language, position, item)
@@ -295,7 +297,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (5, '13.00 — Kembali dengan perahu ke Pantai Kampe'),
   (6, '14.00–15.00 — Kembali ke Banyuwangi (perkiraan)')
 ) AS n(pos, item) WHERE t.slug = 'tabuhan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: English itinerary — Pulau Merah
@@ -310,7 +312,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (5, '13:00–15:30 — Relax, explore the shoreline and enjoy the view'),
   (6, '15:30–18:30 — Return to Banyuwangi (estimated)')
 ) AS n(pos, item) WHERE t.slug = 'pulau-merah'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- SEED: Indonesian itinerary — Pulau Merah
 INSERT INTO tour_itinerary_items (tour_id, language, position, item)
@@ -323,7 +325,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (5, '13.30–16.00 — Waktu bermain di tepi pantai dan menikmati sunset'),
   (6, '16.30–17.00 — Bersih-bersih dan berangkat menuju penginapan (hotel atau homestay)')
 ) AS n(pos, item) WHERE t.slug = 'pulau-merah'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: Included items — English
@@ -338,13 +340,13 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (5, 'Gas mask'),
   (6, 'Hiking pole')
 ) AS n(pos, item) WHERE t.slug = 'ijen'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'en', n.pos, n.item FROM tours t,
 (VALUES (1, 'Djawatan entrance ticket'), (2, 'Meal')) AS n(pos, item)
 WHERE t.slug = 'djawatan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'en', n.pos, n.item FROM tours t,
@@ -354,7 +356,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (3, 'Drinking water'),
   (4, 'Travel assistance')
 ) AS n(pos, item) WHERE t.slug = 'bangsring'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'en', n.pos, n.item FROM tours t,
@@ -364,7 +366,7 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (3, 'Drinking water'),
   (4, 'Travel assistance')
 ) AS n(pos, item) WHERE t.slug = 'teluk-hijau'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'en', n.pos, n.item FROM tours t,
@@ -374,13 +376,13 @@ SELECT t.id, 'en', n.pos, n.item FROM tours t,
   (3, 'Meal'),
   (4, 'Snorkeling equipment')
 ) AS n(pos, item) WHERE t.slug = 'tabuhan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'en', n.pos, n.item FROM tours t,
 (VALUES (1, 'Pulau Merah entrance ticket'), (2, 'Meal')) AS n(pos, item)
 WHERE t.slug = 'pulau-merah'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 -- ============================================================
 -- SEED: Included items — Indonesian
@@ -395,13 +397,13 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (5, 'Masker gas'),
   (6, 'Tongkat daki')
 ) AS n(pos, item) WHERE t.slug = 'ijen'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'id', n.pos, n.item FROM tours t,
 (VALUES (1, 'Tiket masuk Djawatan'), (2, 'Makan')) AS n(pos, item)
 WHERE t.slug = 'djawatan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'id', n.pos, n.item FROM tours t,
@@ -411,7 +413,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (3, 'Air minum'),
   (4, 'Bantuan perjalanan')
 ) AS n(pos, item) WHERE t.slug = 'bangsring'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'id', n.pos, n.item FROM tours t,
@@ -421,7 +423,7 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (3, 'Air minum'),
   (4, 'Bantuan perjalanan')
 ) AS n(pos, item) WHERE t.slug = 'teluk-hijau'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'id', n.pos, n.item FROM tours t,
@@ -431,10 +433,10 @@ SELECT t.id, 'id', n.pos, n.item FROM tours t,
   (3, 'Makan'),
   (4, 'Alat selam/snorkeling')
 ) AS n(pos, item) WHERE t.slug = 'tabuhan'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
 
 INSERT INTO tour_included_items (tour_id, language, position, item)
 SELECT t.id, 'id', n.pos, n.item FROM tours t,
 (VALUES (1, 'Tiket masuk Pulau Merah'), (2, 'Makan')) AS n(pos, item)
 WHERE t.slug = 'pulau-merah'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (tour_id, language, position) DO NOTHING;
