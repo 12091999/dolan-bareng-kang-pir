@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { createClient } from "@supabase/supabase-js"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -127,10 +128,12 @@ export async function FeaturedDestinations({
               >
                 <Card data-reveal style={{ transitionDelay: `${Math.min(index, 5) * 90}ms` }} className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
                   <div className="relative h-56 overflow-hidden sm:h-72 xl:h-80">
-                    <img
+                    <Image
                       src={destination.image}
                       alt={destination.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                     <div className="absolute top-4 left-4 flex items-center gap-2 bg-white/95 px-3 py-2 rounded-full">

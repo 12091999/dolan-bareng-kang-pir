@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { Card } from "@/components/ui/card"
 import { Calendar, Users, Star } from "lucide-react"
 import { formatPrice } from "@/lib/currency"
@@ -65,10 +66,12 @@ export async function PopularPackages() {
               <Link href="/en/explore#tour-packages" aria-label={`View ${pkg.title} itinerary`} className="absolute inset-0 z-10 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset" />
               {/* Image */}
               <div className="relative h-52 overflow-hidden sm:h-64">
-                <img
-                  src={pkg.image || "/placeholder.svg"}
+                <Image
+                  src={pkg.image}
                   alt={pkg.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
 

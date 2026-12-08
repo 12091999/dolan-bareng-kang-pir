@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { BedDouble, ExternalLink, MapPin, MessageCircle, Utensils } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
@@ -64,7 +65,9 @@ export async function ExtraDestinations({ lang }: { lang: SupportedLanguage }) {
         <div className="grid gap-5 md:grid-cols-2 md:gap-7 xl:gap-8">
           {destinations.map((destination, index) => (
             <Card key={destination.name} className="overflow-hidden border-0 shadow-sm">
-              <img src={destination.image} alt={destination.name} className="h-52 w-full object-cover sm:h-64" />
+              <div className="relative h-52 w-full sm:h-64">
+                <Image src={destination.image} alt={destination.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+              </div>
               <CardContent className="space-y-4 p-4 sm:space-y-5 sm:p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>

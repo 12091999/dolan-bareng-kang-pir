@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 
@@ -31,27 +32,18 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-12">
-            <a
-              href="#destinations"
-              className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-            >
+            <Link href="#destinations" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
               Destinations
-            </a>
-            <a
-              href="#packages"
-              className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-            >
+            </Link>
+            <Link href="#packages" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
               Packages
-            </a>
-            <a href="#about" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+            </Link>
+            <Link href="#about" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
               About
-            </a>
-            <a
-              href="#contact"
-              className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-            >
+            </Link>
+            <Link href="#contact" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
               Contact
-            </a>
+            </Link>
           </div>
 
           {/* CTA Button */}
@@ -72,18 +64,18 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-border">
           <div className="px-6 py-6 space-y-4">
-            <a href="#destinations" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            <Link href="#destinations" className="block text-base font-medium text-foreground/70 hover:text-foreground">
               Destinations
-            </a>
-            <a href="#packages" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            </Link>
+            <Link href="#packages" className="block text-base font-medium text-foreground/70 hover:text-foreground">
               Packages
-            </a>
-            <a href="#about" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            </Link>
+            <Link href="#about" className="block text-base font-medium text-foreground/70 hover:text-foreground">
               About
-            </a>
-            <a href="#contact" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            </Link>
+            <Link href="#contact" className="block text-base font-medium text-foreground/70 hover:text-foreground">
               Contact
-            </a>
+            </Link>
             <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-full">
               Book Now
             </Button>

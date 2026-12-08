@@ -1,4 +1,6 @@
 
+import Image from "next/image"
+import Link from "next/link"
 import { getDictionary, isSupportedLanguage } from "./dictionaries"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -22,11 +24,13 @@ export default async function HomePage({
       {/* Hero Section */}
       <section className="relative flex min-h-[min(78svh,650px)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:min-h-[650px]">
         <div className="absolute inset-0">
-          <img
+          <Image
             src="https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
             alt={dict.site.home.title}
+            fill
             data-parallax
-            className="w-full h-full object-cover"
+            className="object-cover"
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-teal-950/35 to-orange-950/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/15" />
@@ -46,12 +50,12 @@ export default async function HomePage({
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
+            <Link
               href="#destinations"
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-950/30 transition-colors hover:bg-orange-400 sm:px-8 sm:py-4 sm:text-base"
             >
               {dict.site.home.explore}
-            </a>
+            </Link>
           </div>
         </div>
       </section>
