@@ -7,7 +7,7 @@ export function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/ijen.jpg"
+          src="https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
           alt="Turquoise waters and tropical coast of Banyuwangi"
           className="w-full h-full object-cover"
         />

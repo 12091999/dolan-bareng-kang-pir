@@ -42,29 +42,34 @@ CREATE POLICY "extra_destination_translations_public_read"
 -- ============================================================
 INSERT INTO extra_destinations (slug, name, location, fee_idr, day_rate_idr, image_url, official_url, stay_name, stay_url, food_name, position)
 VALUES
-  ('pulau-merah-extra', 'Pulau Merah',          'Pesanggaran, Banyuwangi',  10000,  250000, '/pulau-merah.jpg',
+  ('pulau-merah-extra', 'Pulau Merah',          'Pesanggaran, Banyuwangi',  10000,  250000,
+   'https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg',
    'https://sisparnas.kemenpar.go.id/p/68539',
    'The Wisma Pulau Merah', 'https://redislandwisma.com/',
    'Wisma Bar & Restaurant', 1),
 
-  ('baluran',           'Baluran National Park', 'Situbondo, East Java',    205000, 300000, '/african-safari-wildlife-elephants-sunset.jpg',
+  ('baluran',           'Baluran National Park', 'Situbondo, East Java',    205000, 300000,
+   'https://res.cloudinary.com/dakazrysy/image/upload/v1796728924/tours/baluran.jpg',
    'https://tnbaluran.ksdae.kehutanan.go.id/tiket',
    'RedDoorz near Baluran National Park / Grand Baluran Villa',
    'https://www.traveloka.com/id-id/hotel/indonesia/landmark/polsek-wongsorejo-91607407739105',
    'RM Valentine, Wongsorejo', 2),
 
-  ('alas-purwo',        'Alas Purwo & G-Land',   'Tegaldlimo, Banyuwangi',  150000, 300000, '/djawatan.jpg',
+  ('alas-purwo',        'Alas Purwo & G-Land',   'Tegaldlimo, Banyuwangi',  150000, 300000,
+   'https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg',
    'https://tnalaspurwo.org/',
    'Jawa Jiwa G-Land', 'https://jawajiwa.com/',
    'Jawa Jiwa G-Land resort dining', 3),
 
-  ('jagir-waterfall',   'Jagir Waterfall',        'Glagah, Banyuwangi',       5000,  300000, '/iceland-northern-lights-waterfalls-dramatic-landsc.jpg',
+  ('jagir-waterfall',   'Jagir Waterfall',        'Glagah, Banyuwangi',       5000,  300000,
+   'https://res.cloudinary.com/dakazrysy/image/upload/v1796728925/tours/jagir-waterfall.jpg',
    'https://jadesta.kemenpar.go.id/atraksi/air_terjun_jagir',
    'Herry''s Guesthouse / Lintang Luku Tent Resort',
    'https://www.tripadvisor.co.id/HotelsNear-g317103-d15197910-Jagir_Waterfall-Banyuwangi_East_Java_Java.html',
    'The Osing Bamboo Restaurant', 4),
 
-  ('teluk-hijau-extra', 'Teluk Hijau',            'Meru Betiri, Banyuwangi',  10000,  300000, '/teluk-hijau.jpg',
+  ('teluk-hijau-extra', 'Teluk Hijau',            'Meru Betiri, Banyuwangi',  10000,  300000,
+   'https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg',
    'https://merubetiri.id/',
    'Penginapan lokal Pesanggaran',
    'https://www.google.com/maps/search/hotel+Pesanggaran+Banyuwangi',

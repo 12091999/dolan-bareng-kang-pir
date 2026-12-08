@@ -114,12 +114,12 @@ const fallbackTours: Record<string, { en: { title: string; description: string }
 }
 
 const fallbackMeta: Record<string, { duration_hours: number; difficulty: string; price_idr: number; max_people: number; rating: number; image_url: string }> = {
-  ijen:        { duration_hours: 10, difficulty: "Moderate", price_idr: 300000, max_people: 5, rating: 4.8, image_url: "/ijen.jpg" },
-  djawatan:    { duration_hours: 6,  difficulty: "Easy",     price_idr: 250000, max_people: 5, rating: 4.8, image_url: "/djawatan.jpg" },
-  bangsring:   { duration_hours: 8,  difficulty: "Easy",     price_idr: 300000, max_people: 5, rating: 4.7, image_url: "/bangsring-underwater.jpg" },
-  "teluk-hijau":{ duration_hours: 15, difficulty: "Moderate", price_idr: 300000, max_people: 5, rating: 4.9, image_url: "/teluk-hijau.jpg" },
-  tabuhan:     { duration_hours: 7,  difficulty: "Easy",     price_idr: 300000, max_people: 5, rating: 4.8, image_url: "/pulau-tabuhan.jpg" },
-  "pulau-merah":{ duration_hours: 10, difficulty: "Easy",     price_idr: 250000, max_people: 5, rating: 4.7, image_url: "/pulau-merah.jpg" },
+  ijen:          { duration_hours: 10, difficulty: "Moderate", price_idr: 300000, max_people: 5, rating: 4.8, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg" },
+  djawatan:      { duration_hours: 6,  difficulty: "Easy",     price_idr: 250000, max_people: 5, rating: 4.8, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg" },
+  bangsring:     { duration_hours: 8,  difficulty: "Easy",     price_idr: 300000, max_people: 5, rating: 4.7, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg" },
+  "teluk-hijau": { duration_hours: 15, difficulty: "Moderate", price_idr: 300000, max_people: 5, rating: 4.9, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg" },
+  tabuhan:       { duration_hours: 7,  difficulty: "Easy",     price_idr: 300000, max_people: 5, rating: 4.8, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg" },
+  "pulau-merah": { duration_hours: 10, difficulty: "Easy",     price_idr: 250000, max_people: 5, rating: 4.7, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg" },
 }
 
 export async function generateMetadata({

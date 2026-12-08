@@ -63,12 +63,12 @@ CREATE POLICY "tour_included_items_public_read"
 -- ============================================================
 INSERT INTO tours (slug, duration_hours, difficulty, price_idr, max_people, rating, image_url, position)
 VALUES
-  ('ijen',       10, 'Moderate',  300000, 5, 4.8, '/ijen.jpg',               1),
-  ('djawatan',    6, 'Easy',      250000, 5, 4.8, '/djawatan.jpg',           2),
-  ('bangsring',   8, 'Easy',      300000, 5, 4.7, '/bangsring-underwater.jpg', 3),
-  ('teluk-hijau',15, 'Moderate',  300000, 5, 4.9, '/teluk-hijau.jpg',        4),
-  ('tabuhan',     7, 'Easy',      300000, 5, 4.8, '/pulau-tabuhan.jpg',      5),
-  ('pulau-merah',10, 'Easy',      250000, 5, 4.7, '/pulau-merah.jpg',        6)
+  ('ijen',       10, 'Moderate',  300000, 5, 4.8, 'https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg',       1),
+  ('djawatan',    6, 'Easy',      250000, 5, 4.8, 'https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg',   2),
+  ('bangsring',   8, 'Easy',      300000, 5, 4.7, 'https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg',  3),
+  ('teluk-hijau',15, 'Moderate',  300000, 5, 4.9, 'https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg',4),
+  ('tabuhan',     7, 'Easy',      300000, 5, 4.8, 'https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg',    5),
+  ('pulau-merah',10, 'Easy',      250000, 5, 4.7, 'https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg',6)
 ON CONFLICT (slug) DO NOTHING;
 
 -- ============================================================

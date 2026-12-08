@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     title: "Tour Guide Banyuwangi – Dolan Bareng Kang Pir",
     description:
       "Plan your Banyuwangi trip with local destination guides, tour ideas, and direct WhatsApp support. Explore Ijen Crater, Djawatan Forest, Bangsring Beach and more.",
-    images: [{ url: "/ijen.jpg", width: 1200, height: 630, alt: "Ijen Crater – Tour Guide Banyuwangi" }],
+    images: [{ url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg", width: 1200, height: 630, alt: "Ijen Crater – Tour Guide Banyuwangi" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tour Guide Banyuwangi – Dolan Bareng Kang Pir",
     description:
       "Plan your Banyuwangi trip with local destination guides and direct WhatsApp support.",
-    images: ["/ijen.jpg"],
+    images: ["https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"],
   },
   robots: {
     index: true,

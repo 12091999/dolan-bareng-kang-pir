@@ -25,24 +25,24 @@ type TourRow = {
 }
 
 const fallbackDestinations = [
-  { slug: "ijen",        image_url: "/ijen.jpg",                price_idr: 300000, position: 1,
-    en: { title: "Ijen Crater",   description: "Discover the spectacular blue fire and breathtaking turquoise crater lake." },
-    id: { title: "Kawah Ijen",    description: "Temukan api biru yang langka dan danau kawah berwarna toska yang memukau." } },
-  { slug: "djawatan",    image_url: "/djawatan.jpg",             price_idr: 250000, position: 2,
+  { slug: "ijen",        image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg",        price_idr: 300000, position: 1,
+    en: { title: "Ijen Crater",    description: "Discover the spectacular blue fire and breathtaking turquoise crater lake." },
+    id: { title: "Kawah Ijen",     description: "Temukan api biru yang langka dan danau kawah berwarna toska yang memukau." } },
+  { slug: "djawatan",    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg",    price_idr: 250000, position: 2,
     en: { title: "Djawatan Forest", description: "Explore a magical forest surrounded by giant and ancient trembesi trees." },
     id: { title: "Hutan Djawatan", description: "Jelajahi hutan ajaib yang dikelilingi pohon trembesi raksasa." } },
-  { slug: "bangsring",   image_url: "/bangsring-underwater.jpg", price_idr: 300000, position: 3,
+  { slug: "bangsring",   image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg",   price_idr: 300000, position: 3,
     en: { title: "Bangsring Beach", description: "Enjoy pristine beaches, crystal-clear waters, and exciting marine activities." },
     id: { title: "Pantai Bangsring", description: "Nikmati pantai yang asri, air jernih, dan beragam aktivitas bahari." } },
-  { slug: "teluk-hijau", image_url: "/teluk-hijau.jpg",          price_idr: 300000, position: 4,
-    en: { title: "Teluk Hijau",   description: "Discover a hidden paradise in Meru Betiri National Park." },
-    id: { title: "Teluk Hijau",   description: "Temukan surga tersembunyi di Taman Nasional Meru Betiri." } },
-  { slug: "tabuhan",     image_url: "/pulau-tabuhan.jpg",        price_idr: 300000, position: 5,
+  { slug: "teluk-hijau", image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg", price_idr: 300000, position: 4,
+    en: { title: "Teluk Hijau",    description: "Discover a hidden paradise in Meru Betiri National Park." },
+    id: { title: "Teluk Hijau",    description: "Temukan surga tersembunyi di Taman Nasional Meru Betiri." } },
+  { slug: "tabuhan",     image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg",     price_idr: 300000, position: 5,
     en: { title: "Tabuhan Island", description: "Reach this clear-water island by boat from Bangsring and enjoy snorkeling." },
-    id: { title: "Pulau Tabuhan", description: "Kunjungi pulau berair jernih dengan perahu dari Bangsring, lalu nikmati snorkeling." } },
-  { slug: "pulau-merah", image_url: "/pulau-merah.jpg",          price_idr: 250000, position: 6,
-    en: { title: "Pulau Merah",   description: "Spend a day at the south-coast beach known for its red offshore hill and sunset views." },
-    id: { title: "Pulau Merah",   description: "Nikmati sehari di pantai selatan yang terkenal dengan bukit merah dan pemandangan senja." } },
+    id: { title: "Pulau Tabuhan",  description: "Kunjungi pulau berair jernih dengan perahu dari Bangsring, lalu nikmati snorkeling." } },
+  { slug: "pulau-merah", image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg", price_idr: 250000, position: 6,
+    en: { title: "Pulau Merah",    description: "Spend a day at the south-coast beach known for its red offshore hill and sunset views." },
+    id: { title: "Pulau Merah",    description: "Nikmati sehari di pantai selatan yang terkenal dengan bukit merah dan pemandangan senja." } },
 ]
 
 async function fetchFeaturedTours(): Promise<TourRow[]> {

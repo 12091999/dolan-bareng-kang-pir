@@ -23,7 +23,7 @@ export default async function HomePage({
       <section className="relative flex min-h-[min(78svh,650px)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:min-h-[650px]">
         <div className="absolute inset-0">
           <img
-            src="/ijen.jpg"
+            src="https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
             alt={dict.site.home.title}
             data-parallax
             className="w-full h-full object-cover"
