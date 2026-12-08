@@ -3,57 +3,21 @@ import type { SupportedLanguage } from "@/app/[lang]/dictionaries"
 const localeCurrency: Record<SupportedLanguage, { currency: string; locale: string }> = {
   id: { currency: "IDR", locale: "id-ID" },
   en: { currency: "USD", locale: "en-US" },
-  "en-au": { currency: "AUD", locale: "en-AU" },
-  de: { currency: "EUR", locale: "de-DE" },
-  zh: { currency: "CNY", locale: "zh-CN" },
-  ja: { currency: "JPY", locale: "ja-JP" },
-  ko: { currency: "KRW", locale: "ko-KR" },
-  fr: { currency: "EUR", locale: "fr-FR" },
-  nl: { currency: "EUR", locale: "nl-NL" },
-  ru: { currency: "RUB", locale: "ru-RU" },
-  ka: { currency: "GEL", locale: "ka-GE" },
 }
 
 const extraPersonLabel: Record<SupportedLanguage, string> = {
   id: "tambahan per orang",
   en: "per extra person",
-  "en-au": "per extra person",
-  de: "pro weitere Person",
-  zh: "每增加一人",
-  ja: "追加1名あたり",
-  ko: "추가 1인당",
-  fr: "par personne supplémentaire",
-  nl: "per extra persoon",
-  ru: "за каждого дополнительного человека",
-  ka: "ყოველ დამატებით ადამიანზე",
 }
 
 const onePersonLabel: Record<SupportedLanguage, string> = {
   id: "untuk 1 orang",
   en: "for 1 person",
-  "en-au": "for 1 person",
-  de: "für 1 Person",
-  zh: "1人价格",
-  ja: "1名料金",
-  ko: "1인 기준",
-  fr: "pour 1 personne",
-  nl: "voor 1 persoon",
-  ru: "за 1 человека",
-  ka: "1 ადამიანისთვის",
 }
 
 const dayTourLabel: Record<SupportedLanguage, string> = {
   id: "tur 1 hari",
   en: "1-day tour",
-  "en-au": "1-day tour",
-  de: "Tagestour",
-  zh: "一日游",
-  ja: "1日ツアー",
-  ko: "1일 투어",
-  fr: "excursion d’une journée",
-  nl: "dagtour",
-  ru: "тур на 1 день",
-  ka: "ერთდღიანი ტური",
 }
 
 export function getExtraPersonLabel(language: SupportedLanguage) {
@@ -73,7 +37,7 @@ type LatestRates = { date: string; rates: Record<string, number> }
 async function getUsdRates(): Promise<LatestRates | null> {
   try {
     const response = await fetch(
-      "https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR,AUD,EUR,CNY,JPY,KRW,RUB,GEL",
+      "https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR",
       { next: { revalidate: 3600 } },
     )
     if (!response.ok) return null
