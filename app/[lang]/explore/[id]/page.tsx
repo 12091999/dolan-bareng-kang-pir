@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { createClient } from "@supabase/supabase-js"
 import { getDictionary, isSupportedLanguage, type SupportedLanguage } from "../../dictionaries"
 import { Header } from "@/components/header"
@@ -219,10 +220,13 @@ export default async function TourDetailPage({
 
       {/* Hero */}
       <section className="relative h-[clamp(18rem,58svh,26.25rem)]">
-        <img
+        <Image
           src={imageUrl}
           alt={title}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 container mx-auto flex h-full flex-col justify-end px-4 pb-7 text-white sm:px-6 sm:pb-10">
