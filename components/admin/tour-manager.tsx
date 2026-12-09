@@ -1,9 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2, Upload } from "lucide-react"
+import { ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2, Upload } from "lucide-react"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -232,16 +231,11 @@ export function TourManager() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl space-y-6 px-4 py-10 sm:px-6">
-      <header className="flex items-center justify-between gap-3">
-        <div className="space-y-1">
-          <Button asChild variant="outline" size="sm">
-            <Link href="/admin/tour-packages"><ArrowLeft className="mr-2 h-4 w-4" />Kembali ke Halaman Admin</Link>
-          </Button>
-          <p className="text-sm text-muted-foreground">Dolan Bareng Kang Pir</p>
-          <h1 className="text-3xl font-bold">Kelola Data Tour</h1>
-        </div>
-      </header>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold sm:text-3xl">Kelola Tour</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Edit data, deskripsi, dan gambar tour.</p>
+      </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
         {tours.map((tour) => (
@@ -378,6 +372,6 @@ export function TourManager() {
           </CardContent>
         </Card>
       )}
-    </main>
+    </div>
   )
 }
