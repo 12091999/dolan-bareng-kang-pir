@@ -15,7 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <div className="bg-background min-h-screen">
-      <WelcomeDialog />
+      <WelcomeDialog lang={currentLang} />
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
