@@ -157,11 +157,11 @@ function isScheduleRecord(value: unknown): value is PackageScheduleRecord {
 
 export async function getPackageSchedules(): Promise<PackageScheduleRecord[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !anonKey) return fallbackPackageSchedules
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  if (!url || !publishableKey) return fallbackPackageSchedules
 
   try {
-    const supabase = createClient(url, anonKey, {
+    const supabase = createClient(url, publishableKey, {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
       global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
     })
@@ -187,5 +187,5 @@ export async function getPackageSchedules(): Promise<PackageScheduleRecord[]> {
 }
 
 export function hasSupabaseConfig() {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
 }

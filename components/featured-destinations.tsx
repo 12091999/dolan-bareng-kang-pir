@@ -48,10 +48,10 @@ const fallbackDestinations = [
 
 async function fetchFeaturedTours(): Promise<TourRow[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !anonKey) return []
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  if (!url || !publishableKey) return []
   try {
-    const supabase = createClient(url, anonKey, {
+    const supabase = createClient(url, publishableKey, {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     })
     const { data, error } = await supabase

@@ -206,7 +206,7 @@ export function PackageScheduleEditor() {
 
         {pageState === "unavailable" ? (
           <Card><CardHeader><CardTitle>Supabase belum dikonfigurasi</CardTitle></CardHeader><CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>Tambahkan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` pada environment lokal dan Vercel, lalu jalankan SQL setup.</p>
+            <p>Tambahkan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` pada environment lokal dan Vercel, lalu jalankan SQL setup.</p>
             <p>Petunjuk lengkap tersedia pada file `docs/supabase-package-schedules.md` di repositori proyek.</p>
           </CardContent></Card>
         ) : null}
