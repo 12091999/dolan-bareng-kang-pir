@@ -37,11 +37,6 @@ export function Header({ dict, lang }: HeaderProps) {
     { href: `/${lang}/explore`, label: dict.nav.tours },
     { href: `/${lang}/about`, label: dict.nav.about },
     { href: `/${lang}/contact`, label: dict.nav.contact },
-    {
-      href: "/admin/tour-packages",
-      label: lang === "id" ? "Login Admin" : "Admin Login",
-      admin: true,
-    },
   ]
 
   return (
