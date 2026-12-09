@@ -142,6 +142,29 @@ CREATE POLICY "Admins can read their own allow-list row"
   ON public.schedule_admins FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()));
 
+-- To register an admin manually, run:
+--   INSERT INTO public.schedule_admins (user_id) VALUES ('<uuid-from-auth.users>');
+--
+-- Or call this function from the app with the secret set via:
+--   ALTER DATABASE postgres SET app.admin_secret = 'your-secret-here';
+CREATE OR REPLACE FUNCTION public.claim_admin_access(p_secret text)
+RETURNS void
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  IF p_secret IS DISTINCT FROM current_setting('app.admin_secret', true) THEN
+    RAISE EXCEPTION 'INVALID_SECRET';
+  END IF;
+  IF (SELECT auth.uid()) IS NULL THEN
+    RAISE EXCEPTION 'NOT_AUTHENTICATED';
+  END IF;
+  INSERT INTO public.schedule_admins (user_id)
+  VALUES ((SELECT auth.uid()))
+  ON CONFLICT DO NOTHING;
+END $$;
+
+REVOKE ALL ON FUNCTION public.claim_admin_access(text) FROM public;
+GRANT EXECUTE ON FUNCTION public.claim_admin_access(text) TO authenticated;
+
 DO $$
 BEGIN
   IF NOT EXISTS (
