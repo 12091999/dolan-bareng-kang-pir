@@ -1,8 +1,7 @@
 "use client"
 
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useMemo, useState, type FormEvent } from "react"
 import { Plus, Save, Trash2 } from "lucide-react"
-import type { SupabaseClient } from "@supabase/supabase-js"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -15,7 +14,7 @@ type PartnerDraft = Omit<PartnerRecord, "id" | "position">
 const blankDraft: PartnerDraft = { category: "dining", name: "", description: "", location: "", image_url: null, website_url: null, is_active: true }
 
 export function PartnerManager() {
-  const [client, setClient] = useState<SupabaseClient | null>(null)
+  const client = useMemo(() => createSupabaseBrowserClient(), [])
   const [records, setRecords] = useState<PartnerRecord[]>([])
   const [drafts, setDrafts] = useState<Record<string, PartnerRecord>>({})
   const [newDraft, setNewDraft] = useState<PartnerDraft>(blankDraft)
@@ -23,18 +22,12 @@ export function PartnerManager() {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
+    if (!client) return
     let active = true
-    const supabase = createSupabaseBrowserClient()
-    if (!supabase) return
-    setClient(supabase)
     void (async () => {
-      const { data: userData, error: userError } = await supabase.auth.getUser()
-      if (!active || userError || !userData.user) return
-      const { data: admin, error: adminError } = await supabase.from("schedule_admins").select("user_id").eq("user_id", userData.user.id).maybeSingle()
-      if (!active) return
-      if (adminError) { setMessage(`Tidak dapat memeriksa akses mitra. ${adminError.message}`); return }
-      if (!admin) { setMessage("Akun ini belum terdaftar sebagai admin."); return }
-      const { data, error } = await supabase.from("local_partners").select("id, category, name, description, location, image_url, website_url, is_active, position").order("position", { ascending: true })
+      const { data, error } = await client.from("local_partners")
+        .select("id, category, name, description, location, image_url, website_url, is_active, position")
+        .order("position", { ascending: true })
       if (!active) return
       if (error) { setMessage(`Tidak dapat memuat mitra. ${error.message}`); return }
       const loaded = (data ?? []) as PartnerRecord[]
@@ -42,7 +35,7 @@ export function PartnerManager() {
       setDrafts(Object.fromEntries(loaded.map((record) => [record.id, { ...record }])))
     })()
     return () => { active = false }
-  }, [])
+  }, [client])
 
   async function saveDraft(id: string) {
     if (!client) return
@@ -107,7 +100,10 @@ export function PartnerManager() {
   }
 
   return <section className="space-y-5">
-    <header><h2 className="text-2xl font-bold text-white">Kelola Mitra Tempat Makan &amp; Penginapan</h2><p className="mt-1 text-sm text-white/75">Tambah, perbarui, tampilkan, atau hapus daftar mitra di halaman partner.</p></header>
+    <header>
+      <h2 className="text-xl font-semibold">Kelola Mitra Tempat Makan &amp; Penginapan</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Tambah, perbarui, tampilkan, atau hapus daftar mitra di halaman partner.</p>
+    </header>
     {message ? <p role="status" className="rounded-lg border bg-background px-4 py-3 text-sm">{message}</p> : null}
     <Card><CardHeader><CardTitle>Tambah mitra</CardTitle></CardHeader><CardContent><form className="space-y-4" onSubmit={addPartner}>
       {fields(newDraft, (key, value) => setNewDraft((current) => ({ ...current, [key]: value })), "new-partner")}
