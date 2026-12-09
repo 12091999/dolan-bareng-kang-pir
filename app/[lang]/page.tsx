@@ -4,6 +4,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { FeaturedDestinations } from "@/components/featured-destinations"
 import { HeroParallaxImage, Reveal } from "@/components/scroll-effects"
+import { WelcomeDialog } from "@/components/welcome-dialog"
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
@@ -14,6 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <div className="bg-background min-h-screen">
+      <WelcomeDialog />
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
