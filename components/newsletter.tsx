@@ -24,12 +24,13 @@ export function Newsletter() {
             <h2 className="text-3xl font-light tracking-tight text-balance sm:text-4xl md:text-5xl">
               Stay <span className="font-semibold">Inspired</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-balance leading-relaxed">
-              Subscribe to our newsletter for exclusive travel deals, destination guides, and insider tips
+            <p className="text-muted-foreground mx-auto max-w-2xl text-lg leading-relaxed text-balance">
+              Subscribe to our newsletter for exclusive travel deals, destination guides, and
+              insider tips
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="max-w-md mx-auto">
+          <form onSubmit={handleSubmit} className="mx-auto max-w-md">
             <div className="flex gap-3">
               <Input
                 type="email"
@@ -42,14 +43,14 @@ export function Newsletter() {
               <Button
                 type="submit"
                 size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-6 shrink-0"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 shrink-0 rounded-full px-6"
               >
                 <Send className="h-5 w-5" />
               </Button>
             </div>
           </form>
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-xs">
             By subscribing, you agree to our Privacy Policy and consent to receive updates
           </p>
         </div>

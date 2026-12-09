@@ -37,11 +37,18 @@ export function Header({ dict, lang }: HeaderProps) {
     { href: `/${lang}/explore`, label: dict.nav.tours },
     { href: `/${lang}/about`, label: dict.nav.about },
     { href: `/${lang}/contact`, label: dict.nav.contact },
-    { href: "/admin/tour-packages", label: lang === "id" ? "Login Admin" : "Admin Login", admin: true },
+    {
+      href: "/admin/tour-packages",
+      label: lang === "id" ? "Login Admin" : "Admin Login",
+      admin: true,
+    },
   ]
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/80">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/80"
+    >
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="flex min-h-16 items-center gap-1 py-2 sm:gap-4">
           <Link
@@ -56,14 +63,18 @@ export function Header({ dict, lang }: HeaderProps) {
           <div className="ml-auto hidden shrink-0 items-center gap-4 xl:flex">
             <nav aria-label="Main navigation" className="flex items-center gap-5 2xl:gap-7">
               {navLinks.map(({ href, label }) => (
-                <Link key={href} href={href} className="whitespace-nowrap text-sm font-medium text-gray-700 transition-colors hover:text-orange-700 2xl:text-base">
+                <Link
+                  key={href}
+                  href={href}
+                  className="text-sm font-medium whitespace-nowrap text-gray-700 transition-colors hover:text-orange-700 2xl:text-base"
+                >
                   {label}
                 </Link>
               ))}
             </nav>
             <Link
               href={`/${lang}/contact`}
-              className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-amber-300 2xl:text-base"
+              className="inline-flex min-h-10 items-center justify-center rounded-sm bg-amber-400 px-4 py-2 text-sm font-semibold whitespace-nowrap text-slate-900 transition-colors hover:bg-amber-300 2xl:text-base"
             >
               {lang === "id" ? "Cek Ketersediaan" : "Check Availability"}
             </Link>
@@ -78,9 +89,13 @@ export function Header({ dict, lang }: HeaderProps) {
               aria-expanded={menuOpen}
               aria-controls="main-navigation-menu"
               onClick={() => setMenuOpen((open) => !open)}
-              className="flex size-10 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              className="flex size-10 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"
             >
-              {menuOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+              {menuOpen ? (
+                <X className="size-6" aria-hidden="true" />
+              ) : (
+                <Menu className="size-6" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -89,29 +104,34 @@ export function Header({ dict, lang }: HeaderProps) {
           id="main-navigation-menu"
           aria-hidden={!menuOpen}
           className={`relative left-1/2 grid w-screen -translate-x-1/2 transition-[grid-template-rows,opacity,transform] duration-300 ease-in-out xl:hidden ${
-            menuOpen ? "grid-rows-[1fr] translate-y-0 opacity-100" : "pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0"
+            menuOpen
+              ? "translate-y-0 grid-rows-[1fr] opacity-100"
+              : "pointer-events-none -translate-y-2 grid-rows-[0fr] opacity-0"
           }`}
         >
-          <nav aria-label="Main navigation" className="min-h-0 overflow-hidden border-t border-gray-100">
+          <nav
+            aria-label="Main navigation"
+            className="min-h-0 overflow-hidden border-t border-gray-100"
+          >
             <div className="mx-auto max-w-7xl py-2 sm:py-3">
               <div className="flex flex-col">
-              {navLinks.map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => setMenuOpen(false)}
-                  className="border-b border-gray-100 px-3 py-3.5 text-[clamp(0.9375rem,2.8vw,1.125rem)] font-medium text-gray-700 transition-colors last:border-b-0 hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:px-4"
-                >
-                  {label}
-                </Link>
-              ))}
+                {navLinks.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    tabIndex={menuOpen ? 0 : -1}
+                    onClick={() => setMenuOpen(false)}
+                    className="border-b border-gray-100 px-3 py-3.5 text-[clamp(0.9375rem,2.8vw,1.125rem)] font-medium text-gray-700 transition-colors last:border-b-0 hover:text-orange-700 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none sm:px-4"
+                  >
+                    {label}
+                  </Link>
+                ))}
               </div>
               <Link
                 href={`/${lang}/contact`}
                 tabIndex={menuOpen ? 0 : -1}
                 onClick={() => setMenuOpen(false)}
-                className="mt-3 flex min-h-12 items-center justify-center rounded-sm bg-amber-400 px-4 py-3 text-center text-[clamp(0.9375rem,2.8vw,1.125rem)] font-semibold text-slate-900 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:mt-4"
+                className="mt-3 flex min-h-12 items-center justify-center rounded-sm bg-amber-400 px-4 py-3 text-center text-[clamp(0.9375rem,2.8vw,1.125rem)] font-semibold text-slate-900 transition-colors hover:bg-amber-300 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none sm:mt-4"
               >
                 {lang === "id" ? "Cek Ketersediaan" : "Check Availability"}
               </Link>

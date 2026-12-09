@@ -7,8 +7,13 @@ export async function GET() {
     })
     if (!response.ok) return Response.json({ error: "Exchange rate unavailable" }, { status: 502 })
 
-    const data = await response.json() as { date?: string; rate?: number }
-    if (!data.date || typeof data.rate !== "number" || !Number.isFinite(data.rate) || data.rate <= 0) {
+    const data = (await response.json()) as { date?: string; rate?: number }
+    if (
+      !data.date ||
+      typeof data.rate !== "number" ||
+      !Number.isFinite(data.rate) ||
+      data.rate <= 0
+    ) {
       return Response.json({ error: "Invalid exchange rate response" }, { status: 502 })
     }
 

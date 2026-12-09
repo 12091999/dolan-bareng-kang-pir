@@ -27,31 +27,43 @@ export const fallbackPackageSchedules: PackageScheduleRecord[] = [
     price_idr: null,
     price_usd: null,
     days: [
-      { activities: [
-        { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
-        { time: "10.00", activity: "Tiba di Djawatan" },
-        { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
-        { time: "14.30", activity: "Makan dan coffee break" },
-        { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
-      ] },
-      { activities: [
-        { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
-        { time: "10.00–11.30", activity: "Makan dan coffee break di kedai kopi rekomendasi" },
-        { time: "12.00", activity: "Berangkat menuju Pulau Merah" },
-        { time: "13.00", activity: "Tiba di Pulau Merah" },
-        { time: "13.30–16.00", activity: "Waktu bermain di tepi pantai dan menikmati sunset" },
-        { time: "16.30–17.00", activity: "Bersih-bersih dan berangkat menuju penginapan (hotel atau homestay)" },
-      ] },
-      { activities: [
-        { time: "23.30", activity: "Penjemputan di hotel atau homestay" },
-        { time: "00.30", activity: "Tiba di Paltuding" },
-        { time: "01.00", activity: "Pembagian perlengkapan untuk mendaki" },
-        { time: "01.30–02.00", activity: "Persiapan mendaki" },
-        { time: "02.00–05.30", activity: "Memasuki rute pendakian, menikmati suasana perjalanan, dan berfoto" },
-        { time: "06.30–07.00", activity: "Turun" },
-        { time: "07.00–08.00", activity: "Istirahat, makan, dan coffee break" },
-        { time: "08.30–09.00", activity: "Kembali ke penginapan (hotel atau homestay)" },
-      ] },
+      {
+        activities: [
+          { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
+          { time: "10.00", activity: "Tiba di Djawatan" },
+          { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
+          { time: "14.30", activity: "Makan dan coffee break" },
+          { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
+        ],
+      },
+      {
+        activities: [
+          { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
+          { time: "10.00–11.30", activity: "Makan dan coffee break di kedai kopi rekomendasi" },
+          { time: "12.00", activity: "Berangkat menuju Pulau Merah" },
+          { time: "13.00", activity: "Tiba di Pulau Merah" },
+          { time: "13.30–16.00", activity: "Waktu bermain di tepi pantai dan menikmati sunset" },
+          {
+            time: "16.30–17.00",
+            activity: "Bersih-bersih dan berangkat menuju penginapan (hotel atau homestay)",
+          },
+        ],
+      },
+      {
+        activities: [
+          { time: "23.30", activity: "Penjemputan di hotel atau homestay" },
+          { time: "00.30", activity: "Tiba di Paltuding" },
+          { time: "01.00", activity: "Pembagian perlengkapan untuk mendaki" },
+          { time: "01.30–02.00", activity: "Persiapan mendaki" },
+          {
+            time: "02.00–05.30",
+            activity: "Memasuki rute pendakian, menikmati suasana perjalanan, dan berfoto",
+          },
+          { time: "06.30–07.00", activity: "Turun" },
+          { time: "07.00–08.00", activity: "Istirahat, makan, dan coffee break" },
+          { time: "08.30–09.00", activity: "Kembali ke penginapan (hotel atau homestay)" },
+        ],
+      },
     ],
     includes: [
       "Djawatan: tiket masuk dan makan",
@@ -66,30 +78,39 @@ export const fallbackPackageSchedules: PackageScheduleRecord[] = [
     price_idr: null,
     price_usd: null,
     days: [
-      { activities: [
-        { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
-        { time: "10.00", activity: "Tiba di Djawatan" },
-        { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
-        { time: "14.30", activity: "Makan dan coffee break" },
-        { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
-      ] },
-      { activities: [
-        { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
-        { time: "10.00", activity: "Tiba di Djawatan" },
-        { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
-        { time: "14.30", activity: "Makan dan coffee break" },
-        { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
-      ] },
-      { activities: [
-        { time: "23.30", activity: "Penjemputan di hotel atau homestay" },
-        { time: "00.30", activity: "Tiba di Paltuding" },
-        { time: "01.00", activity: "Pembagian perlengkapan untuk mendaki" },
-        { time: "01.30–02.00", activity: "Persiapan mendaki" },
-        { time: "02.00–05.30", activity: "Memasuki rute pendakian, menikmati suasana perjalanan, dan berfoto" },
-        { time: "06.30–07.00", activity: "Turun" },
-        { time: "07.00–08.00", activity: "Istirahat, makan, dan coffee break" },
-        { time: "08.30–09.00", activity: "Kembali ke penginapan (hotel atau homestay)" },
-      ] },
+      {
+        activities: [
+          { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
+          { time: "10.00", activity: "Tiba di Djawatan" },
+          { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
+          { time: "14.30", activity: "Makan dan coffee break" },
+          { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
+        ],
+      },
+      {
+        activities: [
+          { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
+          { time: "10.00", activity: "Tiba di Djawatan" },
+          { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
+          { time: "14.30", activity: "Makan dan coffee break" },
+          { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
+        ],
+      },
+      {
+        activities: [
+          { time: "23.30", activity: "Penjemputan di hotel atau homestay" },
+          { time: "00.30", activity: "Tiba di Paltuding" },
+          { time: "01.00", activity: "Pembagian perlengkapan untuk mendaki" },
+          { time: "01.30–02.00", activity: "Persiapan mendaki" },
+          {
+            time: "02.00–05.30",
+            activity: "Memasuki rute pendakian, menikmati suasana perjalanan, dan berfoto",
+          },
+          { time: "06.30–07.00", activity: "Turun" },
+          { time: "07.00–08.00", activity: "Istirahat, makan, dan coffee break" },
+          { time: "08.30–09.00", activity: "Kembali ke penginapan (hotel atau homestay)" },
+        ],
+      },
     ],
     includes: [
       "Tabuhan: tiket, perahu/sampan pulang-pergi, makan, dan alat snorkeling",
@@ -104,31 +125,43 @@ export const fallbackPackageSchedules: PackageScheduleRecord[] = [
     price_idr: null,
     price_usd: null,
     days: [
-      { activities: [
-        { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
-        { time: "10.00", activity: "Tiba di Djawatan" },
-        { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
-        { time: "14.30", activity: "Makan dan coffee break" },
-        { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
-      ] },
-      { activities: [
-        { time: "23.30", activity: "Penjemputan di hotel atau homestay" },
-        { time: "00.30", activity: "Tiba di Paltuding" },
-        { time: "01.00", activity: "Pembagian perlengkapan untuk mendaki" },
-        { time: "01.30–02.00", activity: "Persiapan mendaki" },
-        { time: "02.00–05.30", activity: "Memasuki rute pendakian, menikmati suasana perjalanan, dan berfoto" },
-        { time: "06.30–07.00", activity: "Turun" },
-        { time: "07.00–08.00", activity: "Istirahat, makan, dan coffee break" },
-        { time: "08.30–09.00", activity: "Kembali ke penginapan (hotel atau homestay)" },
-      ] },
-      { activities: [
-        { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
-        { time: "10.00–11.30", activity: "Makan dan coffee break di kedai kopi rekomendasi" },
-        { time: "12.00", activity: "Berangkat menuju Pulau Merah" },
-        { time: "13.00", activity: "Tiba di Pulau Merah" },
-        { time: "13.30–16.00", activity: "Waktu bermain di tepi pantai dan menikmati sunset" },
-        { time: "16.30–17.00", activity: "Bersih-bersih dan berangkat menuju penginapan (hotel atau homestay)" },
-      ] },
+      {
+        activities: [
+          { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
+          { time: "10.00", activity: "Tiba di Djawatan" },
+          { time: "10.00–14.00", activity: "Waktu bermain dan berfoto di Djawatan" },
+          { time: "14.30", activity: "Makan dan coffee break" },
+          { time: "15.00", activity: "Berangkat menuju penginapan (hotel atau homestay)" },
+        ],
+      },
+      {
+        activities: [
+          { time: "23.30", activity: "Penjemputan di hotel atau homestay" },
+          { time: "00.30", activity: "Tiba di Paltuding" },
+          { time: "01.00", activity: "Pembagian perlengkapan untuk mendaki" },
+          { time: "01.30–02.00", activity: "Persiapan mendaki" },
+          {
+            time: "02.00–05.30",
+            activity: "Memasuki rute pendakian, menikmati suasana perjalanan, dan berfoto",
+          },
+          { time: "06.30–07.00", activity: "Turun" },
+          { time: "07.00–08.00", activity: "Istirahat, makan, dan coffee break" },
+          { time: "08.30–09.00", activity: "Kembali ke penginapan (hotel atau homestay)" },
+        ],
+      },
+      {
+        activities: [
+          { time: "09.00", activity: "Penjemputan di hotel atau homestay" },
+          { time: "10.00–11.30", activity: "Makan dan coffee break di kedai kopi rekomendasi" },
+          { time: "12.00", activity: "Berangkat menuju Pulau Merah" },
+          { time: "13.00", activity: "Tiba di Pulau Merah" },
+          { time: "13.30–16.00", activity: "Waktu bermain di tepi pantai dan menikmati sunset" },
+          {
+            time: "16.30–17.00",
+            activity: "Bersih-bersih dan berangkat menuju penginapan (hotel atau homestay)",
+          },
+        ],
+      },
     ],
     includes: [
       "Djawatan: tiket masuk dan makan",
@@ -143,16 +176,25 @@ const fallbackById = new Map(fallbackPackageSchedules.map((item) => [item.id, it
 function isScheduleRecord(value: unknown): value is PackageScheduleRecord {
   if (!value || typeof value !== "object") return false
   const record = value as Partial<PackageScheduleRecord>
-  return typeof record.id === "string"
-    && typeof record.position === "number"
-    && typeof record.title === "string"
-    && (record.price_idr === null || typeof record.price_idr === "number")
-    && (record.price_usd === null || typeof record.price_usd === "number")
-    && Array.isArray(record.days)
-    && record.days.every((day) => day && Array.isArray(day.activities)
-      && day.activities.every((activity) => activity && typeof activity.time === "string" && typeof activity.activity === "string"))
-    && Array.isArray(record.includes)
-    && record.includes.every((item) => typeof item === "string")
+  return (
+    typeof record.id === "string" &&
+    typeof record.position === "number" &&
+    typeof record.title === "string" &&
+    (record.price_idr === null || typeof record.price_idr === "number") &&
+    (record.price_usd === null || typeof record.price_usd === "number") &&
+    Array.isArray(record.days) &&
+    record.days.every(
+      (day) =>
+        day &&
+        Array.isArray(day.activities) &&
+        day.activities.every(
+          (activity) =>
+            activity && typeof activity.time === "string" && typeof activity.activity === "string"
+        )
+    ) &&
+    Array.isArray(record.includes) &&
+    record.includes.every((item) => typeof item === "string")
+  )
 }
 
 export async function getPackageSchedules(): Promise<PackageScheduleRecord[]> {
@@ -187,5 +229,7 @@ export async function getPackageSchedules(): Promise<PackageScheduleRecord[]> {
 }
 
 export function hasSupabaseConfig() {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  )
 }

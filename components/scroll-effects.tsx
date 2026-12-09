@@ -18,7 +18,11 @@ export function Reveal({
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] as [number, number, number, number], delay }}
+      transition={{
+        duration: 0.7,
+        ease: [0.2, 0.7, 0.2, 1] as [number, number, number, number],
+        delay,
+      }}
       className={className}
     >
       {children}
@@ -65,7 +69,7 @@ export function ParallaxHero() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <motion.div
-        className="absolute -inset-y-24 inset-x-0 bg-[url('/ijen.jpg')] bg-cover bg-center opacity-25"
+        className="absolute inset-x-0 -inset-y-24 bg-[url('/ijen.jpg')] bg-cover bg-center opacity-25"
         style={{ y }}
       />
     </div>

@@ -63,12 +63,14 @@ async function fetchTour(slug: string): Promise<TourDetail | null> {
 
   const { data, error } = await supabase
     .from("tours")
-    .select(`
+    .select(
+      `
       id, slug, duration_hours, difficulty, price_idr, max_people, rating, image_url,
       tour_translations(language, title, description),
       tour_itinerary_items(language, position, item),
       tour_included_items(language, position, item)
-    `)
+    `
+    )
     .eq("slug", slug)
     .single<TourDetail>()
 
@@ -87,40 +89,145 @@ const difficultyLabel: Record<SupportedLanguage, Record<string, string>> = {
 }
 
 // Fallback data for when Supabase is not configured
-const fallbackTours: Record<string, { en: { title: string; description: string }; id: { title: string; description: string } }> = {
+const fallbackTours: Record<
+  string,
+  { en: { title: string; description: string }; id: { title: string; description: string } }
+> = {
   ijen: {
-    en: { title: "Ijen Crater", description: "Discover the spectacular Ijen Crater in Banyuwangi, famous for its rare blue fire, dramatic volcanic landscape, and stunning turquoise crater lake." },
-    id: { title: "Kawah Ijen", description: "Jelajahi Kawah Ijen di Banyuwangi yang terkenal dengan api biru langka, lanskap vulkanik dramatis, dan danau kawah berwarna toska." },
+    en: {
+      title: "Ijen Crater",
+      description:
+        "Discover the spectacular Ijen Crater in Banyuwangi, famous for its rare blue fire, dramatic volcanic landscape, and stunning turquoise crater lake.",
+    },
+    id: {
+      title: "Kawah Ijen",
+      description:
+        "Jelajahi Kawah Ijen di Banyuwangi yang terkenal dengan api biru langka, lanskap vulkanik dramatis, dan danau kawah berwarna toska.",
+    },
   },
   djawatan: {
-    en: { title: "Djawatan Forest", description: "Explore the magical Djawatan Forest in Benculuk, Banyuwangi, surrounded by enormous old trembesi trees and a peaceful natural atmosphere." },
-    id: { title: "Hutan Djawatan", description: "Jelajahi Hutan Djawatan di Benculuk, Banyuwangi, dengan pepohonan trembesi tua yang besar dan suasana alam yang menenangkan." },
+    en: {
+      title: "Djawatan Forest",
+      description:
+        "Explore the magical Djawatan Forest in Benculuk, Banyuwangi, surrounded by enormous old trembesi trees and a peaceful natural atmosphere.",
+    },
+    id: {
+      title: "Hutan Djawatan",
+      description:
+        "Jelajahi Hutan Djawatan di Benculuk, Banyuwangi, dengan pepohonan trembesi tua yang besar dan suasana alam yang menenangkan.",
+    },
   },
   bangsring: {
-    en: { title: "Bangsring Beach", description: "Enjoy the beautiful coastal scenery of Bangsring Beach, known for clear seawater, snorkeling opportunities, and marine activities." },
-    id: { title: "Pantai Bangsring", description: "Nikmati pemandangan pesisir Pantai Bangsring yang indah, air laut jernih, kesempatan snorkeling, dan beragam aktivitas bahari." },
+    en: {
+      title: "Bangsring Beach",
+      description:
+        "Enjoy the beautiful coastal scenery of Bangsring Beach, known for clear seawater, snorkeling opportunities, and marine activities.",
+    },
+    id: {
+      title: "Pantai Bangsring",
+      description:
+        "Nikmati pemandangan pesisir Pantai Bangsring yang indah, air laut jernih, kesempatan snorkeling, dan beragam aktivitas bahari.",
+    },
   },
   "teluk-hijau": {
-    en: { title: "Teluk Hijau (Green Bay)", description: "Discover Teluk Hijau, also known as Green Bay, a beautiful hidden beach within Meru Betiri National Park in Banyuwangi, East Java." },
-    id: { title: "Teluk Hijau", description: "Temukan Teluk Hijau, pantai tersembunyi yang indah di Taman Nasional Meru Betiri, Banyuwangi, Jawa Timur." },
+    en: {
+      title: "Teluk Hijau (Green Bay)",
+      description:
+        "Discover Teluk Hijau, also known as Green Bay, a beautiful hidden beach within Meru Betiri National Park in Banyuwangi, East Java.",
+    },
+    id: {
+      title: "Teluk Hijau",
+      description:
+        "Temukan Teluk Hijau, pantai tersembunyi yang indah di Taman Nasional Meru Betiri, Banyuwangi, Jawa Timur.",
+    },
   },
   tabuhan: {
-    en: { title: "Tabuhan Island", description: "Take a boat from the Bangsring coast to Tabuhan Island for a day of clear water, beach time and snorkeling." },
-    id: { title: "Pulau Tabuhan", description: "Menyeberang dari pesisir Bangsring ke Pulau Tabuhan untuk menikmati pantai, air jernih, dan snorkeling." },
+    en: {
+      title: "Tabuhan Island",
+      description:
+        "Take a boat from the Bangsring coast to Tabuhan Island for a day of clear water, beach time and snorkeling.",
+    },
+    id: {
+      title: "Pulau Tabuhan",
+      description:
+        "Menyeberang dari pesisir Bangsring ke Pulau Tabuhan untuk menikmati pantai, air jernih, dan snorkeling.",
+    },
   },
   "pulau-merah": {
-    en: { title: "Pulau Merah", description: "Spend a full day at Pulau Merah, a south-coast beach known for its red offshore hill and sunset views." },
-    id: { title: "Pulau Merah", description: "Nikmati wisata sehari penuh di Pantai Pulau Merah, pesisir selatan Banyuwangi yang terkenal dengan bukit merah dan pemandangan senja." },
+    en: {
+      title: "Pulau Merah",
+      description:
+        "Spend a full day at Pulau Merah, a south-coast beach known for its red offshore hill and sunset views.",
+    },
+    id: {
+      title: "Pulau Merah",
+      description:
+        "Nikmati wisata sehari penuh di Pantai Pulau Merah, pesisir selatan Banyuwangi yang terkenal dengan bukit merah dan pemandangan senja.",
+    },
   },
 }
 
-const fallbackMeta: Record<string, { duration_hours: number; difficulty: string; price_idr: number; max_people: number; rating: number; image_url: string }> = {
-  ijen:          { duration_hours: 10, difficulty: "Moderate", price_idr: 300000, max_people: 5, rating: 4.8, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg" },
-  djawatan:      { duration_hours: 6,  difficulty: "Easy",     price_idr: 250000, max_people: 5, rating: 4.8, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg" },
-  bangsring:     { duration_hours: 8,  difficulty: "Easy",     price_idr: 300000, max_people: 5, rating: 4.7, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg" },
-  "teluk-hijau": { duration_hours: 15, difficulty: "Moderate", price_idr: 300000, max_people: 5, rating: 4.9, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg" },
-  tabuhan:       { duration_hours: 7,  difficulty: "Easy",     price_idr: 300000, max_people: 5, rating: 4.8, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg" },
-  "pulau-merah": { duration_hours: 10, difficulty: "Easy",     price_idr: 250000, max_people: 5, rating: 4.7, image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg" },
+const fallbackMeta: Record<
+  string,
+  {
+    duration_hours: number
+    difficulty: string
+    price_idr: number
+    max_people: number
+    rating: number
+    image_url: string
+  }
+> = {
+  ijen: {
+    duration_hours: 10,
+    difficulty: "Moderate",
+    price_idr: 300000,
+    max_people: 5,
+    rating: 4.8,
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg",
+  },
+  djawatan: {
+    duration_hours: 6,
+    difficulty: "Easy",
+    price_idr: 250000,
+    max_people: 5,
+    rating: 4.8,
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg",
+  },
+  bangsring: {
+    duration_hours: 8,
+    difficulty: "Easy",
+    price_idr: 300000,
+    max_people: 5,
+    rating: 4.7,
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg",
+  },
+  "teluk-hijau": {
+    duration_hours: 15,
+    difficulty: "Moderate",
+    price_idr: 300000,
+    max_people: 5,
+    rating: 4.9,
+    image_url:
+      "https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg",
+  },
+  tabuhan: {
+    duration_hours: 7,
+    difficulty: "Easy",
+    price_idr: 300000,
+    max_people: 5,
+    rating: 4.8,
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg",
+  },
+  "pulau-merah": {
+    duration_hours: 10,
+    difficulty: "Easy",
+    price_idr: 250000,
+    max_people: 5,
+    rating: 4.7,
+    image_url:
+      "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg",
+  },
 }
 
 export async function generateMetadata({
@@ -133,11 +240,17 @@ export async function generateMetadata({
   const tour = await fetchTour(slug)
   const fb = fallbackTours[slug]
   const title = tour
-    ? (tour.tour_translations.find((t) => t.language === currentLang) ?? tour.tour_translations.find((t) => t.language === "en"))?.title ?? slug
-    : fb?.[currentLang]?.title ?? slug
+    ? ((
+        tour.tour_translations.find((t) => t.language === currentLang) ??
+        tour.tour_translations.find((t) => t.language === "en")
+      )?.title ?? slug)
+    : (fb?.[currentLang]?.title ?? slug)
   const description = tour
-    ? (tour.tour_translations.find((t) => t.language === currentLang) ?? tour.tour_translations.find((t) => t.language === "en"))?.description ?? ""
-    : fb?.[currentLang]?.description ?? ""
+    ? ((
+        tour.tour_translations.find((t) => t.language === currentLang) ??
+        tour.tour_translations.find((t) => t.language === "en")
+      )?.description ?? "")
+    : (fb?.[currentLang]?.description ?? "")
 
   return {
     title,
@@ -165,11 +278,11 @@ export default async function TourDetailPage({
 
   if (!tour && !fb) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="bg-background min-h-screen">
         <Header dict={dict} lang={currentLang} />
         <main className="container mx-auto px-4 py-20 text-center sm:px-6 sm:py-28 lg:py-32">
           <h1 className="mb-4 text-4xl font-bold">{labels.notFound}</h1>
-          <p className="mb-8 text-muted-foreground">{labels.notFoundDescription}</p>
+          <p className="text-muted-foreground mb-8">{labels.notFoundDescription}</p>
           <Button asChild>
             <Link href={`/${currentLang}`}>{labels.backHome}</Link>
           </Button>
@@ -181,7 +294,8 @@ export default async function TourDetailPage({
 
   // Resolve bilingual text (Supabase or fallback)
   const translation = tour
-    ? (tour.tour_translations.find((t) => t.language === currentLang) ?? tour.tour_translations.find((t) => t.language === "en"))
+    ? (tour.tour_translations.find((t) => t.language === currentLang) ??
+      tour.tour_translations.find((t) => t.language === "en"))
     : null
   const title = translation?.title ?? fb?.[currentLang]?.title ?? slug
   const description = translation?.description ?? fb?.[currentLang]?.description ?? ""
@@ -215,23 +329,16 @@ export default async function TourDetailPage({
   const bookingTourId = slugToBookingId[slug] ?? slug
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background min-h-screen">
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero */}
       <section className="relative h-[clamp(18rem,58svh,26.25rem)]">
-        <Image
-          src={imageUrl}
-          alt={title}
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-        />
+        <Image src={imageUrl} alt={title} fill className="object-cover" priority sizes="100vw" />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 container mx-auto flex h-full flex-col justify-end px-4 pb-7 text-white sm:px-6 sm:pb-10">
-          <p className="mb-3 text-sm uppercase tracking-widest">Banyuwangi, Indonesia</p>
-          <h1 className="mb-4 text-3xl font-bold leading-tight sm:mb-5 sm:text-5xl lg:text-6xl">
+          <p className="mb-3 text-sm tracking-widest uppercase">Banyuwangi, Indonesia</p>
+          <h1 className="mb-4 text-3xl leading-tight font-bold sm:mb-5 sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           <div className="flex flex-wrap items-center gap-6">
@@ -254,12 +361,11 @@ export default async function TourDetailPage({
       {/* Details */}
       <main className="container mx-auto px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
-
           {/* Main Content */}
           <div className="space-y-10 lg:col-span-2">
             <section>
               <h2 className="mb-5 text-3xl font-bold">{labels.about}</h2>
-              <p className="text-lg leading-relaxed text-muted-foreground">{description}</p>
+              <p className="text-muted-foreground text-lg leading-relaxed">{description}</p>
             </section>
 
             {itinerary.length > 0 && (
@@ -268,10 +374,10 @@ export default async function TourDetailPage({
                 <div className="space-y-5">
                   {itinerary.map((item, index) => (
                     <div key={index} className="flex items-start gap-4">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <div className="bg-primary text-primary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
                         {index + 1}
                       </div>
-                      <p className="pt-1 text-muted-foreground">{item}</p>
+                      <p className="text-muted-foreground pt-1">{item}</p>
                     </div>
                   ))}
                 </div>
@@ -297,35 +403,35 @@ export default async function TourDetailPage({
           <aside>
             <div className="space-y-6 rounded-xl border p-4 sm:p-6 lg:sticky lg:top-8">
               <div>
-                <p className="text-sm text-muted-foreground">{labels.startingPrice}</p>
-                <p className="text-3xl font-bold text-primary">{localizedPrice.formatted}</p>
-                <p className="text-sm text-muted-foreground">{getOnePersonLabel(currentLang)}</p>
+                <p className="text-muted-foreground text-sm">{labels.startingPrice}</p>
+                <p className="text-primary text-3xl font-bold">{localizedPrice.formatted}</p>
+                <p className="text-muted-foreground text-sm">{getOnePersonLabel(currentLang)}</p>
               </div>
 
               <div className="space-y-4 border-t pt-5">
                 <div className="flex justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
+                  <span className="text-muted-foreground flex items-center gap-2">
                     <Clock className="h-4 w-4" />
                     {labels.duration}
                   </span>
                   <span>{duration}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
+                  <span className="text-muted-foreground flex items-center gap-2">
                     <Users className="h-4 w-4" />
                     {labels.maxPeopleLabel}
                   </span>
                   <span>{maxPeople}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
+                  <span className="text-muted-foreground flex items-center gap-2">
                     <Star className="h-4 w-4" />
                     {labels.rating}
                   </span>
                   <span>{rating}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
+                  <span className="text-muted-foreground flex items-center gap-2">
                     <MapPin className="h-4 w-4" />
                     {labels.location}
                   </span>
@@ -333,11 +439,7 @@ export default async function TourDetailPage({
                 </div>
               </div>
 
-              <AvailabilityBooking
-                tourId={bookingTourId}
-                tourName={title}
-                lang={currentLang}
-              >
+              <AvailabilityBooking tourId={bookingTourId} tourName={title} lang={currentLang}>
                 <Button className="w-full" size="lg">
                   {currentLang === "id" ? "Pesan Tur" : "Book Tour"}
                 </Button>

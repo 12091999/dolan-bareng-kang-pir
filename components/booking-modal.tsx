@@ -55,8 +55,8 @@ function MathCaptcha({ onValidate }: { onValidate: (isValid: boolean) => void })
         <Shield className="h-4 w-4" />
         Security Check
       </Label>
-      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-orange-50 to-red-50 border border-orange-200 rounded-lg">
-        <span className="text-lg font-mono">
+      <div className="flex items-center gap-3 rounded-lg border border-orange-200 bg-gradient-to-r from-orange-50 to-red-50 p-3">
+        <span className="font-mono text-lg">
           {num1} + {num2} = ?
         </span>
         <Input
@@ -73,7 +73,14 @@ function MathCaptcha({ onValidate }: { onValidate: (isValid: boolean) => void })
   )
 }
 
-export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict, children }: BookingModalProps) {
+export function BookingModal({
+  tourTitle,
+  tourPrice,
+  duration,
+  difficulty,
+  dict,
+  children,
+}: BookingModalProps) {
   const [open, setOpen] = useState(false)
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
@@ -179,9 +186,9 @@ export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict,
         </DialogHeader>
 
         {/* Tour Summary */}
-        <Card className="bg-gradient-to-br from-emerald-100 via-sky-100 to-amber-100 border-emerald-200 dark:from-emerald-950/60 dark:via-sky-950/60 dark:to-amber-950/60 dark:border-emerald-800">
+        <Card className="border-emerald-200 bg-gradient-to-br from-emerald-100 via-sky-100 to-amber-100 dark:border-emerald-800 dark:from-emerald-950/60 dark:via-sky-950/60 dark:to-amber-950/60">
           <CardContent className="p-4">
-            <h3 className="font-semibold text-orange-900 mb-2 flex items-center gap-2">
+            <h3 className="mb-2 flex items-center gap-2 font-semibold text-orange-900">
               <Mountain className="h-4 w-4" />
               {tourTitle}
             </h3>
@@ -192,14 +199,14 @@ export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict,
             </div>
           </CardContent>
         </Card>
-        
+
         <Separator />
 
         {submitStatus === "success" ? (
-          <div className="text-center py-6">
-            <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-orange-700 mb-2">Adventure Booked!</h3>
-            <p className="text-sm text-muted-foreground">
+          <div className="py-6 text-center">
+            <CheckCircle className="mx-auto mb-4 h-12 w-12 text-green-500" />
+            <h3 className="mb-2 text-lg font-semibold text-orange-700">Adventure Booked!</h3>
+            <p className="text-muted-foreground text-sm">
               We&apos;ll contact you within 24 hours to confirm your extreme adventure.
             </p>
           </div>
@@ -280,24 +287,24 @@ export function BookingModal({ tourTitle, tourPrice, duration, difficulty, dict,
             >
               {isSubmitting ? (
                 <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+                  <div className="mr-2 h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
                   {dict.contact?.form?.sending || "Booking..."}
                 </>
               ) : (
                 <>
-                  <Mountain className="h-4 w-4 mr-2" />
+                  <Mountain className="mr-2 h-4 w-4" />
                   {dict.tours?.bookNow || "Book Adventure"}
                 </>
               )}
             </Button>
 
             {submitStatus === "error" && (
-              <p className="text-red-600 text-center text-sm">
+              <p className="text-center text-sm text-red-600">
                 {dict.contact?.form?.error || "An error occurred. Please try again."}
               </p>
             )}
 
-            <p className="text-xs text-muted-foreground text-center">
+            <p className="text-muted-foreground text-center text-xs">
               * Required fields. We&apos;ll contact you within 24 hours to confirm your booking.
             </p>
           </form>

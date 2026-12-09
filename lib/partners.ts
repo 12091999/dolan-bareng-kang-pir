@@ -26,16 +26,20 @@ export async function getPartners(): Promise<PartnerRecord[]> {
     })
     const { data, error } = await supabase
       .from("local_partners")
-      .select("id, category, name, description, location, image_url, website_url, is_active, position")
+      .select(
+        "id, category, name, description, location, image_url, website_url, is_active, position"
+      )
       .eq("is_active", true)
       .order("position", { ascending: true })
 
     if (error || !data) return []
-    return data.filter((item): item is PartnerRecord =>
-      (item.category === "dining" || item.category === "stay")
-      && typeof item.name === "string"
-      && typeof item.description === "string"
-      && typeof item.location === "string")
+    return data.filter(
+      (item): item is PartnerRecord =>
+        (item.category === "dining" || item.category === "stay") &&
+        typeof item.name === "string" &&
+        typeof item.description === "string" &&
+        typeof item.location === "string"
+    )
   } catch {
     return []
   }

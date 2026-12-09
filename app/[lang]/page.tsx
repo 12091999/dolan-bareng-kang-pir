@@ -1,4 +1,3 @@
-
 import Link from "next/link"
 import { getDictionary, isSupportedLanguage } from "./dictionaries"
 import { Header } from "@/components/header"
@@ -6,11 +5,7 @@ import { Footer } from "@/components/footer"
 import { FeaturedDestinations } from "@/components/featured-destinations"
 import { HeroParallaxImage, Reveal } from "@/components/scroll-effects"
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ lang: string }>
-}) {
+export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
 
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
@@ -18,7 +13,7 @@ export default async function HomePage({
   const dict = await getDictionary(currentLang)
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background min-h-screen">
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
@@ -31,11 +26,11 @@ export default async function HomePage({
         <div className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-slate-950/15" />
 
         <Reveal className="relative z-10 mx-auto max-w-4xl text-center text-white">
-          <p className="mb-4 text-xs uppercase tracking-[0.2em] text-amber-300 drop-shadow sm:mb-6 sm:text-sm sm:tracking-[0.3em] md:text-base">
+          <p className="mb-4 text-xs tracking-[0.2em] text-amber-300 uppercase drop-shadow sm:mb-6 sm:text-sm sm:tracking-[0.3em] md:text-base">
             {dict.site.home.kicker}
           </p>
 
-          <h1 className="mb-5 text-[clamp(2.15rem,8vw,4.5rem)] font-bold leading-[1.05] sm:mb-6">
+          <h1 className="mb-5 text-[clamp(2.15rem,8vw,4.5rem)] leading-[1.05] font-bold sm:mb-6">
             <span className="drop-shadow-lg">{dict.site.home.title}</span>
           </h1>
 
@@ -60,7 +55,7 @@ export default async function HomePage({
       {/* About Section */}
       <section className="bg-muted/30 py-14 sm:py-20 lg:py-24">
         <Reveal className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="mb-3 text-xs uppercase tracking-widest text-primary sm:mb-4 sm:text-sm">
+          <p className="text-primary mb-3 text-xs tracking-widest uppercase sm:mb-4 sm:text-sm">
             {dict.site.home.aboutKicker}
           </p>
 
@@ -68,7 +63,7 @@ export default async function HomePage({
             {dict.site.home.aboutTitle}
           </h2>
 
-          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">
             {dict.site.home.aboutDescription}
           </p>
         </Reveal>

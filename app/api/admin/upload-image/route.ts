@@ -11,7 +11,9 @@ cloudinary.config({
 
 export async function POST(request: NextRequest) {
   const supabase = await createSupabaseServerClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   const formData = await request.formData()
@@ -23,9 +25,7 @@ export async function POST(request: NextRequest) {
 
   const buffer = Buffer.from(await file.arrayBuffer())
 
-  const webpBuffer = await sharp(buffer)
-    .webp({ quality: 85 })
-    .toBuffer()
+  const webpBuffer = await sharp(buffer).webp({ quality: 85 }).toBuffer()
 
   const uploadResult = await new Promise<{ secure_url: string; public_id: string }>(
     (resolve, reject) => {
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
         resolve({ secure_url: result.secure_url, public_id: result.public_id })
       })
       stream.end(webpBuffer)
-    },
+    }
   )
 
   return NextResponse.json({ url: uploadResult.secure_url, public_id: uploadResult.public_id })

@@ -19,29 +19,41 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/80 backdrop-blur-xl border-b border-border" : "bg-transparent"
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+        isScrolled ? "border-border border-b bg-white/80 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <div className="flex-shrink-0">
             <h1 className="text-2xl font-semibold tracking-tight">Tour Guide</h1>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-12">
-            <Link href="#destinations" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+          <div className="hidden items-center gap-12 md:flex">
+            <Link
+              href="#destinations"
+              className="text-foreground/70 hover:text-foreground text-sm font-medium transition-colors"
+            >
               Destinations
             </Link>
-            <Link href="#packages" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+            <Link
+              href="#packages"
+              className="text-foreground/70 hover:text-foreground text-sm font-medium transition-colors"
+            >
               Packages
             </Link>
-            <Link href="#about" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+            <Link
+              href="#about"
+              className="text-foreground/70 hover:text-foreground text-sm font-medium transition-colors"
+            >
               About
             </Link>
-            <Link href="#contact" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
+            <Link
+              href="#contact"
+              className="text-foreground/70 hover:text-foreground text-sm font-medium transition-colors"
+            >
               Contact
             </Link>
           </div>
@@ -54,7 +66,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden p-2" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          <button className="p-2 md:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -62,21 +74,33 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-border">
-          <div className="px-6 py-6 space-y-4">
-            <Link href="#destinations" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+        <div className="border-border border-t bg-white md:hidden">
+          <div className="space-y-4 px-6 py-6">
+            <Link
+              href="#destinations"
+              className="text-foreground/70 hover:text-foreground block text-base font-medium"
+            >
               Destinations
             </Link>
-            <Link href="#packages" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            <Link
+              href="#packages"
+              className="text-foreground/70 hover:text-foreground block text-base font-medium"
+            >
               Packages
             </Link>
-            <Link href="#about" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            <Link
+              href="#about"
+              className="text-foreground/70 hover:text-foreground block text-base font-medium"
+            >
               About
             </Link>
-            <Link href="#contact" className="block text-base font-medium text-foreground/70 hover:text-foreground">
+            <Link
+              href="#contact"
+              className="text-foreground/70 hover:text-foreground block text-base font-medium"
+            >
               Contact
             </Link>
-            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-full">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 w-full rounded-full">
               Book Now
             </Button>
           </div>

@@ -17,7 +17,7 @@ export function cloudinaryUrl(
     quality?: "auto" | number
     format?: "auto" | "webp" | "avif" | "jpg"
     crop?: "fill" | "fit" | "scale"
-  } = {},
+  } = {}
 ): string {
   if (!cloudName) return publicId
 
@@ -35,7 +35,10 @@ export function cloudinaryUrl(
  * Resolves a tour image URL — uses Cloudinary URL if it's a full https URL,
  * otherwise returns the path as-is (local /public asset).
  */
-export function resolveTourImage(imageUrl: string | null | undefined, fallback = "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"): string {
+export function resolveTourImage(
+  imageUrl: string | null | undefined,
+  fallback = "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
+): string {
   if (!imageUrl) return fallback
   // Already a full URL (Cloudinary or external CDN) — use as-is
   if (imageUrl.startsWith("http")) return imageUrl

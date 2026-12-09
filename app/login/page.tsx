@@ -19,7 +19,10 @@ export default function AdminLoginPage() {
   const signIn = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const supabase = createSupabaseBrowserClient()
-    if (!supabase) { setMessage("Supabase belum dikonfigurasi."); return }
+    if (!supabase) {
+      setMessage("Supabase belum dikonfigurasi.")
+      return
+    }
 
     setLoading(true)
     setMessage("")
@@ -38,10 +41,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4">
+    <main className="bg-muted/30 flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <p className="text-sm text-muted-foreground">Dolan Bareng Kang Pir</p>
+          <p className="text-muted-foreground text-sm">Dolan Bareng Kang Pir</p>
           <CardTitle>Masuk sebagai admin</CardTitle>
         </CardHeader>
         <CardContent>
@@ -68,7 +71,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            {message ? <p className="text-sm text-destructive">{message}</p> : null}
+            {message ? <p className="text-destructive text-sm">{message}</p> : null}
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Memuat…" : "Masuk"}
             </Button>

@@ -8,5 +8,11 @@ export default async function CancellationPage({ params }: { params: Promise<{ l
   const { lang } = await params
   if (!isSupportedLanguage(lang)) notFound()
   const dict = await getDictionary(lang)
-  return <div className="min-h-screen bg-background"><Header dict={dict} lang={lang} /><PolicyPage kind="cancellation" lang={lang} /><Footer dict={dict} lang={lang} /></div>
+  return (
+    <div className="bg-background min-h-screen">
+      <Header dict={dict} lang={lang} />
+      <PolicyPage kind="cancellation" lang={lang} />
+      <Footer dict={dict} lang={lang} />
+    </div>
+  )
 }

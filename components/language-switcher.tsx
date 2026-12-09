@@ -1,4 +1,3 @@
-
 "use client"
 
 import { usePathname, useRouter } from "next/navigation"
@@ -8,9 +7,7 @@ interface LanguageSwitcherProps {
   currentLang: string
 }
 
-export function LanguageSwitcher({
-  currentLang,
-}: LanguageSwitcherProps) {
+export function LanguageSwitcher({ currentLang }: LanguageSwitcherProps) {
   const pathname = usePathname()
   const router = useRouter()
 

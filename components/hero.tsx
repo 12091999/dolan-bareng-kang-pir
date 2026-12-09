@@ -23,23 +23,29 @@ export function Hero() {
         <div className="space-y-8">
           <h1 className="text-4xl font-light tracking-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl">
             <span className="drop-shadow-lg">Discover Your Next</span>
-            <span className="block font-semibold mt-2 text-amber-300 drop-shadow-lg">Adventure</span>
+            <span className="mt-2 block font-semibold text-amber-300 drop-shadow-lg">
+              Adventure
+            </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto text-balance leading-relaxed drop-shadow">
-            Explore breathtaking destinations around the world with curated travel experiences designed for the modern
-            explorer
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-balance text-white/90 drop-shadow md:text-xl">
+            Explore breathtaking destinations around the world with curated travel experiences
+            designed for the modern explorer
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+          <div className="flex flex-col items-center justify-center gap-4 pt-8 sm:flex-row">
             <Button
               size="lg"
-              className="bg-orange-500 text-white hover:bg-orange-400 rounded-full px-8 h-14 text-base group shadow-lg shadow-orange-950/30"
+              className="group h-14 rounded-full bg-orange-500 px-8 text-base text-white shadow-lg shadow-orange-950/30 hover:bg-orange-400"
             >
               Explore Destinations
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-2 border-white/80 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white">
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-14 rounded-full border-2 border-white/80 bg-white/10 px-8 text-base text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+            >
               View Packages
             </Button>
           </div>

@@ -36,10 +36,9 @@ type LatestRates = { date: string; rates: Record<string, number> }
 
 async function getUsdRates(): Promise<LatestRates | null> {
   try {
-    const response = await fetch(
-      "https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR",
-      { next: { revalidate: 3600 } },
-    )
+    const response = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR", {
+      next: { revalidate: 3600 },
+    })
     if (!response.ok) return null
     return (await response.json()) as LatestRates
   } catch {
@@ -47,7 +46,11 @@ async function getUsdRates(): Promise<LatestRates | null> {
   }
 }
 
-export async function formatPrice(amount: number, sourceCurrency: "USD" | "IDR", language: SupportedLanguage) {
+export async function formatPrice(
+  amount: number,
+  sourceCurrency: "USD" | "IDR",
+  language: SupportedLanguage
+) {
   const target = localeCurrency[language]
   const rates = await getUsdRates()
   let converted = amount
@@ -56,7 +59,7 @@ export async function formatPrice(amount: number, sourceCurrency: "USD" | "IDR",
   if (target.currency !== sourceCurrency && rates) {
     const targetRate = target.currency === "USD" ? 1 : rates.rates[target.currency]
     const sourceRate = sourceCurrency === "USD" ? 1 : rates.rates[sourceCurrency]
-    if (targetRate && sourceRate) converted = amount * targetRate / sourceRate
+    if (targetRate && sourceRate) converted = (amount * targetRate) / sourceRate
     else displayCurrency = sourceCurrency
   } else if (target.currency !== sourceCurrency) {
     displayCurrency = sourceCurrency

@@ -9,11 +9,7 @@ import { formatPrice } from "@/lib/currency"
 
 export const dynamic = "force-dynamic"
 
-export default async function ExplorePage({
-  params,
-}: {
-  params: Promise<{ lang: string }>
-}) {
+export default async function ExplorePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
   const dict = await getDictionary(currentLang)
@@ -24,7 +20,7 @@ export default async function ExplorePage({
   ])
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background min-h-screen">
       <Header dict={dict} lang={currentLang} />
       <main className="pt-16">
         <FeaturedDestinations lang={currentLang} dict={dict} showBookingActions />

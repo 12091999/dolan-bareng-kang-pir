@@ -20,7 +20,10 @@ function jakartaDate() {
 function formatDate(value: string, lang: string) {
   const [year, month, day] = value.split("-").map(Number)
   return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", {
-    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
   }).format(new Date(Date.UTC(year, month - 1, day, 12)))
 }
 
@@ -42,13 +45,20 @@ export function BookingNotices({ lang }: { lang: string }) {
     }
     void load()
     const interval = window.setInterval(() => void load(), 30000)
-    return () => { active = false; window.clearInterval(interval) }
+    return () => {
+      active = false
+      window.clearInterval(interval)
+    }
   }, [supabase, startDate])
 
   if (notices.length === 0) return null
 
   return (
-    <div role="status" aria-live="polite" className="mb-8 space-y-2 rounded-xl border border-amber-300/70 bg-amber-50 p-4 text-sm text-amber-950 sm:p-5">
+    <div
+      role="status"
+      aria-live="polite"
+      className="mb-8 space-y-2 rounded-xl border border-amber-300/70 bg-amber-50 p-4 text-sm text-amber-950 sm:p-5"
+    >
       {notices.map((notice) => (
         <div key={notice.reservation_code} className="flex items-start gap-3">
           <CalendarDays className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />

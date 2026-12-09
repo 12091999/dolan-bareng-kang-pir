@@ -16,40 +16,36 @@ const thirdMemberRole: Record<string, [string, string]> = {
   en: ["IT Support", "Responsible for managing the Dolan Bareng Kang Pir website database."],
 }
 
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>
-}) {
+export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
   const dict = await getDictionary(currentLang)
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background min-h-screen">
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden py-20 text-white bg-gradient-to-br from-teal-800 via-cyan-700 to-orange-500">
-        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-amber-300/25 blur-3xl" />
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-teal-800 via-cyan-700 to-orange-500 py-20 text-white">
+        <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-amber-300/25 blur-3xl" />
         <div className="absolute -bottom-48 -left-20 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl" />
-        <div className="container relative z-10 mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{dict.about.title}</h1>
-          <p className="text-xl text-white/85 mb-8">{dict.about.subtitle}</p>
-          <div className="max-w-3xl mx-auto">
+        <div className="relative z-10 container mx-auto px-4 text-center">
+          <h1 className="mb-4 text-4xl font-bold md:text-5xl">{dict.about.title}</h1>
+          <p className="mb-8 text-xl text-white/85">{dict.about.subtitle}</p>
+          <div className="mx-auto max-w-3xl">
             <p className="text-lg leading-relaxed text-white/95">{dict.about.description}</p>
           </div>
         </div>
       </section>
 
       {/* Mission, Vision, Values */}
-      <section className="py-16 bg-gray-50">
+      <section className="bg-gray-50 py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <Card className="text-center">
               <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Target className="h-6 w-6 text-primary" />
+                <div className="bg-primary/10 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
+                  <Target className="text-primary h-6 w-6" />
                 </div>
                 <CardTitle>{dict.about.mission}</CardTitle>
               </CardHeader>
@@ -60,8 +56,8 @@ export default async function AboutPage({
 
             <Card className="text-center">
               <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Eye className="h-6 w-6 text-primary" />
+                <div className="bg-primary/10 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
+                  <Eye className="text-primary h-6 w-6" />
                 </div>
                 <CardTitle>{dict.about.vision}</CardTitle>
               </CardHeader>
@@ -72,8 +68,8 @@ export default async function AboutPage({
 
             <Card className="text-center">
               <CardHeader>
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Heart className="h-6 w-6 text-primary" />
+                <div className="bg-primary/10 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
+                  <Heart className="text-primary h-6 w-6" />
                 </div>
                 <CardTitle>{dict.about.values}</CardTitle>
               </CardHeader>
@@ -88,16 +84,16 @@ export default async function AboutPage({
       {/* Team Section */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{dict.staff.title}</h2>
-            <p className="text-xl text-muted-foreground">{dict.staff.subtitle}</p>
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold">{dict.staff.title}</h2>
+            <p className="text-muted-foreground text-xl">{dict.staff.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {team.map((member, index) => (
               <Card key={index} className="text-center">
                 <CardHeader>
-                  <Avatar className="w-24 h-24 mx-auto mb-4">
+                  <Avatar className="mx-auto mb-4 h-24 w-24">
                     <AvatarImage src={member.avatar || "/placeholder.svg"} />
                     <AvatarFallback>
                       {member.name
@@ -107,10 +103,14 @@ export default async function AboutPage({
                     </AvatarFallback>
                   </Avatar>
                   <CardTitle>{member.name}</CardTitle>
-                  <p className="text-sm text-muted-foreground">{index === 2 ? thirdMemberRole[currentLang][0] : dict.site.about.team[index][0]}</p>
+                  <p className="text-muted-foreground text-sm">
+                    {index === 2 ? thirdMemberRole[currentLang][0] : dict.site.about.team[index][0]}
+                  </p>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">{index === 2 ? thirdMemberRole[currentLang][1] : dict.site.about.team[index][1]}</p>
+                  <p className="text-muted-foreground">
+                    {index === 2 ? thirdMemberRole[currentLang][1] : dict.site.about.team[index][1]}
+                  </p>
                 </CardContent>
               </Card>
             ))}
