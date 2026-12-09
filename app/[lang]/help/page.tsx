@@ -145,7 +145,7 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
               </Card>
             ))}
           </div>
-          <Card className="mt-10 border-emerald-200/80 bg-gradient-to-br from-emerald-100 via-sky-100 to-amber-100 dark:border-emerald-800 dark:from-emerald-950/60 dark:via-slate-900 dark:to-sky-950/60">
+          <Card className="mt-10 border-emerald-200/80 bg-linear-to-br from-emerald-100 via-sky-100 to-amber-100 dark:border-emerald-800 dark:from-emerald-950/60 dark:via-slate-900 dark:to-sky-950/60">
             <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-xl font-semibold">{text.feedback}</h2>

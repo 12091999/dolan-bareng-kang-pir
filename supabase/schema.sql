@@ -59,6 +59,35 @@ CREATE POLICY "tour_itinerary_items_public_read"
 CREATE POLICY "tour_included_items_public_read"
   ON tour_included_items FOR SELECT TO anon, authenticated USING (true);
 
+GRANT INSERT, UPDATE, DELETE ON tours TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON tour_translations TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON tour_itinerary_items TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON tour_included_items TO authenticated;
+
+DROP POLICY IF EXISTS "tours_admin_write" ON tours;
+CREATE POLICY "tours_admin_write"
+  ON tours FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())));
+
+DROP POLICY IF EXISTS "tour_translations_admin_write" ON tour_translations;
+CREATE POLICY "tour_translations_admin_write"
+  ON tour_translations FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())));
+
+DROP POLICY IF EXISTS "tour_itinerary_items_admin_write" ON tour_itinerary_items;
+CREATE POLICY "tour_itinerary_items_admin_write"
+  ON tour_itinerary_items FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())));
+
+DROP POLICY IF EXISTS "tour_included_items_admin_write" ON tour_included_items;
+CREATE POLICY "tour_included_items_admin_write"
+  ON tour_included_items FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())));
+
 -- ===================== TOUR PACKAGES & SCHEDULE ADMINS =====================
 
 CREATE TABLE IF NOT EXISTS public.tour_packages (
@@ -388,6 +417,21 @@ CREATE POLICY "extra_destinations_public_read"
   ON extra_destinations FOR SELECT TO anon, authenticated USING (true);
 CREATE POLICY "extra_destination_translations_public_read"
   ON extra_destination_translations FOR SELECT TO anon, authenticated USING (true);
+
+GRANT INSERT, UPDATE, DELETE ON extra_destinations TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON extra_destination_translations TO authenticated;
+
+DROP POLICY IF EXISTS "extra_destinations_admin_write" ON extra_destinations;
+CREATE POLICY "extra_destinations_admin_write"
+  ON extra_destinations FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())));
+
+DROP POLICY IF EXISTS "extra_destination_translations_admin_write" ON extra_destination_translations;
+CREATE POLICY "extra_destination_translations_admin_write"
+  ON extra_destination_translations FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.schedule_admins WHERE user_id = (SELECT auth.uid())));
 
 -- ===================== POPULAR PACKAGES =====================
 

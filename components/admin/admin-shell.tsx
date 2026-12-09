@@ -3,7 +3,16 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
-import { CalendarCheck, LayoutDashboard, LogOut, Map, Menu, Mountain, X } from "lucide-react"
+import {
+  CalendarCheck,
+  LayoutDashboard,
+  LogOut,
+  Map,
+  MapPin,
+  Menu,
+  Mountain,
+  X,
+} from "lucide-react"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -11,6 +20,7 @@ import { cn } from "@/lib/utils"
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/tours", label: "Kelola Tour", icon: Mountain },
+  { href: "/admin/extra-destinations", label: "Extra Destinations", icon: MapPin },
   { href: "/admin/tour-packages", label: "Jadwal & Harga", icon: Map },
   { href: "/admin/bookings", label: "Persetujuan Pesan", icon: CalendarCheck },
 ]

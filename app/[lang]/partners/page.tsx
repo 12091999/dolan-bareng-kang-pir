@@ -100,7 +100,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
                               }}
                             />
                           ) : (
-                            <div className="flex h-32 items-center justify-center bg-gradient-to-br from-teal-100 via-sky-100 to-amber-100 text-sm font-medium text-teal-900">
+                            <div className="flex h-32 items-center justify-center bg-linear-to-br from-teal-100 via-sky-100 to-amber-100 text-sm font-medium text-teal-900">
                               {title}
                             </div>
                           )}
