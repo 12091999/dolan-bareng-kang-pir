@@ -142,10 +142,14 @@ CREATE POLICY "Admins can read their own allow-list row"
   ON public.schedule_admins FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()));
 
--- To register an admin manually, run:
---   INSERT INTO public.schedule_admins (user_id) VALUES ('<uuid-from-auth.users>');
+-- To register an admin, run in SQL Editor:
+--   INSERT INTO schedule_admins (user_id)
+--   SELECT id FROM auth.users WHERE email = 'admin@example.com';
 --
--- Or call this function from the app with the secret set via:
+-- Or if you already know the UUID:
+--   INSERT INTO schedule_admins (user_id) VALUES ('<uuid>');
+--
+-- Optional: call from the app with a secret instead of using SQL Editor:
 --   ALTER DATABASE postgres SET app.admin_secret = 'your-secret-here';
 CREATE OR REPLACE FUNCTION public.claim_admin_access(p_secret text)
 RETURNS void
