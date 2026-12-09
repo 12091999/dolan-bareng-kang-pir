@@ -1,8 +1,7 @@
 "use client"
 
-import { createClient, type SupabaseClient } from "@supabase/supabase-js"
-
-let client: SupabaseClient | null = null
+import { createBrowserClient } from "@supabase/ssr"
+import type { SupabaseClient } from "@supabase/supabase-js"
 
 export function createSupabaseBrowserClient(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -10,8 +9,7 @@ export function createSupabaseBrowserClient(): SupabaseClient | null {
   if (!url || !anonKey) return null
 
   try {
-    client ??= createClient(url, anonKey)
-    return client
+    return createBrowserClient(url, anonKey)
   } catch {
     return null
   }

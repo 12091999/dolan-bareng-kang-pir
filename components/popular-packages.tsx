@@ -3,7 +3,6 @@ import Link from "next/link"
 import { Card } from "@/components/ui/card"
 import { Calendar, Users, Star } from "lucide-react"
 import { formatPrice } from "@/lib/currency"
-import Link from "next/link"
 import { getWhatsAppUrl } from "@/lib/whatsapp"
 
 const packages = [
