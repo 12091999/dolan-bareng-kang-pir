@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 import type { PartnerCategory, PartnerRecord } from "@/lib/partners"
+import { ImageUpload } from "@/components/admin/image-upload"
 
 type PartnerDraft = Omit<PartnerRecord, "id" | "position">
 const blankDraft: PartnerDraft = {
@@ -196,16 +197,12 @@ export function PartnerManager() {
             rows={2}
           />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor={`${prefix}-image`}>URL foto (opsional)</Label>
-          <Input
-            id={`${prefix}-image`}
-            type="url"
-            value={value.image_url ?? ""}
-            onChange={(event) => update("image_url", event.target.value)}
-            placeholder="https://…"
-          />
-        </div>
+        <ImageUpload
+          label="Foto (opsional)"
+          currentUrl={value.image_url ?? null}
+          folder="partners"
+          onUploaded={(url) => update("image_url", url)}
+        />
       </>
     )
   }

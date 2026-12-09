@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { ImageUpload } from "@/components/admin/image-upload"
 
 type Lang = "en" | "id"
 
@@ -198,14 +199,12 @@ function DestinationCard({
 
           {/* Media & Link */}
           <div className="space-y-3">
-            <div className="space-y-1">
-              <Label>URL Gambar</Label>
-              <Input
-                value={dest.image_url}
-                onChange={(e) => set("image_url", e.target.value)}
-                placeholder="https://res.cloudinary.com/..."
-              />
-            </div>
+            <ImageUpload
+              currentUrl={dest.image_url || null}
+              folder="tours"
+              publicId={dest.slug || undefined}
+              onUploaded={(url) => set("image_url", url)}
+            />
             <div className="space-y-1">
               <Label>URL Resmi Destinasi</Label>
               <Input

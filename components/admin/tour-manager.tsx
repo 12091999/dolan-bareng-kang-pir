@@ -1,14 +1,14 @@
 "use client"
 
-import Image from "next/image"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2, Upload } from "lucide-react"
+import { ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2 } from "lucide-react"
 import { createSupabaseBrowserClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { ImageUpload } from "@/components/admin/image-upload"
 
 type Lang = "en" | "id"
 
@@ -112,9 +112,7 @@ export function TourManager() {
   const [activeTourId, setActiveTourId] = useState<string | null>(null)
   const [drafts, setDrafts] = useState<Record<string, Tour>>({})
   const [saving, setSaving] = useState<string | null>(null)
-  const [uploading, setUploading] = useState(false)
   const [message, setMessage] = useState<{ id: string; text: string; ok: boolean } | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const load = useCallback(async () => {
     if (!supabase) return
@@ -188,24 +186,6 @@ export function TourManager() {
         setDraft({ [field]: [...otherItems(), ...sorted] } as Partial<Tour>)
       },
     }
-  }
-
-  async function uploadImage(tourId: string, file: File) {
-    setUploading(true)
-    const tour = drafts[tourId] ?? tours.find((t) => t.id === tourId)
-    const form = new FormData()
-    form.append("file", file)
-    form.append("folder", "tours")
-    if (tour?.slug) form.append("public_id", tour.slug)
-    const res = await fetch("/api/admin/upload-image", { method: "POST", body: form })
-    const json = (await res.json()) as { url?: string; error?: string }
-    setUploading(false)
-    if (!res.ok || !json.url) {
-      setMessage({ id: tourId, text: json.error ?? "Upload gagal.", ok: false })
-      return
-    }
-    setDraft({ image_url: json.url })
-    setMessage({ id: tourId, text: "Gambar berhasil diupload.", ok: true })
   }
 
   async function save(tourId: string) {
@@ -355,56 +335,13 @@ export function TourManager() {
           </CardHeader>
           <CardContent className="space-y-8">
             {/* Image */}
-            <section className="space-y-3">
-              <h2 className="font-semibold">Gambar</h2>
-              {draft.image_url && (
-                <div className="relative h-48 w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={draft.image_url}
-                    alt={draft.slug}
-                    fill
-                    className="object-cover"
-                    sizes="100vw"
-                  />
-                </div>
-              )}
-              <div className="flex items-center gap-3">
-                <Input
-                  value={draft.image_url ?? ""}
-                  onChange={(e) => setDraft({ image_url: e.target.value })}
-                  placeholder="https://res.cloudinary.com/..."
-                  className="text-sm"
-                />
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0]
-                    if (file) void uploadImage(activeTourId, file)
-                    e.target.value = ""
-                  }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={uploading}
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  {uploading ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Upload className="mr-2 h-4 w-4" />
-                  )}
-                  Upload
-                </Button>
-              </div>
-              <p className="text-muted-foreground text-xs">
-                Gambar akan dikonversi ke WebP dan disimpan di Cloudinary.
-              </p>
-            </section>
+            <ImageUpload
+              label="Gambar"
+              currentUrl={draft.image_url ?? null}
+              folder="tours"
+              publicId={draft.slug}
+              onUploaded={(url) => setDraft({ image_url: url || null })}
+            />
 
             {/* Basic fields */}
             <section className="space-y-3">
