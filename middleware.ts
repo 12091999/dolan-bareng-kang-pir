@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
 
   if (!user) {
     const loginUrl = request.nextUrl.clone()
-    loginUrl.pathname = "/admin-login"
+    loginUrl.pathname = "/login"
     loginUrl.searchParams.set("next", request.nextUrl.pathname)
     return NextResponse.redirect(loginUrl)
   }
