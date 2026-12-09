@@ -29,7 +29,7 @@ type TourRow = {
 const fallbackDestinations = [
   {
     slug: "ijen",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg",
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808441/tours/ijen.webp",
     price_idr: 300000,
     position: 1,
     en: {
@@ -43,7 +43,7 @@ const fallbackDestinations = [
   },
   {
     slug: "djawatan",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg",
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808443/tours/djawatan.webp",
     price_idr: 250000,
     position: 2,
     en: {
@@ -57,7 +57,7 @@ const fallbackDestinations = [
   },
   {
     slug: "bangsring",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg",
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808457/tours/bangsring.webp",
     price_idr: 300000,
     position: 3,
     en: {
@@ -72,7 +72,7 @@ const fallbackDestinations = [
   {
     slug: "teluk-hijau",
     image_url:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg",
+      "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
     price_idr: 300000,
     position: 4,
     en: {
@@ -86,7 +86,7 @@ const fallbackDestinations = [
   },
   {
     slug: "tabuhan",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg",
+    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808469/tours/tabuhan.webp",
     price_idr: 300000,
     position: 5,
     en: {
@@ -102,7 +102,7 @@ const fallbackDestinations = [
   {
     slug: "pulau-merah",
     image_url:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg",
+      "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp",
     price_idr: 250000,
     position: 6,
     en: {
