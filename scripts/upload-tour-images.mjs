@@ -52,38 +52,46 @@ cloudinary.config({
   secure: true,
 })
 
-// Map: Cloudinary public_id → local file path (relative to /public)
+// Map: Cloudinary public_id → local filename stem (extension auto-detected)
 const tourImages = [
-  { publicId: "tours/ijen",         file: "ijen.jpg" },
-  { publicId: "tours/djawatan",     file: "djawatan.jpg" },
-  { publicId: "tours/bangsring",    file: "bangsring-underwater.jpg" },
-  { publicId: "tours/teluk-hijau",  file: "teluk-hijau.jpg" },
-  { publicId: "tours/tabuhan",      file: "pulau-tabuhan.jpg" },
-  { publicId: "tours/pulau-merah",  file: "pulau-merah.jpg" },
+  { publicId: "tours/ijen",         stem: "ijen" },
+  { publicId: "tours/djawatan",     stem: "djawatan" },
+  { publicId: "tours/bangsring",    stem: "bangsring-underwater" },
+  { publicId: "tours/teluk-hijau",  stem: "teluk-hijau" },
+  { publicId: "tours/tabuhan",      stem: "pulau-tabuhan" },
+  { publicId: "tours/pulau-merah",  stem: "pulau-merah" },
 ]
 
 // Extra destination images
 const extraImages = [
-  { publicId: "tours/baluran",         file: "african-safari-wildlife-elephants-sunset.jpg" },
-  { publicId: "tours/jagir-waterfall", file: "iceland-northern-lights-waterfalls-dramatic-landsc.jpg" },
-  { publicId: "tours/bangsring-beach", file: "bangsring.jpg" },
+  { publicId: "tours/baluran",         stem: "baluran" },
+  { publicId: "tours/jagir-waterfall", stem: "jagir-waterfall" },
+  { publicId: "tours/bangsring-beach", stem: "bangsring" },
 ]
 
 const allImages = [...tourImages, ...extraImages]
 
-async function uploadImage({ publicId, file }) {
-  const localPath = resolve(root, "public", file)
-  if (!existsSync(localPath)) {
-    console.warn(`  SKIP ${file} (not found at ${localPath})`)
+function findLocalFile(stem) {
+  for (const ext of ["webp", "jpg", "jpeg", "png"]) {
+    const p = resolve(root, "public", `${stem}.${ext}`)
+    if (existsSync(p)) return p
+  }
+  return null
+}
+
+async function uploadImage({ publicId, stem }) {
+  const localPath = findLocalFile(stem)
+  if (!localPath) {
+    console.warn(`  SKIP ${stem} (no .webp/.jpg/.jpeg/.png found in /public)`)
     return null
   }
   try {
     const result = await cloudinary.uploader.upload(localPath, {
       public_id: publicId,
-      overwrite: false,          // skip if already uploaded
+      overwrite: false,
       resource_type: "image",
+      format: "webp",
       quality: "auto",
-      fetch_format: "auto",
     })
     return result.secure_url
   } catch (err) {
@@ -102,7 +110,7 @@ console.log("Uploading tour images to Cloudinary...\n")
 
 const results = {}
 for (const img of allImages) {
-  process.stdout.write(`  Uploading ${img.file} as ${img.publicId}... `)
+  process.stdout.write(`  Uploading ${img.stem} as ${img.publicId}... `)
   const url = await uploadImage(img)
   if (url) {
     results[img.publicId] = url
