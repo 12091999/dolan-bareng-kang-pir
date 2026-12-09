@@ -350,9 +350,14 @@ export function PackageScheduleEditor() {
           <Link href="/id" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
             <ArrowLeft className="h-4 w-4" />Kembali
           </Link>
-          <Link href="/admin/bookings" className="inline-flex min-h-10 items-center rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
-            Persetujuan Pesanan<ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
+          <div className="flex gap-2">
+            <Link href="/admin/tours" className="inline-flex min-h-10 items-center rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
+              Kelola Tour<ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+            <Link href="/admin/bookings" className="inline-flex min-h-10 items-center rounded-full border border-white/40 bg-slate-950/30 px-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white hover:text-slate-950">
+              Persetujuan Pesanan<ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </div>
         </nav>
         <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
