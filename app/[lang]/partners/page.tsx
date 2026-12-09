@@ -59,12 +59,12 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
   return (
     <div className="bg-background min-h-screen">
       <Header dict={dict} lang={currentLang} />
-      <main className="pt-16">
-        <section className="relative isolate overflow-hidden bg-gradient-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white">
+      <main>
+        <section className="relative isolate overflow-hidden bg-linear-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white sm:py-20">
           <ParallaxHero />
           <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-amber-300/25 blur-3xl" />
           <div className="absolute -bottom-48 -left-20 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl" />
-          <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+          <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
             <p className="mb-3 text-sm tracking-widest text-amber-200 uppercase">
               {text.recommended}
             </p>
@@ -72,7 +72,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
             <p className="mx-auto max-w-3xl text-lg text-white/90">{text.intro}</p>
           </div>
         </section>
-        <section className="mx-auto max-w-7xl space-y-14 px-6 py-16 lg:px-8">
+        <section className="mx-auto max-w-7xl space-y-14 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           {groups.map(({ category, title, icon: Icon }) => {
             const listings = partners.filter((partner) => partner.category === category)
             if (!listings.length) return null

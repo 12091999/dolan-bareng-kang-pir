@@ -17,18 +17,18 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white">
+      <section className="relative isolate overflow-hidden bg-linear-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white sm:py-20">
         <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-amber-300/25 blur-3xl" />
         <div className="absolute -bottom-48 -left-20 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl" />
-        <div className="relative z-10 container mx-auto px-4 text-center">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="mb-4 text-4xl font-bold md:text-5xl">{dict.contact.title}</h1>
           <p className="mx-auto max-w-2xl text-xl text-white/90">{dict.contact.info.description}</p>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
+      <section className="py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Contact Form */}
             <ContactForm dict={dict} />

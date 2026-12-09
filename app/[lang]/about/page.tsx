@@ -26,10 +26,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-teal-800 via-cyan-700 to-orange-500 py-20 text-white">
+      <section className="relative isolate overflow-hidden bg-linear-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white sm:py-20">
         <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-amber-300/25 blur-3xl" />
         <div className="absolute -bottom-48 -left-20 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl" />
-        <div className="relative z-10 container mx-auto px-4 text-center">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="mb-4 text-4xl font-bold md:text-5xl">{dict.about.title}</h1>
           <p className="mb-8 text-xl text-white/85">{dict.about.subtitle}</p>
           <div className="mx-auto max-w-3xl">
@@ -39,8 +39,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       </section>
 
       {/* Mission, Vision, Values */}
-      <section className="bg-gray-50 py-16">
-        <div className="container mx-auto px-4">
+      <section className="bg-muted/30 py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <Card className="text-center">
               <CardHeader>
@@ -82,8 +82,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       </section>
 
       {/* Team Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
+      <section className="py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold">{dict.staff.title}</h2>
             <p className="text-muted-foreground text-xl">{dict.staff.subtitle}</p>

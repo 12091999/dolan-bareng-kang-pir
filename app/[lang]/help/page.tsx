@@ -109,9 +109,9 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
     <div className="bg-background min-h-screen">
       <Header dict={dict} lang={currentLang} />
       <main>
-        <section className="relative isolate overflow-hidden bg-gradient-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white">
+        <section className="relative isolate overflow-hidden bg-linear-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white sm:py-20">
           <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-amber-300/25 blur-3xl" />
-          <div className="relative container mx-auto px-4 text-center">
+          <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
             <p className="mb-3 text-sm font-semibold tracking-[0.25em] uppercase">
               Tour Guide Traveller
             </p>
@@ -119,7 +119,10 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
             <p className="mx-auto max-w-2xl text-lg text-white/90">{text.intro}</p>
           </div>
         </section>
-        <section id="faq" className="container mx-auto max-w-4xl scroll-mt-24 px-4 py-14">
+        <section
+          id="faq"
+          className="mx-auto max-w-4xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:py-24"
+        >
           <div className="space-y-4">
             {text.questions.map((item) => (
               <Card key={item.id} id={item.id} className="scroll-mt-24">

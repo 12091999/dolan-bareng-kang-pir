@@ -235,18 +235,16 @@ export function TourManager() {
     }
 
     for (const tr of d.tour_translations) {
-      await supabase
-        .from("tour_translations")
-        .upsert(
-          {
-            id: tr.id,
-            tour_id: tourId,
-            language: tr.language,
-            title: tr.title,
-            description: tr.description,
-          },
-          { onConflict: "tour_id,language" }
-        )
+      await supabase.from("tour_translations").upsert(
+        {
+          id: tr.id,
+          tour_id: tourId,
+          language: tr.language,
+          title: tr.title,
+          description: tr.description,
+        },
+        { onConflict: "tour_id,language" }
+      )
     }
 
     const originalItinerary = tours.find((t) => t.id === tourId)?.tour_itinerary_items ?? []
@@ -257,14 +255,12 @@ export function TourManager() {
       await supabase.from("tour_itinerary_items").delete().eq("id", item.id)
     for (const item of d.tour_itinerary_items) {
       if (item.id.startsWith("new-")) {
-        await supabase
-          .from("tour_itinerary_items")
-          .insert({
-            tour_id: tourId,
-            language: item.language,
-            position: item.position,
-            item: item.item,
-          })
+        await supabase.from("tour_itinerary_items").insert({
+          tour_id: tourId,
+          language: item.language,
+          position: item.position,
+          item: item.item,
+        })
       } else {
         await supabase
           .from("tour_itinerary_items")
@@ -281,14 +277,12 @@ export function TourManager() {
       await supabase.from("tour_included_items").delete().eq("id", item.id)
     for (const item of d.tour_included_items) {
       if (item.id.startsWith("new-")) {
-        await supabase
-          .from("tour_included_items")
-          .insert({
-            tour_id: tourId,
-            language: item.language,
-            position: item.position,
-            item: item.item,
-          })
+        await supabase.from("tour_included_items").insert({
+          tour_id: tourId,
+          language: item.language,
+          position: item.position,
+          item: item.item,
+        })
       } else {
         await supabase
           .from("tour_included_items")
