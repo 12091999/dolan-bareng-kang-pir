@@ -23,12 +23,11 @@ export default async function HomePage({
 
       {/* Hero Section */}
       <section className="relative flex min-h-[min(78svh,650px)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:min-h-[650px]">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0" data-parallax suppressHydrationWarning>
           <Image
             src="https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
             alt={dict.site.home.title}
             fill
-            data-parallax
             className="object-cover"
             priority
           />
@@ -36,7 +35,7 @@ export default async function HomePage({
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/15" />
         </div>
 
-        <div data-reveal className="relative z-10 mx-auto max-w-4xl text-center text-white">
+        <div data-reveal suppressHydrationWarning className="relative z-10 mx-auto max-w-4xl text-center text-white">
           <p className="mb-4 text-xs uppercase tracking-[0.2em] text-amber-300 drop-shadow sm:mb-6 sm:text-sm sm:tracking-[0.3em] md:text-base">
             {dict.site.home.kicker}
           </p>
@@ -65,7 +64,7 @@ export default async function HomePage({
 
       {/* About Section */}
       <section className="bg-muted/30 py-14 sm:py-20 lg:py-24">
-        <div data-reveal className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <div data-reveal suppressHydrationWarning className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <p className="mb-3 text-xs uppercase tracking-widest text-primary sm:mb-4 sm:text-sm">
             {dict.site.home.aboutKicker}
           </p>

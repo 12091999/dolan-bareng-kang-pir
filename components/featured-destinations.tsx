@@ -104,7 +104,7 @@ export async function FeaturedDestinations({
     <section id="destinations" className="bg-background py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <div data-reveal className="mb-10 max-w-3xl sm:mb-16">
+        <div data-reveal suppressHydrationWarning className="mb-10 max-w-3xl sm:mb-16">
           <p className="mb-3 text-xs uppercase tracking-widest text-primary sm:mb-4 sm:text-sm">
             {dict.site.destinations.kicker}
           </p>
@@ -126,7 +126,7 @@ export async function FeaturedDestinations({
                 aria-label={`${dict.site.destinations.explore}: ${destination.title}`}
                 className="group block flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
               >
-                <Card data-reveal style={{ transitionDelay: `${Math.min(index, 5) * 90}ms` }} className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
+                <Card data-reveal suppressHydrationWarning style={{ transitionDelay: `${Math.min(index, 5) * 90}ms` }} className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
                   <div className="relative h-56 overflow-hidden sm:h-72 xl:h-80">
                     <Image
                       src={destination.image}
@@ -135,7 +135,7 @@ export async function FeaturedDestinations({
                       className="object-cover group-hover:scale-110 transition-transform duration-700"
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
                     <div className="absolute top-4 left-4 flex items-center gap-2 bg-white/95 px-3 py-2 rounded-full">
                       <MapPin className="h-4 w-4 text-primary" />
                       <span className="text-xs font-medium text-black">
