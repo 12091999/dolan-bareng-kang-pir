@@ -1,10 +1,10 @@
 
-import Image from "next/image"
 import Link from "next/link"
 import { getDictionary, isSupportedLanguage } from "./dictionaries"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { FeaturedDestinations } from "@/components/featured-destinations"
+import { HeroParallaxImage, Reveal } from "@/components/scroll-effects"
 
 export default async function HomePage({
   params,
@@ -22,20 +22,15 @@ export default async function HomePage({
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
-      <section className="relative flex min-h-[min(78svh,650px)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:min-h-[650px]">
-        <div className="absolute inset-0" data-parallax suppressHydrationWarning>
-          <Image
-            src="https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
-            alt={dict.site.home.title}
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-teal-950/35 to-orange-950/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/15" />
-        </div>
+      <section className="relative flex min-h-[min(78svh,650px)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:min-h-162.5">
+        <HeroParallaxImage
+          src="https://res.cloudinary.com/dakazrysy/image/upload/v1796808441/tours/ijen.webp"
+          alt={dict.site.home.title}
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-950/75 via-teal-950/35 to-orange-950/30" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-slate-950/15" />
 
-        <div data-reveal suppressHydrationWarning className="relative z-10 mx-auto max-w-4xl text-center text-white">
+        <Reveal className="relative z-10 mx-auto max-w-4xl text-center text-white">
           <p className="mb-4 text-xs uppercase tracking-[0.2em] text-amber-300 drop-shadow sm:mb-6 sm:text-sm sm:tracking-[0.3em] md:text-base">
             {dict.site.home.kicker}
           </p>
@@ -56,7 +51,7 @@ export default async function HomePage({
               {dict.site.home.explore}
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Featured Destinations */}
@@ -64,7 +59,7 @@ export default async function HomePage({
 
       {/* About Section */}
       <section className="bg-muted/30 py-14 sm:py-20 lg:py-24">
-        <div data-reveal suppressHydrationWarning className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <p className="mb-3 text-xs uppercase tracking-widest text-primary sm:mb-4 sm:text-sm">
             {dict.site.home.aboutKicker}
           </p>
@@ -76,7 +71,7 @@ export default async function HomePage({
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             {dict.site.home.aboutDescription}
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <Footer dict={dict} lang={currentLang} />

@@ -10,6 +10,7 @@ import { resolveTourImage } from "@/lib/cloudinary"
 import { AvailabilityBooking } from "@/components/availability-booking"
 import { AvailabilityPreview } from "@/components/availability-preview"
 import { BookingNotices } from "@/components/booking-notices"
+import { Reveal } from "@/components/scroll-effects"
 
 interface FeaturedDestinationsProps {
   lang: string
@@ -104,7 +105,7 @@ export async function FeaturedDestinations({
     <section id="destinations" className="bg-background py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <div data-reveal suppressHydrationWarning className="mb-10 max-w-3xl sm:mb-16">
+        <Reveal className="mb-10 max-w-3xl sm:mb-16">
           <p className="mb-3 text-xs uppercase tracking-widest text-primary sm:mb-4 sm:text-sm">
             {dict.site.destinations.kicker}
           </p>
@@ -114,19 +115,19 @@ export async function FeaturedDestinations({
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
             {dict.site.destinations.description}
           </p>
-        </div>
+        </Reveal>
 
         {showBookingActions ? <BookingNotices lang={currentLang} /> : null}
 
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
           {destinations.map((destination, index) => (
-            <div key={destination.slug} className="flex flex-col gap-3">
+            <Reveal key={destination.slug} delay={Math.min(index, 5) * 0.09} className="flex flex-col gap-3">
               <Link
                 href={`/${currentLang}/explore/${destination.slug}`}
                 aria-label={`${dict.site.destinations.explore}: ${destination.title}`}
                 className="group block flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
               >
-                <Card data-reveal suppressHydrationWarning style={{ transitionDelay: `${Math.min(index, 5) * 90}ms` }} className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
+                <Card className="h-full overflow-hidden border-0 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
                   <div className="relative h-56 overflow-hidden sm:h-72 xl:h-80">
                     <Image
                       src={destination.image}
@@ -168,7 +169,7 @@ export async function FeaturedDestinations({
                   <Button variant="outline" className="w-full">{currentLang === "id" ? "Pilih tanggal & pesan" : "Choose date & book"}</Button>
                 </AvailabilityBooking>
               </div> : null}
-            </div>
+            </Reveal>
           ))}
         </div>
 
