@@ -110,12 +110,10 @@ export function TourPackages({
   lang,
   schedules,
   packagePrice,
-  entranceFee,
 }: {
   lang: SupportedLanguage
   schedules?: PackageScheduleRecord[]
   packagePrice: string
-  entranceFee: string
 }) {
   const [liveSchedules, setLiveSchedules] = useState(schedules ?? [])
 

@@ -171,8 +171,6 @@ export const fallbackPackageSchedules: PackageScheduleRecord[] = [
   },
 ]
 
-const fallbackById = new Map(fallbackPackageSchedules.map((item) => [item.id, item]))
-
 function isScheduleRecord(value: unknown): value is PackageScheduleRecord {
   if (!value || typeof value !== "object") return false
   const record = value as Partial<PackageScheduleRecord>

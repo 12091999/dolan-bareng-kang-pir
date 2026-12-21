@@ -38,10 +38,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ lang: 
   const dict = await getDictionary(currentLang)
   const seo = pageSeo(currentLang, "/explore", seoCopy)
   const schedules = await getPackageSchedules()
-  const [packagePrice, entranceFee] = await Promise.all([
-    formatPrice(550000, "IDR", currentLang),
-    formatPrice(10000, "IDR", currentLang),
-  ])
+  const packagePrice = await formatPrice(550000, "IDR", currentLang)
 
   return (
     <div className="bg-background min-h-screen">
@@ -55,7 +52,6 @@ export default async function ExplorePage({ params }: { params: Promise<{ lang: 
           lang={currentLang}
           schedules={schedules}
           packagePrice={packagePrice.formatted}
-          entranceFee={entranceFee.formatted}
         />
       </main>
       <Footer dict={dict} lang={currentLang} />
