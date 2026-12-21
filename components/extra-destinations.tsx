@@ -111,7 +111,7 @@ const fallbackDestinations: Destination[] = [
     location: "Situbondo, East Java",
     fee: 205000,
     dayRate: 300000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808471/tours/baluran.webp",
+    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp",
     officialUrl: "https://tnbaluran.ksdae.kehutanan.go.id/tiket",
     stayName: "RedDoorz near Baluran National Park / Grand Baluran Villa",
     stayUrl:
@@ -127,7 +127,7 @@ const fallbackDestinations: Destination[] = [
     location: "Tegaldlimo, Banyuwangi",
     fee: 150000,
     dayRate: 300000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808444/tours/alas-purwo.webp",
+    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
     officialUrl: "https://tnalaspurwo.org/",
     stayName: "Jawa Jiwa G-Land",
     stayUrl: "https://jawajiwa.com/",
@@ -142,8 +142,7 @@ const fallbackDestinations: Destination[] = [
     location: "Glagah, Banyuwangi",
     fee: 5000,
     dayRate: 300000,
-    image:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796808472/tours/jagir-waterfall.webp",
+    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
     officialUrl: "https://jadesta.kemenpar.go.id/atraksi/air_terjun_jagir",
     stayName: "Herry's Guesthouse / Lintang Luku Tent Resort",
     stayUrl:
@@ -195,7 +194,10 @@ async function fetchExtraDestinations(lang: SupportedLanguage): Promise<Destinat
         location: d.location,
         fee: d.fee_idr,
         dayRate: d.day_rate_idr,
-        image: resolveTourImage(d.image_url),
+        image: resolveTourImage(
+          d.image_url,
+          "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp"
+        ),
         officialUrl: d.official_url ?? "#",
         stayName: d.stay_name ?? "",
         stayUrl: d.stay_url ?? "#",

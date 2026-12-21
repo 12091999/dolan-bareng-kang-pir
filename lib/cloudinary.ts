@@ -31,15 +31,25 @@ export function cloudinaryUrl(
   return `https://res.cloudinary.com/${cloudName}/image/upload/${transforms.join(",")}/${publicId}`
 }
 
+const BROKEN_IMAGE_IDS = ["tours/baluran", "tours/alas-purwo", "tours/jagir-waterfall"]
+
+export const FALLBACK_IMAGE =
+  "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
+
+function isBrokenCloudinaryImage(imageUrl: string): boolean {
+  return BROKEN_IMAGE_IDS.some((id) => imageUrl.includes(`/${id}.`))
+}
+
 /**
  * Resolves a tour image URL — uses Cloudinary URL if it's a full https URL,
  * otherwise returns the path as-is (local /public asset).
  */
 export function resolveTourImage(
   imageUrl: string | null | undefined,
-  fallback = "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
+  fallback = FALLBACK_IMAGE
 ): string {
   if (!imageUrl) return fallback
+  if (isBrokenCloudinaryImage(imageUrl)) return fallback
   // Already a full URL (Cloudinary or external CDN) — use as-is
   if (imageUrl.startsWith("http")) return imageUrl
   // Local /public path
