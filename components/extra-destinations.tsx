@@ -89,6 +89,22 @@ const copy: Record<
   },
 }
 
+const IMAGE_FALLBACK =
+  "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp"
+
+const IMAGES = {
+  "pulau-merah":
+    "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp",
+  baluran:
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Savana_Bekol_Taman_Nasional_Baluran.jpg/960px-Savana_Bekol_Taman_Nasional_Baluran.jpg.webp",
+  "alas-purwo":
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/G-land.JPG/960px-G-land.JPG.webp",
+  jagir:
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Air_Terjun_Jagir.jpg/960px-Air_Terjun_Jagir.jpg.webp",
+  "teluk-hijau":
+    "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
+} as const
+
 const fallbackDestinations: Destination[] = [
   {
     slug: "pulau-merah",
@@ -96,7 +112,7 @@ const fallbackDestinations: Destination[] = [
     location: "Pesanggaran, Banyuwangi",
     fee: 10000,
     dayRate: 250000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp",
+    image: IMAGES["pulau-merah"],
     officialUrl: "https://sisparnas.kemenpar.go.id/p/68539",
     stayName: "The Wisma Pulau Merah",
     stayUrl: "https://redislandwisma.com/",
@@ -111,7 +127,7 @@ const fallbackDestinations: Destination[] = [
     location: "Situbondo, East Java",
     fee: 205000,
     dayRate: 300000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp",
+    image: IMAGES.baluran,
     officialUrl: "https://tnbaluran.ksdae.kehutanan.go.id/tiket",
     stayName: "RedDoorz near Baluran National Park / Grand Baluran Villa",
     stayUrl:
@@ -127,7 +143,7 @@ const fallbackDestinations: Destination[] = [
     location: "Tegaldlimo, Banyuwangi",
     fee: 150000,
     dayRate: 300000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
+    image: IMAGES["alas-purwo"],
     officialUrl: "https://tnalaspurwo.org/",
     stayName: "Jawa Jiwa G-Land",
     stayUrl: "https://jawajiwa.com/",
@@ -142,7 +158,7 @@ const fallbackDestinations: Destination[] = [
     location: "Glagah, Banyuwangi",
     fee: 5000,
     dayRate: 300000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
+    image: IMAGES.jagir,
     officialUrl: "https://jadesta.kemenpar.go.id/atraksi/air_terjun_jagir",
     stayName: "Herry's Guesthouse / Lintang Luku Tent Resort",
     stayUrl:
@@ -158,7 +174,7 @@ const fallbackDestinations: Destination[] = [
     location: "Meru Betiri, Banyuwangi",
     fee: 10000,
     dayRate: 300000,
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
+    image: IMAGES["teluk-hijau"],
     officialUrl: "https://merubetiri.id/",
     stayName: "Penginapan lokal Pesanggaran",
     stayUrl: "https://www.google.com/maps/search/hotel+Pesanggaran+Banyuwangi",
@@ -196,7 +212,7 @@ async function fetchExtraDestinations(lang: SupportedLanguage): Promise<Destinat
         dayRate: d.day_rate_idr,
         image: resolveTourImage(
           d.image_url,
-          "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp"
+          IMAGES[d.slug as keyof typeof IMAGES] ?? IMAGE_FALLBACK
         ),
         officialUrl: d.official_url ?? "#",
         stayName: d.stay_name ?? "",
