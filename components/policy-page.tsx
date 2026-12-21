@@ -1,8 +1,10 @@
+import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
+import { breadcrumbJsonLd, jsonLd, staticPageMetadata } from "@/lib/seo"
 
 type PolicySection = { title: string; paragraphs: string[] }
 
-const policies: Record<
+export const policies: Record<
   string,
   Record<string, { title: string; intro: string; sections: PolicySection[] }>
 > = {
@@ -210,11 +212,26 @@ const policies: Record<
   },
 }
 
+export function policyMetadata(
+  lang: "id" | "en",
+  kind: keyof typeof policies
+): Metadata {
+  const content = policies[kind][lang]
+  return staticPageMetadata(
+    lang,
+    `/${kind}`,
+    { id: content.title, en: content.title },
+    { id: content.intro, en: content.intro }
+  )
+}
+
 export function PolicyPage({ kind, lang }: { kind: keyof typeof policies; lang: string }) {
-  const content = policies[kind][lang === "id" ? "id" : "en"]
+  const currentLang = lang === "id" ? "id" : "en"
+  const content = policies[kind][currentLang]
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
+      {jsonLd(breadcrumbJsonLd(currentLang, `/${kind}`, content.title))}
       <header className="mb-10">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{content.title}</h1>
         <p className="text-muted-foreground mt-4 max-w-3xl text-lg leading-8">{content.intro}</p>

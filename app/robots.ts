@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/seo"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/admin/"],
+      disallow: ["/api/", "/admin", "/admin/", "/login", "/login/"],
     },
-    sitemap: "https://dolanbarengkangpir.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

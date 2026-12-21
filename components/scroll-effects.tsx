@@ -69,7 +69,7 @@ export function ParallaxHero() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <motion.div
-        className="absolute inset-x-0 -inset-y-24 bg-[url('/ijen.jpg')] bg-cover bg-center opacity-25"
+        className="absolute inset-x-0 -inset-y-24 bg-[url('https://res.cloudinary.com/dakazrysy/image/upload/v1796808441/tours/ijen.webp')] bg-cover bg-center opacity-25"
         style={{ y }}
       />
     </div>

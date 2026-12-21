@@ -1,7 +1,9 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { FeedbackForm } from "@/components/feedback-form"
 import { getDictionary, isSupportedLanguage } from "../dictionaries"
+import { jsonLd, pageSeo } from "@/lib/seo"
 
 const copy = {
   id: {
@@ -44,13 +46,31 @@ const copy = {
   },
 } as const
 
+const seoCopy = {
+  id: { title: copy.id.title, intro: copy.id.intro },
+  en: { title: copy.en.title, intro: copy.en.intro },
+} as const
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params
+  const currentLang = isSupportedLanguage(lang) ? lang : "en"
+  return pageSeo(currentLang, "/feedback", seoCopy).metadata
+}
+
 export default async function FeedbackPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
   const dict = await getDictionary(currentLang)
   const text = copy[currentLang === "id" ? "id" : "en"]
+  const seo = pageSeo(currentLang, "/feedback", seoCopy)
+
   return (
     <div className="bg-background min-h-screen">
+      {jsonLd(seo.jsonLd)}
       <Header dict={dict} lang={currentLang} />
       <main>
         <section className="relative isolate overflow-hidden bg-linear-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white sm:py-20">

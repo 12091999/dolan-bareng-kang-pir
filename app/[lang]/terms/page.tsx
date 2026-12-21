@@ -1,8 +1,19 @@
 import { notFound } from "next/navigation"
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { PolicyPage } from "@/components/policy-page"
+import { PolicyPage, policyMetadata } from "@/components/policy-page"
 import { getDictionary, isSupportedLanguage } from "../dictionaries"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params
+  if (!isSupportedLanguage(lang)) notFound()
+  return policyMetadata(lang, "terms")
+}
 
 export default async function TermsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params

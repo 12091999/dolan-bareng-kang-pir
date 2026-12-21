@@ -223,7 +223,7 @@ export async function ExtraDestinations({ lang }: { lang: SupportedLanguage }) {
           <p className="text-primary mb-3 text-xs tracking-widest uppercase sm:mb-4 sm:text-sm">
             {text.eyebrow}
           </p>
-          <h1 className="mb-4 text-3xl font-bold sm:mb-5 sm:text-4xl md:text-5xl">{text.title}</h1>
+          <h2 className="mb-4 text-3xl font-bold sm:mb-5 sm:text-4xl md:text-5xl">{text.title}</h2>
           <p className="text-muted-foreground text-base sm:text-lg">{text.intro}</p>
         </div>
 

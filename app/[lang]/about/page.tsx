@@ -1,14 +1,16 @@
+import type { Metadata } from "next"
 import { getDictionary, isSupportedLanguage } from "../dictionaries"
+import { jsonLd, pageSeo } from "@/lib/seo"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Target, Eye, Heart } from "lucide-react"
 
 const team = [
-  { name: "Risky Firmansyah Ramadhan", avatar: "/placeholder-user.jpg" },
-  { name: "Fajar Kurniawan", avatar: "/placeholder-user.jpg" },
-  { name: "Widi Diky Kurniawan", avatar: "/placeholder-user.jpg" },
+  { name: "Risky Firmansyah Ramadhan" },
+  { name: "Fajar Kurniawan" },
+  { name: "Widi Diky Kurniawan" },
 ]
 
 const thirdMemberRole: Record<string, [string, string]> = {
@@ -16,13 +18,36 @@ const thirdMemberRole: Record<string, [string, string]> = {
   en: ["IT Support", "Responsible for managing the Dolan Bareng Kang Pir website database."],
 }
 
+const seoCopy = {
+  id: {
+    title: "Tentang Dolan Bareng Kang Pir",
+    intro: "Pemandu wisata Anda di Banyuwangi — pengalaman alam, budaya, dan petualangan bersama pemandu lokal.",
+  },
+  en: {
+    title: "About Dolan Bareng Kang Pir",
+    intro: "Your travel guide to Banyuwangi — nature, culture, and adventures with local guides.",
+  },
+} as const
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params
+  const currentLang = isSupportedLanguage(lang) ? lang : "en"
+  return pageSeo(currentLang, "/about", seoCopy).metadata
+}
+
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
   const dict = await getDictionary(currentLang)
+  const seo = pageSeo(currentLang, "/about", seoCopy)
 
   return (
     <div className="bg-background min-h-screen">
+      {jsonLd(seo.jsonLd)}
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}
@@ -94,7 +119,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               <Card key={index} className="text-center">
                 <CardHeader>
                   <Avatar className="mx-auto mb-4 h-24 w-24">
-                    <AvatarImage src={member.avatar || "/placeholder.svg"} />
                     <AvatarFallback>
                       {member.name
                         .split(" ")

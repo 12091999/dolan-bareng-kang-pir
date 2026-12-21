@@ -1,5 +1,7 @@
 import Link from "next/link"
+import type { Metadata } from "next"
 import { getDictionary, isSupportedLanguage } from "../dictionaries"
+import { jsonLd, pageSeo } from "@/lib/seo"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ContactForm } from "@/components/contact-form"
@@ -7,13 +9,36 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react"
 import { getWhatsAppUrl } from "@/lib/whatsapp"
 
+const seoCopy = {
+  id: {
+    title: "Kontak – Dolan Bareng Kang Pir",
+    intro: "Hubungi tim Dolan Bareng Kang Pir melalui WhatsApp atau email untuk pemesanan tur Banyuwangi.",
+  },
+  en: {
+    title: "Contact – Dolan Bareng Kang Pir",
+    intro: "Contact the Dolan Bareng Kang Pir team on WhatsApp or email to book your Banyuwangi tour.",
+  },
+} as const
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params
+  const currentLang = isSupportedLanguage(lang) ? lang : "en"
+  return pageSeo(currentLang, "/contact", seoCopy).metadata
+}
+
 export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
   const dict = await getDictionary(currentLang)
+  const seo = pageSeo(currentLang, "/contact", seoCopy)
 
   return (
     <div className="bg-background min-h-screen">
+      {jsonLd(seo.jsonLd)}
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero Section */}

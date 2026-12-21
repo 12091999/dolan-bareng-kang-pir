@@ -7,10 +7,18 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { Clock, MapPin, Users, Star, CheckCircle } from "lucide-react"
 import { formatPrice, getOnePersonLabel } from "@/lib/currency"
-import { getWhatsAppUrl } from "@/lib/whatsapp"
 import { resolveTourImage } from "@/lib/cloudinary"
 import { AvailabilityBooking } from "@/components/availability-booking"
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import {
+  breadcrumbJsonLd,
+  jsonLd,
+  LOCALES,
+  OG_IMAGE,
+  pageMetadata,
+  SITE_URL,
+} from "@/lib/seo"
 
 // Slug → numeric ID fallback mapping for the existing booking system
 const slugToBookingId: Record<string, string> = {
@@ -81,11 +89,6 @@ async function fetchTour(slug: string): Promise<TourDetail | null> {
 function formatDuration(hours: number, locale: SupportedLanguage): string {
   if (locale === "id") return `${hours} jam`
   return `${hours} ${hours === 1 ? "hour" : "hours"}`
-}
-
-const difficultyLabel: Record<SupportedLanguage, Record<string, string>> = {
-  en: { Easy: "Easy", Moderate: "Moderate", Challenging: "Challenging" },
-  id: { Easy: "Mudah", Moderate: "Sedang", Challenging: "Menantang" },
 }
 
 // Fallback data for when Supabase is not configured
@@ -239,6 +242,7 @@ export async function generateMetadata({
   const currentLang: SupportedLanguage = isSupportedLanguage(lang) ? lang : "en"
   const tour = await fetchTour(slug)
   const fb = fallbackTours[slug]
+  if (!tour && !fb) notFound()
   const title = tour
     ? ((
         tour.tour_translations.find((t) => t.language === currentLang) ??
@@ -252,13 +256,23 @@ export async function generateMetadata({
       )?.description ?? "")
     : (fb?.[currentLang]?.description ?? "")
 
-  return {
+  const imageUrl = resolveTourImage(tour?.image_url ?? fallbackMeta[slug]?.image_url ?? OG_IMAGE)
+  const meta = pageMetadata({
+    lang: currentLang,
+    path: `/explore/${slug}`,
     title,
     description,
-    alternates: {
-      canonical: `/${currentLang}/explore/${slug}`,
-      languages: { en: `/en/explore/${slug}`, id: `/id/explore/${slug}` },
+  })
+
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      type: "article",
+      locale: LOCALES[currentLang],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },
+    twitter: { ...meta.twitter, images: [imageUrl] },
   }
 }
 
@@ -276,21 +290,7 @@ export default async function TourDetailPage({
   const fb = fallbackTours[slug]
   const fbMeta = fallbackMeta[slug]
 
-  if (!tour && !fb) {
-    return (
-      <div className="bg-background min-h-screen">
-        <Header dict={dict} lang={currentLang} />
-        <main className="container mx-auto px-4 py-20 text-center sm:px-6 sm:py-28 lg:py-32">
-          <h1 className="mb-4 text-4xl font-bold">{labels.notFound}</h1>
-          <p className="text-muted-foreground mb-8">{labels.notFoundDescription}</p>
-          <Button asChild>
-            <Link href={`/${currentLang}`}>{labels.backHome}</Link>
-          </Button>
-        </main>
-        <Footer dict={dict} lang={currentLang} />
-      </div>
-    )
-  }
+  if (!tour && !fb) notFound()
 
   // Resolve bilingual text (Supabase or fallback)
   const translation = tour
@@ -315,7 +315,6 @@ export default async function TourDetailPage({
     : []
 
   const durationHours = tour?.duration_hours ?? fbMeta?.duration_hours ?? 8
-  const difficulty = tour?.difficulty ?? fbMeta?.difficulty ?? "Easy"
   const priceIdr = tour?.price_idr ?? fbMeta?.price_idr ?? 300000
   const maxPeople = tour?.max_people ?? fbMeta?.max_people ?? 5
   const rating = tour?.rating ?? fbMeta?.rating ?? 4.8
@@ -323,13 +322,40 @@ export default async function TourDetailPage({
 
   const localizedPrice = await formatPrice(priceIdr, "IDR", currentLang)
   const duration = formatDuration(durationHours, currentLang)
-  const diffLabel = difficultyLabel[currentLang][difficulty] ?? difficulty
 
   // Booking ID for the existing AvailabilityBooking component
   const bookingTourId = slugToBookingId[slug] ?? slug
 
+  const tourJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: title,
+    description,
+    image: imageUrl,
+    url: `${SITE_URL}/${currentLang}/explore/${slug}`,
+    inLanguage: currentLang,
+    touristType: {
+      "@type": "Audience",
+      audienceType: currentLang === "id" ? "Wisatawan" : "Travelers",
+    },
+    provider: {
+      "@type": "TravelAgency",
+      name: "Dolan Bareng Kang Pir",
+      url: SITE_URL,
+    },
+    offers: {
+      "@type": "Offer",
+      price: priceIdr,
+      priceCurrency: "IDR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/${currentLang}/explore/${slug}`,
+    },
+    duration: `PT${durationHours}H`,
+  }
+
   return (
     <div className="bg-background min-h-screen">
+      {jsonLd([tourJsonLd, breadcrumbJsonLd(currentLang, `/explore/${slug}`, title)])}
       <Header dict={dict} lang={currentLang} />
 
       {/* Hero */}

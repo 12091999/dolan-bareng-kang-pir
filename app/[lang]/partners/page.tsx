@@ -1,6 +1,8 @@
 import Link from "next/link"
+import type { Metadata } from "next"
 import { ArrowUpRight, BedDouble, Bike, Utensils } from "lucide-react"
 import { getDictionary, isSupportedLanguage } from "../dictionaries"
+import { jsonLd, pageSeo } from "@/lib/seo"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { getWhatsAppUrl } from "@/lib/whatsapp"
@@ -46,11 +48,27 @@ const copy: Record<
   },
 }
 
+const seoCopy = {
+  id: { title: copy.id.title, intro: copy.id.intro },
+  en: { title: copy.en.title, intro: copy.en.intro },
+} as const
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params
+  const currentLang = isSupportedLanguage(lang) ? lang : "en"
+  return pageSeo(currentLang, "/partners", seoCopy).metadata
+}
+
 export default async function PartnersPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const currentLang = isSupportedLanguage(lang) ? lang : "en"
   const dict = await getDictionary(currentLang)
   const text = copy[currentLang] ?? copy.en
+  const seo = pageSeo(currentLang, "/partners", seoCopy)
   const partners = await getPartners()
   const groups = [
     { category: "dining", title: text.dining, icon: Utensils },
@@ -58,6 +76,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ lang:
   ] as const
   return (
     <div className="bg-background min-h-screen">
+      {jsonLd(seo.jsonLd)}
       <Header dict={dict} lang={currentLang} />
       <main>
         <section className="relative isolate overflow-hidden bg-linear-to-br from-teal-800 via-cyan-700 to-orange-500 py-16 text-white sm:py-20">
