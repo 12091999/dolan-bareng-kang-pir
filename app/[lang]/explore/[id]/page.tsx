@@ -30,6 +30,15 @@ const slugToBookingId: Record<string, string> = {
   "pulau-merah": "6",
 }
 
+const TOUR_IMAGES: Record<string, string> = {
+  ijen: "/images/ijen.webp",
+  djawatan: "/images/djawatan.webp",
+  bangsring: "/images/bangsring.webp",
+  "teluk-hijau": "/images/teluk-hijau.webp",
+  tabuhan: "/images/tabuhan.webp",
+  "pulau-merah": "/images/pulau-merah.webp",
+}
+
 type TourRow = {
   id: string
   slug: string
@@ -195,7 +204,7 @@ const fallbackMeta: Record<
     price_idr: 250000,
     max_people: 5,
     rating: 4.8,
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728918/tours/djawatan.jpg",
+    image_url: "/images/djawatan.webp",
   },
   bangsring: {
     duration_hours: 8,
@@ -203,7 +212,7 @@ const fallbackMeta: Record<
     price_idr: 300000,
     max_people: 5,
     rating: 4.7,
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728919/tours/bangsring.jpg",
+    image_url: "/images/bangsring.webp",
   },
   "teluk-hijau": {
     duration_hours: 15,
@@ -211,8 +220,7 @@ const fallbackMeta: Record<
     price_idr: 300000,
     max_people: 5,
     rating: 4.9,
-    image_url:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796728920/tours/teluk-hijau.jpg",
+    image_url: "/images/teluk-hijau.webp",
   },
   tabuhan: {
     duration_hours: 7,
@@ -220,7 +228,7 @@ const fallbackMeta: Record<
     price_idr: 300000,
     max_people: 5,
     rating: 4.8,
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/tabuhan.jpg",
+    image_url: "/images/tabuhan.webp",
   },
   "pulau-merah": {
     duration_hours: 10,
@@ -228,8 +236,7 @@ const fallbackMeta: Record<
     price_idr: 250000,
     max_people: 5,
     rating: 4.7,
-    image_url:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796728922/tours/pulau-merah.jpg",
+    image_url: "/images/pulau-merah.webp",
   },
 }
 
@@ -256,7 +263,9 @@ export async function generateMetadata({
       )?.description ?? "")
     : (fb?.[currentLang]?.description ?? "")
 
-  const imageUrl = resolveTourImage(tour?.image_url ?? fallbackMeta[slug]?.image_url ?? OG_IMAGE)
+  const imageUrl = resolveTourImage(
+    TOUR_IMAGES[slug] ?? tour?.image_url ?? fallbackMeta[slug]?.image_url ?? OG_IMAGE
+  )
   const meta = pageMetadata({
     lang: currentLang,
     path: `/explore/${slug}`,
@@ -318,7 +327,7 @@ export default async function TourDetailPage({
   const priceIdr = tour?.price_idr ?? fbMeta?.price_idr ?? 300000
   const maxPeople = tour?.max_people ?? fbMeta?.max_people ?? 5
   const rating = tour?.rating ?? fbMeta?.rating ?? 4.8
-  const imageUrl = resolveTourImage(tour?.image_url ?? fbMeta?.image_url)
+  const imageUrl = resolveTourImage(TOUR_IMAGES[slug] ?? tour?.image_url ?? fbMeta?.image_url)
 
   const localizedPrice = await formatPrice(priceIdr, "IDR", currentLang)
   const duration = formatDuration(durationHours, currentLang)
