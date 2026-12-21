@@ -9,8 +9,7 @@ export const LOCALES: Record<SupportedLanguage, string> = {
   en: "en_US",
 }
 
-export const OG_IMAGE =
-  "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
+export const OG_IMAGE = `${SITE_URL}/images/ijen-hero.webp`
 
 type PageMetaInput = {
   lang: SupportedLanguage

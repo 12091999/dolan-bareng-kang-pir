@@ -32,7 +32,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* Hero Section */}
       <section className="relative flex min-h-[min(78svh,650px)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:min-h-162.5">
         <HeroParallaxImage
-          src="https://res.cloudinary.com/dakazrysy/image/upload/v1796808441/tours/ijen.webp"
+          src="/images/ijen-hero.webp"
           alt={dict.site.home.title}
         />
         <div className="absolute inset-0 bg-linear-to-r from-slate-950/75 via-teal-950/35 to-orange-950/30" />

@@ -187,7 +187,7 @@ const fallbackMeta: Record<
     price_idr: 300000,
     max_people: 5,
     rating: 4.8,
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg",
+    image_url: "/images/ijen.webp",
   },
   djawatan: {
     duration_hours: 6,

@@ -22,7 +22,7 @@ const packages = [
     groupSize: "1-5 People",
     rating: "4.8",
     reviews: "189",
-    image: "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg",
+    image: "/images/ijen.webp",
     highlights: ["Ijen skylight", "Bobocabin"],
     price: 1500000,
   },

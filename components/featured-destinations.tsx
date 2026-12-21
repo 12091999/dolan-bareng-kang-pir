@@ -26,10 +26,19 @@ type TourRow = {
   tour_translations: { language: string; title: string; description: string }[]
 }
 
+const IMAGES = {
+  ijen: "/images/ijen.webp",
+  djawatan: "/images/djawatan.webp",
+  bangsring: "/images/bangsring.webp",
+  "teluk-hijau": "/images/teluk-hijau.webp",
+  tabuhan: "/images/tabuhan.webp",
+  "pulau-merah": "/images/pulau-merah.webp",
+} as const
+
 const fallbackDestinations = [
   {
     slug: "ijen",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808441/tours/ijen.webp",
+    image_url: IMAGES.ijen,
     price_idr: 300000,
     position: 1,
     en: {
@@ -43,7 +52,7 @@ const fallbackDestinations = [
   },
   {
     slug: "djawatan",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808443/tours/djawatan.webp",
+    image_url: IMAGES.djawatan,
     price_idr: 250000,
     position: 2,
     en: {
@@ -57,7 +66,7 @@ const fallbackDestinations = [
   },
   {
     slug: "bangsring",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808457/tours/bangsring.webp",
+    image_url: IMAGES.bangsring,
     price_idr: 300000,
     position: 3,
     en: {
@@ -71,8 +80,7 @@ const fallbackDestinations = [
   },
   {
     slug: "teluk-hijau",
-    image_url:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796808458/tours/teluk-hijau.webp",
+    image_url: IMAGES["teluk-hijau"],
     price_idr: 300000,
     position: 4,
     en: {
@@ -86,7 +94,7 @@ const fallbackDestinations = [
   },
   {
     slug: "tabuhan",
-    image_url: "https://res.cloudinary.com/dakazrysy/image/upload/v1796808469/tours/tabuhan.webp",
+    image_url: IMAGES.tabuhan,
     price_idr: 300000,
     position: 5,
     en: {
@@ -101,8 +109,7 @@ const fallbackDestinations = [
   },
   {
     slug: "pulau-merah",
-    image_url:
-      "https://res.cloudinary.com/dakazrysy/image/upload/v1796808470/tours/pulau-merah.webp",
+    image_url: IMAGES["pulau-merah"],
     price_idr: 250000,
     position: 6,
     en: {
@@ -167,7 +174,7 @@ export async function FeaturedDestinations({
           slug: t.slug,
           title: tr?.title ?? t.slug,
           description: tr?.description ?? "",
-          image: resolveTourImage(t.image_url),
+          image: IMAGES[t.slug as keyof typeof IMAGES] ?? resolveTourImage(t.image_url),
           price_idr: t.price_idr,
         }
       })

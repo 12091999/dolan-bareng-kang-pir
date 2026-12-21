@@ -33,8 +33,7 @@ export function cloudinaryUrl(
 
 const BROKEN_IMAGE_IDS = ["tours/baluran", "tours/alas-purwo", "tours/jagir-waterfall"]
 
-export const FALLBACK_IMAGE =
-  "https://res.cloudinary.com/dakazrysy/image/upload/v1796728916/tours/ijen.jpg"
+export const FALLBACK_IMAGE = "/images/ijen.webp"
 
 function isBrokenCloudinaryImage(imageUrl: string): boolean {
   return BROKEN_IMAGE_IDS.some((id) => imageUrl.includes(`/${id}.`))

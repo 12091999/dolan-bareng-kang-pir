@@ -55,7 +55,7 @@ export function HeroParallaxImage({ src, alt }: { src: string; alt: string }) {
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       <motion.div className="absolute inset-0 scale-110" style={{ y }}>
-        <Image src={src} alt={alt} fill className="object-cover" priority />
+        <Image src={src} alt={alt} fill className="object-cover" priority sizes="100vw" />
       </motion.div>
     </div>
   )
@@ -69,7 +69,7 @@ export function ParallaxHero() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <motion.div
-        className="absolute inset-x-0 -inset-y-24 bg-[url('https://res.cloudinary.com/dakazrysy/image/upload/v1796808441/tours/ijen.webp')] bg-cover bg-center opacity-25"
+        className="absolute inset-x-0 -inset-y-24 bg-[url('/images/ijen-hero.webp')] bg-cover bg-center opacity-25"
         style={{ y }}
       />
     </div>
